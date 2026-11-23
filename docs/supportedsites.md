@@ -339,6 +339,12 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://civitai.red/videos">Video Listings</span></td>
     <td></td>
 </tr>
+<tr id="cgcosplay" title="cgcosplay">
+    <td>CG Cosplay</td>
+    <td>https://cgcosplay.org/</td>
+    <td><span title="https://cgcosplay.org/ID/">Posts</span></td>
+    <td></td>
+</tr>
 <tr id="clonr" title="clonr">
     <td>Clonr</td>
     <td>https://clonr.co/</td>
