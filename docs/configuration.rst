@@ -19,6 +19,8 @@ Contents
     2) `General Extractor Options`_
     3) `Site-specific Extractor Options`_
 2) `Downloader Options`_
+    1) `General Downloader Options`_
+    2) `Module-specific Downloader Options`_
 3) `Output Options`_
 4) `Postprocessor Options`_
 5) `Miscellaneous Options`_
@@ -8911,6 +8913,10 @@ Downloader Options
 ==================
 
 
+General Downloader Options
+==========================
+
+
 downloader.*.enabled
 --------------------
 Type
@@ -9076,6 +9082,10 @@ Description
 
     Disable the use of a proxy for file downloads
     by explicitly setting this option to ``null``.
+
+
+Module-specific Downloader Options
+==================================
 
 
 downloader.http.adjust-extensions
