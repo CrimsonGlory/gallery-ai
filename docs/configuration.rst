@@ -543,6 +543,8 @@ extractor.*.path-sub
 --------------------
 Type
     ``object`` (`name` → `replacement`)
+Default
+    ``null``
 Example
     .. code:: json
 
@@ -552,7 +554,24 @@ Example
             "foo": "bar"
         }
 Description
-    Substitute generated path segment names with the given alternative.
+    Substitute generated path segment names with the given alternatives.
+
+
+extractor.*.path-subl
+---------------------
+Type
+    ``object`` (`name` → `replacement`)
+Default
+    .. code:: json
+
+        {
+            "."  : "․",
+            ".." : "․․"
+        }
+Description
+    | Substitute generated path segment names with the given alternatives
+    | in addition to the `path-sub <extractor.*.path-sub_>`__ replacements
+      when expanding ``list`` values.
 
 
 extractor.*.path-convert
