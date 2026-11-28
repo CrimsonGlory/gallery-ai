@@ -90,7 +90,6 @@ class TwitterExtractor(Extractor):
 
     def items(self):
         self.login()
-        metadata = self.metadata()
         seen_tweets = set() if self.config("unique", True) else None
 
         if self.twitpic:
@@ -140,7 +139,6 @@ class TwitterExtractor(Extractor):
                 continue
 
             tdata = self._transform_tweet(tweet)
-            tdata.update(metadata)
             tdata["count"] = len(files)
             yield Message.Directory, "", tdata
 
@@ -938,14 +936,12 @@ class TwitterNotificationsExtractor(TwitterExtractor):
 class TwitterSearchExtractor(TwitterExtractor):
     """Extractor for Twitter search results"""
     subcategory = "search"
-    pattern = BASE_PATTERN + r"/search/?\?(?:[^&#]+&)*q=([^&#]+)"
+    pattern = BASE_PATTERN + r"/search/?\?([^#]+)"
     example = "https://x.com/search?q=QUERY"
 
-    def metadata(self):
-        return {"search": text.unquote(self.user)}
-
     def tweets(self):
-        query = text.unquote(self.user.replace("+", " "))
+        params = text.parse_query(self.user)
+        self.kwdict["search"] = query = params.get("q")
 
         user = None
         for item in query.split():
@@ -963,7 +959,7 @@ class TwitterSearchExtractor(TwitterExtractor):
             except KeyError:
                 pass
 
-        return self.api.search_timeline(query)
+        return self.api.search_timeline(query, params.get("f"))
 
 
 class TwitterHashtagExtractor(TwitterExtractor):
@@ -1210,10 +1206,8 @@ class TwitterEventExtractor(TwitterExtractor):
     pattern = BASE_PATTERN + r"/i/events/(\d+)"
     example = "https://x.com/i/events/12345"
 
-    def metadata(self):
-        return {"event": self.api.live_event(self.user)}
-
     def tweets(self):
+        self.kwdict["event"] = self.api.live_event(self.user)
         return self.api.live_event_timeline(self.user)
 
 
@@ -1769,17 +1763,16 @@ class TwitterAPI():
     def search_timeline(self, query, product=None):
         cfg = self.extractor.config
 
-        if product is None:
-            if product := cfg("search-results"):
-                product = {
-                    "top"  : "Top",
-                    "live" : "Latest",
-                    "user" : "People",
-                    "media": "Media",
-                    "list" : "Lists",
-                }.get(product.lower(), product).capitalize()
-            else:
-                product = "Latest"
+        if product is not None or (product := cfg("search-results")):
+            product = {
+                "top"  : "Top",
+                "live" : "Latest",
+                "user" : "People",
+                "media": "Media",
+                "list" : "Lists",
+            }.get(product.lower(), product).capitalize()
+        else:
+            product = "Latest"
 
         endpoint = "/graphql/3fEctOs2-FvTB7_mvm1hrQ/SearchTimeline"
         variables = {

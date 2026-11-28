@@ -19,6 +19,8 @@ Contents
     2) `General Extractor Options`_
     3) `Site-specific Extractor Options`_
 2) `Downloader Options`_
+    1) `General Downloader Options`_
+    2) `Module-specific Downloader Options`_
 3) `Output Options`_
 4) `Postprocessor Options`_
 5) `Miscellaneous Options`_
@@ -541,6 +543,8 @@ extractor.*.path-sub
 --------------------
 Type
     ``object`` (`name` → `replacement`)
+Default
+    ``null``
 Example
     .. code:: json
 
@@ -550,7 +554,24 @@ Example
             "foo": "bar"
         }
 Description
-    Substitute generated path segment names with the given alternative.
+    Substitute generated path segment names with the given alternatives.
+
+
+extractor.*.path-subl
+---------------------
+Type
+    ``object`` (`name` → `replacement`)
+Default
+    .. code:: json
+
+        {
+            "."  : "․",
+            ".." : "․․"
+        }
+Description
+    | Substitute generated path segment names with the given alternatives
+    | in addition to the `path-sub <extractor.*.path-sub_>`__ replacements
+      when expanding ``list`` values.
 
 
 extractor.*.path-convert
@@ -4022,6 +4043,19 @@ Description
     `Options <https://gelbooru.com/index.php?page=account&s=options>`__
     page.
 
+    These can be specified as separate ``api-key`` & ``user-id`` values
+
+    .. code:: json
+
+        "api-key": "1a2b3c4d5e6f7890f9e8d7c6b5a43210",
+        "user-id": "12345",
+
+    or by copy-pasting the entire string as ``api-key``
+
+    .. code:: json
+
+        "api-key": "&api_key=1a2b3c4d5e6f7890f9e8d7c6b5a43210&user_id=12345",
+
 
 extractor.gelbooru.favorite.order-posts
 ---------------------------------------
@@ -6578,6 +6612,19 @@ Description
     `Options <https://rule34.xxx/index.php?page=account&s=options>`__
     page.
 
+    These can be specified as separate ``api-key`` & ``user-id`` values
+
+    .. code:: json
+
+        "api-key": "1a2b3c4d5e6f7890f9e8d7c6b5a43210",
+        "user-id": "12345",
+
+    or by copy-pasting the entire string as ``api-key``
+
+    .. code:: json
+
+        "api-key": "&api_key=1a2b3c4d5e6f7890f9e8d7c6b5a43210&user_id=12345",
+Note
     Enable `Generate New Key?` and click `Save`
     if the value after ``&api_key=`` is empty,
     e.g. ``&api_key=&user_id=12345``
@@ -8922,6 +8969,10 @@ Downloader Options
 ==================
 
 
+General Downloader Options
+==========================
+
+
 downloader.*.enabled
 --------------------
 Type
@@ -9087,6 +9138,10 @@ Description
 
     Disable the use of a proxy for file downloads
     by explicitly setting this option to ``null``.
+
+
+Module-specific Downloader Options
+==================================
 
 
 downloader.http.adjust-extensions
