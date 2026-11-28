@@ -4019,6 +4019,19 @@ Description
     `Options <https://gelbooru.com/index.php?page=account&s=options>`__
     page.
 
+    These can be specified as separate ``api-key`` & ``user-id`` values
+
+    .. code:: json
+
+        "api-key": "1a2b3c4d5e6f7890f9e8d7c6b5a43210",
+        "user-id": "12345",
+
+    or by copy-pasting the entire string as ``api-key``
+
+    .. code:: json
+
+        "api-key": "&api_key=1a2b3c4d5e6f7890f9e8d7c6b5a43210&user_id=12345",
+
 
 extractor.gelbooru.favorite.order-posts
 ---------------------------------------
@@ -6575,6 +6588,19 @@ Description
     `Options <https://rule34.xxx/index.php?page=account&s=options>`__
     page.
 
+    These can be specified as separate ``api-key`` & ``user-id`` values
+
+    .. code:: json
+
+        "api-key": "1a2b3c4d5e6f7890f9e8d7c6b5a43210",
+        "user-id": "12345",
+
+    or by copy-pasting the entire string as ``api-key``
+
+    .. code:: json
+
+        "api-key": "&api_key=1a2b3c4d5e6f7890f9e8d7c6b5a43210&user_id=12345",
+Note
     Enable `Generate New Key?` and click `Save`
     if the value after ``&api_key=`` is empty,
     e.g. ``&api_key=&user_id=12345``
