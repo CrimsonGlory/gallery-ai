@@ -17,6 +17,7 @@ __tests__ = (
         "https://x.com/supernaturepics/info",
         "https://x.com/supernaturepics/photo",
         "https://x.com/supernaturepics/header_photo",
+        "https://x.com/supernaturepics/timeline",
         "https://x.com/supernaturepics/all",
         "https://x.com/supernaturepics/media",
         "https://x.com/supernaturepics/with_replies",
@@ -73,7 +74,7 @@ __tests__ = (
 
 {
     "#url"     : "https://twitter.com/supernaturepics/timeline",
-    "#class"   : twitter.TwitterTweetsExtractor,
+    "#class"   : twitter.TwitterTimelineExtractor,
     "#range"   : "1-40",
     "#sha1_url": "c570ac1aae38ed1463be726cc46f31cac3d82a40",
 
@@ -134,25 +135,25 @@ __tests__ = (
 {
     "#url"     : "https://twitter.com/OptionalTypo/timeline",
     "#comment" : "suspended account (#2216)",
-    "#class"   : twitter.TwitterTweetsExtractor,
+    "#class"   : twitter.TwitterTimelineExtractor,
     "#exception": exception.NotFoundError,
 },
 
 {
     "#url"     : "https://twitter.com/id:772949683521978368/timeline",
     "#comment" : "suspended account user ID",
-    "#class"   : twitter.TwitterTweetsExtractor,
+    "#class"   : twitter.TwitterTimelineExtractor,
     "#exception": exception.NotFoundError,
 },
 
 {
     "#url"     : "https://mobile.twitter.com/supernaturepics/timeline#t",
-    "#class"   : twitter.TwitterTweetsExtractor,
+    "#class"   : twitter.TwitterTimelineExtractor,
 },
 
 {
     "#url"     : "https://www.twitter.com/id:2976459548/timeline",
-    "#class"   : twitter.TwitterTweetsExtractor,
+    "#class"   : twitter.TwitterTimelineExtractor,
 },
 
 {

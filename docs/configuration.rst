@@ -7749,10 +7749,7 @@ Type
     * ``string``
     * ``list`` of ``strings``
 Default
-    * ``["tweets"]`` if
-      `replies <extractor.twitter.replies_>`__ or
-      `retweets <extractor.twitter.retweets_>`__ is enabled
-    * ``["posts"]`` otherwise
+    ``["timeline"]``
 Example
     * ``"avatar,background,tweets"``
     * ``["avatar", "background", "tweets"]``
@@ -7763,6 +7760,7 @@ Supported Values
     * ``info``
     * ``avatar``
     * ``background``
+    * ``timeline``
     * ``tweets``
     * ``media``
     * ``photos``
