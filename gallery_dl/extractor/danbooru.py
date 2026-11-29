@@ -302,9 +302,18 @@ class DanbooruRandomExtractor(DanbooruTagExtractor):
         return {"search_tags": self.tags}
 
     def posts(self):
-        posts = self.request_json(self.root + "/posts/random.json",
-                                  params={"tags": self.tags or None})
-        return (posts,) if posts.__class__ is dict else posts
+        url = self.root + "/posts/random.json"
+        params = {"tags": self.tags or None}
+
+        # Banned posts omit file_url; retry instead of yielding nothing.
+        for _ in range(10):
+            posts = self.request_json(url, params=params)
+            if posts.__class__ is dict:
+                if "file_url" in posts:
+                    return (posts,)
+            elif posts:
+                return posts
+        return ()
 
 
 class DanbooruPoolExtractor(DanbooruExtractor):
