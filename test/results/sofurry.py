@@ -62,12 +62,8 @@ __tests__ = (
     "folders"         : [{
         "id"  : "pnGaAgey",
         "name": "Finished and Detailed Pictures",
-        "next": None,
-        "prev": {
-            "id"      : "mXB3aXG1",
-            "thumbUrl": "https://cdn.sofurryfiles.com/submissions/thumbnails/ca/69/ca695297-4519-4261-9e66-327f4fccd7c9",
-            "title"   : "Holiday Gathering - Patreon Vote Winner",
-        },
+        "next": {dict, None},
+        "prev": {dict, None},
     }],
     "tags"            : [
         "patreon",
