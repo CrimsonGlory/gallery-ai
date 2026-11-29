@@ -672,7 +672,7 @@ class TwitterExtractor(Extractor):
         except KeyError:
             pass
 
-        if "core" in user:
+        if "relationship_counts" in user:
             core = user["core"]
             rels = user["relationship_counts"]
             twts = user["tweet_counts"]
@@ -715,6 +715,15 @@ class TwitterExtractor(Extractor):
 
         else:
             # legacy user profile
+            if "core" in user:
+                user.update(user["core"])
+                user.update(user["legacy"])
+                user.update(user["privacy"])
+                user.update(user["location"])
+                user.update(user["verification"])
+                if u := user.get("avatar"):
+                    user["profile_image_url_https"] = u.get("image_url")
+
             uget = user.get
             self._user_cache[uid] = udata = {
                 "id"              : text.parse_int(uid),
