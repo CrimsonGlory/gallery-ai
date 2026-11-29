@@ -986,23 +986,19 @@ class TwitterUserExtractor(Dispatch, TwitterExtractor):
         if user_id is not None:
             user = "id:" + user_id
 
-        if self.config("replies", True) or self.config("retweets", False):
-            default = ("tweets",)
-        else:
-            default = ("posts",)
-
         base = f"{self.root}/{user}/"
         return self._dispatch_extractors((
             (TwitterInfoExtractor       , base + "info"),
             (TwitterAvatarExtractor     , base + "photo"),
             (TwitterBackgroundExtractor , base + "header_photo"),
+            (TwitterTimelineExtractor   , base + "timeline"),
             (TwitterTweetsExtractor     , base + "all"),
             (TwitterMediaExtractor      , base + "media"),
             (TwitterWithRepliesExtractor, base + "with_replies"),
             (TwitterRepostsExtractor    , base + "reposts"),
             (TwitterHighlightsExtractor , base + "highlights"),
             (TwitterArticlesExtractor   , base + "articles"),
-        ), default, (
+        ), ("timeline",), (
             ("with-replies", "replies", None),
             ("tweets", "all"  , base + "all"),
             ("tweets", "posts", base + "posts"),
@@ -1011,10 +1007,111 @@ class TwitterUserExtractor(Dispatch, TwitterExtractor):
         ))
 
 
+class TwitterTimelineExtractor(TwitterExtractor):
+    """Extractor for a Twitter user timeline"""
+    subcategory = "timeline"
+    pattern = USER_PATTERN + r"/timeline(?!\w)"
+    example = "https://x.com/USER/timeline"
+
+    def _init_cursor(self):
+        if self._cursor:
+            return self._cursor.partition("/")[2] or None
+        return None
+
+    def _update_cursor(self, cursor):
+        if cursor:
+            self._cursor = self._cursor_prefix + cursor
+            self.log.debug("Cursor: %s", self._cursor)
+        else:
+            self._cursor = None
+        return cursor
+
+    def tweets(self):
+        reset = False
+
+        cursor = self.config("cursor", True)
+        if not cursor:
+            self._update_cursor = util.identity
+        elif cursor.__class__ is str:
+            self._cursor = cursor
+        else:
+            cursor = None
+
+        if cursor:
+            state = cursor.partition("/")[0]
+            state, _, tweet_id = state.partition("_")
+            state = text.parse_int(state, 1)
+        else:
+            state = 1
+
+        if state <= 1:
+            self._cursor_prefix = "1/"
+
+            # yield initial batch of (media) tweets
+            tweet = None
+            for tweet in self._select_tweet_source()(self.user):
+                yield tweet
+            if tweet is None and not cursor:
+                return
+            tweet_id = tweet["rest_id"]
+
+            state = reset = 2
+        else:
+            self.api._user_id_by_screen_name(self.user)
+
+        # build search query
+        try:
+            name = self._user["name"]
+        except KeyError:
+            name = self._user["core"]["screen_name"]
+        query = f"from:{name} max_id:{tweet_id}"
+        if self.retweets:
+            query += " include:retweets include:nativeretweets"
+
+        if state <= 2:
+            self._cursor_prefix = f"2_{tweet_id}/"
+            if reset:
+                self._cursor = self._cursor_prefix
+
+            if not self.textonly:
+                # try to search for media-only tweets
+                tweet = None
+                for tweet in self.api.search_timeline(query + " filter:media"):
+                    yield tweet
+                if tweet is not None:
+                    return self._update_cursor(None)
+
+            state = reset = 3
+
+        if state <= 3:
+            # yield unfiltered search results
+            self._cursor_prefix = f"3_{tweet_id}/"
+            if reset:
+                self._cursor = self._cursor_prefix
+
+            yield from self.api.search_timeline(query)
+            return self._update_cursor(None)
+
+    def _select_tweet_source(self):
+        strategy = self.config("strategy")
+        if strategy is None or strategy == "auto":
+            if self.retweets:
+                return self.api.user_tweets_and_replies
+            elif self.textonly:
+                return self.api.user_original_timeline
+            else:
+                return self.api.user_media
+        if strategy == "media":
+            return self.api.user_media
+        if strategy in {"all", "tweets", "with_replies"}:
+            return self.api.user_tweets_and_replies
+        raise self.exc.AbortExtraction(f"Invalid strategy '{strategy}'")
+
+
 class TwitterTweetsExtractor(TwitterExtractor):
     """Extractor for Tweets from a user's Posts timeline"""
     subcategory = "tweets"
-    pattern = USER_PATTERN + r"/(all|tweets|timeline|posts)(?!\w)"
+    pattern = USER_PATTERN + r"/(all|tweets|posts)(?!\w)"
     example = "https://x.com/USER/all"
 
     def tweets(self):
@@ -1026,7 +1123,7 @@ class TwitterTweetsExtractor(TwitterExtractor):
 class TwitterWithRepliesExtractor(TwitterExtractor):
     """Extractor for Tweets from a user's Replies timeline"""
     subcategory = "with-replies"
-    pattern = USER_PATTERN + r"/with_replies(?!\w)"
+    pattern = USER_PATTERN + r"/(?:with_)?replies(?!\w)"
     example = "https://x.com/USER/with_replies"
 
     def tweets(self):
@@ -1700,9 +1797,16 @@ class TwitterAPI():
         return self._pagination_tweets(endpoint, variables)
 
     def user_media(self, handle):
-        return itertools.chain(
-            self.user_media_photos(handle),
-            self.user_media_videos(handle))
+        endpoint = "/graphql/jCRhbOzdgOHp6u9H4g2tEg/UserMedia"
+        variables = {
+            "userId": self._user_id(handle),
+            "count": self.extractor.config("limit", 50),
+            "includePromotedContent": False,
+            "withClientEventToken": False,
+            "withBirdwatchNotes": False,
+            "withVoice": True,
+        }
+        return self._pagination_tweets(endpoint, variables)
 
     def user_media_photos(self, handle):
         endpoint = "/graphql/9SiNhJMRCvjdE957jGo3aQ/UserPhotoTimeline"
