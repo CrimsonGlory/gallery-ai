@@ -255,10 +255,35 @@ class MisskeyAPI():
         endpoint = "/users/show"
         if handle[0] == "@":
             username, _, host = handle[1:].partition("@")
+            if host:
+                user = self._remote_user(username, host)
+                if user is not None:
+                    return user
             data = {"username": username, "host": host or None}
         else:
             data = {"userId": handle[6:]}
         return self._call(endpoint, data)
+
+    def _remote_user(self, username, host):
+        # users/show tries to resolve remote accounts over federation and
+        # 404s on misskey.io. Search uses the local cache of known remotes.
+        try:
+            users = self._call("/users/search-by-username-and-host", {
+                "username": username,
+                "host"    : host,
+                "limit"   : 16,
+            })
+        except self.extractor.exc.HttpError as exc:
+            self.extractor.log.debug("%s", exc)
+            return None
+
+        uname = username.lower()
+        hname = host.lower()
+        for user in users or ():
+            if (str(user.get("username") or "").lower() == uname and
+                    str(user.get("host") or "").lower() == hname):
+                return user
+        return None
 
     def emojis(self):
         endpoint = "/emojis"

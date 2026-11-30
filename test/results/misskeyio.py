@@ -5,6 +5,7 @@
 # published by the Free Software Foundation.
 
 from gallery_dl.extractor import misskey
+from gallery_dl import exception
 
 
 __tests__ = (
@@ -101,14 +102,33 @@ __tests__ = (
 
 {
     "#url"     : "https://misskey.io/@blooddj@pawoo.net/notes",
+    "#comment" : "gone remote user",
     "#category": ("misskey", "misskey.io", "notes"),
     "#class"   : misskey.MisskeyNotesExtractor,
+    "#exception": exception.HttpError,
+},
+
+{
+    "#url"     : "https://misskey.io/@blooddj@pawoo.net/following",
+    "#comment" : "gone remote user",
+    "#category": ("misskey", "misskey.io", "following"),
+    "#class"   : misskey.MisskeyFollowingExtractor,
+    "#exception": exception.HttpError,
+},
+
+{
+    "#url"     : "https://misskey.io/@CryankieBuillars@baraag.net/notes",
+    "#comment" : "remote user",
+    "#category": ("misskey", "misskey.io", "notes"),
+    "#class"   : misskey.MisskeyNotesExtractor,
+    "#pattern" : r"https://(?:(?:proxy|media)\.misskeyusercontent\.(?:jp|com)|media\.baraag\.net)/.+",
     "#range"   : "1-50",
     "#count"   : 50,
 },
 
 {
-    "#url"     : "https://misskey.io/@blooddj@pawoo.net/following",
+    "#url"     : "https://misskey.io/@CryankieBuillars@baraag.net/following",
+    "#comment" : "remote user",
     "#category": ("misskey", "misskey.io", "following"),
     "#class"   : misskey.MisskeyFollowingExtractor,
     "#count"    : ">= 6",
