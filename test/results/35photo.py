@@ -74,4 +74,19 @@ __tests__ = (
     "user_name"  : "Liya Mirzaeva",
 },
 
+{
+    "#url"     : "https://35photo.pro/photo_14480164",
+    "#comment" : "18+ content (#678)",
+    "#class"   : _35photo._35photoImageExtractor,
+    "#count"   : 0,
+    "#log"     : '''14480164: "18+ Content. To view this photo, sign in and turn off the adult content filter in your account settings."''',
+},
+
+{
+    "#url"     : "https://35photo.pro/photo_123456789",
+    "#class"   : _35photo._35photoImageExtractor,
+    "#count"   : 0,
+    "#log"     : "123456789: Photo not found",
+},
+
 )
