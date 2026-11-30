@@ -783,10 +783,13 @@ class TwitterExtractor(Extractor):
         if not userfmt or userfmt == "user":
             cls = TwitterUserExtractor
             fmt = (self.root + "/i/user/{rest_id}").format_map
+        elif userfmt == "timeline":
+            cls = TwitterTimelineExtractor
+            fmt = (self.root + "/id:{rest_id}/timeline").format_map
         elif userfmt == "media":
             cls = TwitterMediaExtractor
             fmt = (self.root + "/id:{rest_id}/media").format_map
-        elif userfmt in {"tweets", "timeline"}:
+        elif userfmt in {"tweets", "all"}:
             cls = TwitterTweetsExtractor
             fmt = (self.root + "/id:{rest_id}/tweets").format_map
         else:
@@ -1026,13 +1029,15 @@ class TwitterTimelineExtractor(TwitterExtractor):
 
             state = reset = 2
         else:
-            self.api._user_id_by_screen_name(self.user)
+            self.api._user_id(self.user)
 
         # build search query
+        user = self._user
         try:
-            name = self._user["name"]
+            name = user["name"]
         except KeyError:
-            name = self._user["core"]["screen_name"]
+            name = user["core"]["screen_name"]
+
         query = f"from:{name} max_id:{tweet_id}"
         if self.retweets:
             query += " include:retweets include:nativeretweets"
@@ -1043,6 +1048,14 @@ class TwitterTimelineExtractor(TwitterExtractor):
                 self._cursor = self._cursor_prefix
 
             if not self.textonly:
+                # check search threshold
+                if (threshold := self.config("search-threshold", 700)) and \
+                        (mc := (user.get("tweet_counts") or user).get(
+                        "media_count")) and mc < threshold:
+                    self.log.debug("%s: Skipping media search (%s < %s)",
+                                   name, mc, threshold)
+                    return
+
                 # try to search for media-only tweets
                 tweet = None
                 for tweet in self.api.search_timeline(query + " filter:media"):
@@ -1072,6 +1085,8 @@ class TwitterTimelineExtractor(TwitterExtractor):
                 return self.api.user_media
         if strategy == "media":
             return self.api.user_media
+        if strategy == "posts":
+            return self.api.user_original_timeline
         if strategy in {"all", "tweets", "with_replies"}:
             return self.api.user_tweets_and_replies
         raise self.exc.AbortExtraction(f"Invalid strategy '{strategy}'")

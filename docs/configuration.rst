@@ -984,7 +984,7 @@ Description
 
         ["firefox"]
         ["firefox", null, null, "Personal"]
-        ["chromium", "Private", "kwallet", null, ".twitter.com"]
+        ["chromium", "Private", "kwallet", null, ".x.com"]
 
 
 extractor.*.cookies-select
@@ -7633,7 +7633,7 @@ Type
 Default
     ``false``
 Description
-    Controls how to handle `Twitter Cards <https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/abouts-cards>`__.
+    Controls how to handle `X Cards <https://docs.x.com/x-ads-api/fundamentals/hierarchy-and-terminology#cards>`__.
 
     ``false``
         Ignore cards
@@ -7668,9 +7668,9 @@ Default
     ``false``
 Description
     For input URLs pointing to a single Tweet,
-    e.g. `https://twitter.com/i/web/status/<TweetID>`,
+    e.g. `https://x.com/i/web/status/<TweetID>`,
     fetch media from all Tweets and replies in this `conversation
-    <https://help.twitter.com/en/using-twitter/twitter-conversations>`__.
+    <https://help.x.com/en/using-x/x-conversations>`__.
 
     If this option is equal to ``"accessible"``,
     only download from conversation Tweets
@@ -7726,7 +7726,7 @@ Description
     conversation or thread, i.e. *expand* all Twitter threads.
 
     Going through a timeline with this option enabled is essentially the same
-    as running ``gallery-dl https://twitter.com/i/web/status/<TweetID>``
+    as running ``gallery-dl https://x.com/i/web/status/<TweetID>``
     with enabled `conversations <extractor.twitter.conversations_>`__ option
     for each Tweet in said timeline.
 Note
@@ -8089,6 +8089,44 @@ Description
     Expand ``Show replies`` stubs.
 
 
+extractor.twitter.timeline.strategy
+-----------------------------------
+Type
+    ``string``
+Default
+    ``"auto"``
+Description
+    Controls the strategy / tweet source used for timeline URLs
+    (``https://x.com/USER/timeline``).
+
+    ``"media"``
+        `/media <https://x.com/USER/media>`__ timeline + search
+    ``"posts"``
+        `/posts <https://x.com/USER/posts>`__ timeline + search
+    ``"all"`` | ``"tweets"`` | ``"with_replies"``
+        `/all <https://x.com/USER/all>`__ timeline + search
+    ``"auto"``
+        | ``"all"`` if `retweets <extractor.twitter.retweets_>`__ are enabled
+        | ``"posts"`` if `text-tweets <extractor.twitter.text-tweets_>`__ are enabled
+        | ``"media"`` otherwise
+
+
+extractor.twitter.timeline.search-threshold
+-------------------------------------------
+Type
+    ``integer``
+Default
+    ``700``
+Description
+    Skip the ``from:USER`` advanced search after the initial
+    `timeline strategy <extractor.twitter.timeline.strategy_>`__
+    if a user's ``media_count`` is less than the given number.
+Note
+    This only has an effect if
+    `text-tweets <extractor.twitter.text-tweets_>`__
+    are disabled.
+
+
 extractor.twitter.text-tweets
 -----------------------------
 Type
@@ -8130,7 +8168,7 @@ Type
 Default
     ``"user"``
 Example
-    ``"https://twitter.com/search?q=from:{core[screen_name]}"``
+    ``"https://x.com/search?q=from:{core[screen_name]}"``
 Description
     | Basic format string for user URLs generated from
       ``following`` and ``list-members`` queries,
@@ -8138,13 +8176,13 @@ Description
       (`Example <https://gist.githubusercontent.com/mikf/99d2719b3845023326c7a4b6fb88dd04/raw/01b5324cf2367bcd437730186ec0f36d5c8c683c/github.json>`_)
 Special Values
     ``"user"``
-        ``https://twitter.com/i/user/{rest_id}``
+        ``https://x.com/i/user/{rest_id}``
     ``"timeline"``
-        ``https://twitter.com/id:{rest_id}/timeline``
+        ``https://x.com/id:{rest_id}/timeline``
     ``"tweets"``
-        ``https://twitter.com/id:{rest_id}/tweets``
+        ``https://x.com/id:{rest_id}/tweets``
     ``"media"``
-        ``https://twitter.com/id:{rest_id}/media``
+        ``https://x.com/id:{rest_id}/media``
 Note
     To allow gallery-dl to follow custom URL formats, set the blacklist__
     for ``twitter`` to a non-default value, e.g. an empty string ``""``.
