@@ -23,7 +23,7 @@ __tests__ = (
     "mime"     : {"photo", "video"},
     "path"     : str,
     "user"     : "kailey-mae",
-    "userId"   : "647faf5ab6b27738234036f0",
+    "userId"   : "re:[0-9a-f]{24}",
     "visible"  : True,
     "?subject" : dict,
 },
