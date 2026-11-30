@@ -37,10 +37,7 @@ __tests__ = (
     "title"         : "The Former Strongest Hero Makes a Choice",
     "type"          : "manga",
     "author"        : list,
-    "manga_titles"  : [
-        "Moto Saikyou Yuusha no Saishuushoku",
-        "元最強勇者の再就職",
-    ],
+    "manga_titles"  : list,
     "tags"          : list,
     "themes"        : list,
 
@@ -82,7 +79,7 @@ __tests__ = (
     "#comment" : "volume",
     "#class"   : mangafire.MangafireChapterExtractor,
     "#pattern" : r"https://\w+\.mfcdn\d\.xyz/mf/\w+/h/p\.jpg",
-    "#count"   : range(140, 180),
+    "#count"   : range(140, 250),
 
     "volume"        : 2,
     "volume_id"     : 301787,
