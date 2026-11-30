@@ -136,9 +136,10 @@ __tests__ = (
     "#url"     : "https://e621.net/posts/3181052",
     "#category": ("E621", "e621", "post"),
     "#class"   : e621.E621PostExtractor,
-    "#options" : {"metadata": "notes,pools"},
+    "#options" : {"metadata": "notes,pools,verified"},
     "#pattern" : r"https://static\d\.e621\.net/data/c6/8c/c68cca0643890b615f75fb2719589bff\.png",
 
+    "verified": False,
     "notes": [
         {
             "body"        : "Little Legends 2",
@@ -201,6 +202,19 @@ __tests__ = (
 
     "date"     : "dt:2022-02-17 05:27:31",
     "id"       : 3181052,
+},
+
+{
+    "#url"     : "https://e621.net/posts/6853990",
+    "#comment" : "'verified' artwork (#674)",
+    "#category": ("E621", "e621", "post"),
+    "#class"   : e621.E621PostExtractor,
+    "#options" : {"metadata": "verified"},
+    "#results" : "https://static1.e621.net/data/eb/7b/eb7b59aebf68e54b1fc07a73c9653819.png",
+
+    "date"    : "dt:2026-11-13 12:56:38",
+    "id"      : 6853990,
+    "verified": True,
 },
 
 {

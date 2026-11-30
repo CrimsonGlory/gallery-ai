@@ -3345,10 +3345,11 @@ Type
 Default
     ``false``
 Example
-    * ``"notes,pools"``
+    * ``"notes,pools,verified"``
     * ``["notes", "pools"]``
 Description
-    Extract additional metadata (notes, pool metadata) if available.
+    Extract additional metadata (notes, pool metadata, `verified` status)
+    if available.
 Note
     This requires 0-2 additional HTTP requests per post.
 

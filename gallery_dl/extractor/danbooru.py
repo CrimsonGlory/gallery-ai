@@ -25,7 +25,7 @@ class DanbooruExtractor(BaseExtractor):
     def _init(self):
         self.ugoira = self.config("ugoira", False)
         self.external = self.config("external", False)
-        self.includes = False
+        self.includes = self.verified = False
 
         threshold = self.config("threshold")
         if threshold.__class__ is int:
@@ -149,10 +149,11 @@ class DanbooruExtractor(BaseExtractor):
 
             if posts:
                 if self.includes:
+                    ids = ",".join(str(p["id"]) for p in posts)
                     params_meta = {
                         "only" : self.includes,
                         "limit": len(posts),
-                        "tags" : "id:" + ",".join(str(p["id"]) for p in posts),
+                        "tags" : "id:" + ids,
                     }
                     data = {
                         meta["id"]: meta
@@ -160,6 +161,12 @@ class DanbooruExtractor(BaseExtractor):
                     }
                     for post in posts:
                         post.update(data[post["id"]])
+
+                if self.verified:
+                    ids = ",".join(str(p["id"]) for p in posts)
+                    verified = self._get_verified(ids)
+                    for post in posts:
+                        post["verified"] = (post["id"] in verified)
 
                 if prefix == "a" and not first:
                     posts.reverse()
