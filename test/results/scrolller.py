@@ -32,7 +32,7 @@ __tests__ = (
     "subredditId"     : {0, 413},
     "subredditTitle"  : "AmateurPhotography",
     "subredditUrl"    : "/r/AmateurPhotography",
-    "tags"            : None,
+    "tags"            : {str, None},
     "title"           : str,
     "url"             : str,
     "username"        : {str, None},
