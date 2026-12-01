@@ -63,9 +63,10 @@ __tests__ = (
 
 {
     "#url"     : "https://misskey.design/@blooddj@pawoo.net/notes",
+    "#comment" : "cached remote user; local instance has the profile but no notes",
     "#category": ("misskey", "misskey.design", "notes"),
     "#class"   : misskey.MisskeyNotesExtractor,
-    "#exception": exception.HttpError,
+    "#count"   : 0,
 },
 
 {
