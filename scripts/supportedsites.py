@@ -52,6 +52,7 @@ CATEGORY_MAP = {
     "bilibili"       : "BiliBili",
     "blacktowhite"   : "BlacktoWhite",
     "booth"          : "BOOTH",
+    "box"            : "Box",
     "bunkr"          : "BUNKR",
     "celebforum"     : "celebforum",
     "cfake"          : "Celebrity Fakes",
@@ -81,6 +82,7 @@ CATEGORY_MAP = {
     "fastpic"        : "FastPic",
     "fikfap"         : "FikFap",
     "filester"       : "filester.me",
+    "filesfm"        : "Files.fm",
     "fitnakedgirls"  : "FitNakedGirls",
     "foriio"         : "foriio",
     "framedsc"       : "FRAMED. Screenshot Community",
@@ -185,6 +187,7 @@ CATEGORY_MAP = {
     "okporn"         : "OK.PORN",
     "paheal"         : "Rule 34",
     "pholder"        : "pholder",
+    "photopick"      : "Photo-Pick",
     "photovogue"     : "PhotoVogue",
     "picstate"       : "PicState",
     "pidgiwiki"      : "PidgiWiki",
@@ -231,6 +234,7 @@ CATEGORY_MAP = {
     "tbib"           : "The Big ImageBoard",
     "tcbscans"       : "TCB Scans",
     "tco"            : "Twitter t.co",
+    "telegram"       : "Telegram",
     "thatpervert"    : "ThatPervert",
     "thebarchive"    : "The /b/ Archive",
     "thecollection"  : "The /co/llection",
@@ -329,6 +333,9 @@ SUBCATEGORY_MAP = {
     },
     "booth": {
         "category": "Item Categories",
+    },
+    "box": {
+        "shared": "Shared Links",
     },
     "civitai": {
         "models": "Model Listings",
@@ -444,6 +451,9 @@ SUBCATEGORY_MAP = {
     },
     "pawchive": {
         "posts": "Post Listings",
+    },
+    "photopick": {
+        "album": "Albums",
     },
     "pinterest": {
         "board": "",

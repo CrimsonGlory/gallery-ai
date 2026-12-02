@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+### Extractors
+- **Additions**
+  - [filesfm] add support for files.fm shared folders
+  - [box] add support for app.box.com shared links
+  - [photopick] add support for Photo-Pick albums
+  - [telegram] add support for t.me profile pictures
+- **instagram**
+  - warn on private profiles, suggest cookies, and download the profile picture
+
 ## 1.32.21 - 2026-11-21
 ### Extractors
 - **Additions**

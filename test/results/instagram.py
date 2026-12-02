@@ -35,6 +35,28 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://www.instagram.com/daiseguin/",
+    "#comment" : "private profile: warn and fall back to the profile picture",
+    "#category": ("", "instagram", "user"),
+    "#class"   : instagram.InstagramUserExtractor,
+    "#auth"    : False,
+    "#results" : "https://www.instagram.com/daiseguin/avatar/",
+    "#log"     : "~daiseguin is a private profile. Provide Instagram "
+                 "cookies to download posts. Downloading the profile "
+                 "picture instead.",
+},
+
+{
+    "#url"     : "https://www.instagram.com/daiseguin/avatar/",
+    "#comment" : "private profile picture from hd_profile_pic_url_info",
+    "#category": ("", "instagram", "avatar"),
+    "#class"   : instagram.InstagramAvatarExtractor,
+    "#auth"    : False,
+    "#pattern" : r"https://(?:instagram\.[\w.-]+\.fna\.fbcdn\.net|scontent[^/]*\.cdninstagram\.com)/.+",
+    "#count"   : 1,
+},
+
+{
     "#url"     : "https://www.instagram.com/id:25025320/",
     "#category": ("", "instagram", "user"),
     "#class"   : instagram.InstagramUserExtractor,

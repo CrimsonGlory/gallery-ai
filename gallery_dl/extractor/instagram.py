@@ -600,10 +600,29 @@ class InstagramPostExtractor(InstagramExtractor):
 
 class InstagramUserExtractor(Dispatch, InstagramExtractor):
     """Extractor for an Instagram user profile"""
+    cookies_domain = ".instagram.com"
     pattern = USER_PATTERN + r"/?(?:$|[?#])"
     example = "https://www.instagram.com/USER/"
 
     def items(self):
+        InstagramExtractor.initialize(self)
+        self.login()
+
+        default = ("posts",)
+        try:
+            user = self.api.user(self.item, check_private=False)
+            if self.api._is_private_inaccessible(user):
+                name = user.get("username") or self.item
+                self.log.warning(
+                    "%s is a private profile. Provide Instagram cookies to "
+                    "download posts. Downloading the profile picture instead.",
+                    name)
+                default = ("avatar",)
+        except self.exc.ControlException:
+            raise
+        except Exception as exc:
+            self.log.debug("Unable to check profile visibility: %s", exc)
+
         base = f"{self.root}/{self.item}/"
         stories = f"{self.root}/stories/{self.item}/"
         return self._dispatch_extractors((
@@ -617,7 +636,7 @@ class InstagramUserExtractor(Dispatch, InstagramExtractor):
             (InstagramReelsExtractor     , base + "reels/"),
             (InstagramTaggedExtractor    , base + "tagged/"),
             (InstagramRepostsExtractor   , base + "reposts/"),
-        ), ("posts",))
+        ), default)
 
 
 class InstagramPostsExtractor(InstagramExtractor):
@@ -758,7 +777,13 @@ class InstagramStoriesExtractor(InstagramExtractor):
         InstagramExtractor.__init__(self, match)
 
     def posts(self):
-        reel_id = self.highlight_id or self.api.user(self.user)["id"]
+        if self.highlight_id:
+            reel_id = self.highlight_id
+        else:
+            user = self.api.user(self.user)
+            if self.api._is_private_inaccessible(user):
+                return ()
+            reel_id = user["id"]
         reels = list(self.api.reels_media((reel_id,)))
 
         if not reels:
@@ -886,8 +911,15 @@ class InstagramAvatarExtractor(InstagramExtractor):
 
     def posts(self):
         user = self.api.user(self.item, check_private=False)
-        avatar = (user.get("hd_profile_pic_url_info") or
-                  user["hd_profile_pic_versions"][-1])
+        avatar = user.get("hd_profile_pic_url_info")
+        if not (avatar and avatar.get("url")):
+            versions = user.get("hd_profile_pic_versions") or ()
+            avatar = versions[-1] if versions else None
+        if not (avatar and avatar.get("url")):
+            url = user.get("profile_pic_url")
+            if not url:
+                raise self.exc.NotFoundError("avatar")
+            avatar = {"url": url}
         avatar.setdefault("width", 0)
         avatar.setdefault("height", 0)
 
@@ -897,7 +929,7 @@ class InstagramAvatarExtractor(InstagramExtractor):
         elif pk := text.rextr(avatar["url"], "/", "_n."):
             code = pk
         else:
-            pk = code = "avatar:" + str(user["pk"])
+            pk = code = "avatar:" + str(user.get("pk") or user.get("id"))
 
         return ({
             "pk"        : pk,
@@ -925,7 +957,10 @@ class InstagramAPI():
                                     if _cache.__class__ is str else 0)
 
     def highlights_tray(self, handle):
-        variables = {"user_id": str(self.user(handle)["id"])}
+        user = self._guard_private(handle)
+        if user is None:
+            return ()
+        variables = {"user_id": str(user["id"])}
 
         result = self._call_graphql(
             "PolarisProfileStoryHighlightsTrayContentQuery", variables)
@@ -1000,7 +1035,7 @@ class InstagramAPI():
         except self.exc.ControlException:
             raise
         except Exception as exc:
-            self.extractor.log.traceback(exc)
+            self.extractor.log.debug("GraphQL user lookup failed: %s", exc)
             raise self.exc.NotFoundError("user")
 
     def user_by_web(self, username):
@@ -1009,11 +1044,15 @@ class InstagramAPI():
             _exp=self._user_cache_exp, _mem=self._user_cache_mem)
 
     def _user_by_web_impl(self, username):
+        page = None
         try:
             page = self.extractor.cache(self._webpage, "/" + username)
+            if user := self._user_from_page(page, username):
+                return user
             if user_id := text.extr(page, '"profile_id":"', '"'):
-                username = text.extr(page, '"params":{"username":"', '"')
-                return {"id": user_id, "username": username}
+                uname = text.extr(
+                    page, '"params":{"username":"', '"') or username
+                return {"id": user_id, "username": uname}
         except self.exc.ControlException:
             raise
         except Exception as exc:
@@ -1021,23 +1060,113 @@ class InstagramAPI():
         self.extractor.log.debug("Server response:\n%s", page)
         raise self.exc.NotFoundError("user")
 
+    def _user_from_page(self, page, username=None):
+        user = self._json_after(page, '"xig_user_by_username":')
+        if not user:
+            return None
+        if not user.get("username"):
+            user["username"] = username
+        if pk := user.get("pk"):
+            user["id"] = str(pk)
+        elif not user.get("id"):
+            user["id"] = text.extr(page, '"profile_id":"', '"')
+        if url := user.get("profile_pic_url"):
+            user["profile_pic_url"] = text.unescape(url)
+        elif url := text.extr(page, 'property="og:image" content="', '"'):
+            user["profile_pic_url"] = text.unescape(url)
+        return user
+
+    def _json_after(self, page, needle):
+        pos = page.find(needle)
+        if pos < 0:
+            return None
+        pos = page.find("{", pos + len(needle))
+        if pos < 0:
+            return None
+        depth = 0
+        in_str = False
+        esc = False
+        for i in range(pos, len(page)):
+            ch = page[i]
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if not depth:
+                    try:
+                        return util.json_loads(page[pos:i + 1])
+                    except Exception:
+                        return None
+        return None
+
+    def _page_user_usable(self, user):
+        return bool(user and (
+            user.get("profile_pic_url") or
+            user.get("hd_profile_pic_url_info") or
+            user.get("is_private") is not None))
+
     def user(self, handle, check_private=True):
+        web_user = None
         if handle.startswith("id:"):
             user_id = handle[3:]
         else:
-            user = self.user_by_web(handle)
-            user_id = self.extractor._assign_user(user)["id"]
-        user = self.user_by_id(user_id)
+            web_user = self.user_by_web(handle)
+            user_id = self.extractor._assign_user(web_user)["id"]
 
-        if check_private and user.get("is_private"):
-            fs = user.get("friendship_status")
-            if fs and not fs.get("following", True) or \
-                    not user.get("followed_by_viewer", True):
-                name = user["username"]
-                s = "" if name.endswith("s") else "s"
-                self.extractor.log.warning("%s'%s posts are private", name, s)
+        user = None
+        try_graphql = (
+            self.extractor._logged_in or
+            not self._page_user_usable(web_user))
+        if try_graphql:
+            try:
+                user = self.user_by_id(user_id)
+            except (self.exc.StopExtraction,
+                    self.exc.TerminateExtraction,
+                    self.exc.RestartExtraction):
+                raise
+            except Exception as exc:
+                if not self._page_user_usable(web_user):
+                    raise
+                self.extractor.log.debug(
+                    "GraphQL user lookup failed; "
+                    "using profile page data (%s)", exc)
+
+        if user is None:
+            user = web_user
+
+        if check_private and self._is_private_inaccessible(user):
+            name = user.get("username") or handle
+            self.extractor.log.warning(
+                "%s is a private profile. Provide Instagram cookies to "
+                "download posts.", name)
 
         return self.extractor._assign_user(user)
+
+    def _is_private_inaccessible(self, user):
+        if not user or not user.get("is_private"):
+            return False
+        fs = user.get("friendship_status")
+        if fs and fs.get("following"):
+            return False
+        if user.get("followed_by_viewer"):
+            return False
+        return True
+
+    def _guard_private(self, handle):
+        user = self.user(handle)
+        if self._is_private_inaccessible(user):
+            return None
+        return user
 
     def user_collection(self, collection_id):
         endpoint = f"/v1/feed/collection/{collection_id}/posts/"
@@ -1045,6 +1174,9 @@ class InstagramAPI():
         return self._pagination(endpoint, params, media=True)
 
     def user_feed(self, handle):
+        user = self._guard_private(handle)
+        if user is None:
+            return ()
         variables = {
             "after"   : None,
             "before"  : None,
@@ -1058,7 +1190,7 @@ class InstagramAPI():
             "first"   : 12,
             "include_multi_captions": True,
             "last"    : None,
-            "username": self.user(handle)["username"],
+            "username": user["username"],
             "__relay_internal__pv__"
             "PolarisSEOIsCrawlerrelayprovider": False,
         }
@@ -1068,7 +1200,10 @@ class InstagramAPI():
             "xdt_api__v1__feed__user_timeline_graphql_connection")
 
     def user_reels(self, handle):
-        user_id = str(self.user(handle)["id"])
+        user = self._guard_private(handle)
+        if user is None:
+            return ()
+        user_id = str(user["id"])
 
         variables = {
             "after": None,
@@ -1086,9 +1221,12 @@ class InstagramAPI():
             "fetch__XDTUserDict", "/reels")
 
     def user_reposts(self, handle):
+        user = self._guard_private(handle)
+        if user is None:
+            return ()
         variables = {
             "max_id": None,
-            "id"    : str(self.user(handle)["id"]),
+            "id"    : str(user["id"]),
         }
 
         return self._pagination_graphql(
@@ -1096,13 +1234,16 @@ class InstagramAPI():
             "fetch__XDTUserDict", "/reposts")
 
     def user_tagged(self, handle):
+        user = self._guard_private(handle)
+        if user is None:
+            return ()
         variables = {
             "after"  : None,
             "before" : None,
             "count"  : 12,
             "first"  : 12,
             "last"   : None,
-            "user_id": str(self.user(handle)["id"]),
+            "user_id": str(user["id"]),
         }
 
         return self._pagination_graphql(
@@ -1180,7 +1321,12 @@ class InstagramAPI():
             extr.cache_update(self._extract_opname_info, name, info,
                               _exp=86400, _mem=False)
 
-        return opname_map[opname]
+        if opname in opname_map:
+            return opname_map[opname]
+        if docid := QUERIES.get(opname):
+            extr.log.debug("Using built-in doc_id for %s", opname)
+            return (docid, None)
+        raise KeyError(opname)
 
     def _webpage(self, path):
         headers = {

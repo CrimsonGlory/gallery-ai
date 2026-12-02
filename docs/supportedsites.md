@@ -278,6 +278,12 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://SHOP.booth.pm/">Shops</span></td>
     <td></td>
 </tr>
+<tr id="box" title="box">
+    <td>Box</td>
+    <td>https://app.box.com/</td>
+    <td><span title="https://app.box.com/s/abcdefghijklmnop">Shared Links</span></td>
+    <td></td>
+</tr>
 <tr id="bunkr" title="bunkr">
     <td>BUNKR</td>
     <td>https://bunkr.cr/</td>
@@ -592,6 +598,12 @@ Consider all listed sites to potentially be NSFW.
     <td><span title="https://fikfap.com/hash/HASH">Hashtags</span> |
         <span title="https://fikfap.com/user/USER/post/12345">Posts</span> |
         <span title="https://fikfap.com/user/USER">User Profiles</span></td>
+    <td></td>
+</tr>
+<tr id="filesfm" title="filesfm">
+    <td>Files.fm</td>
+    <td>https://files.fm/</td>
+    <td><span title="https://files.fm/u/abcdefgh">Folders</span></td>
     <td></td>
 </tr>
 <tr id="filester" title="filester">
@@ -1366,6 +1378,12 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://www.pholder.com/u/USER">User Profiles</span></td>
     <td></td>
 </tr>
+<tr id="photopick" title="photopick">
+    <td>Photo-Pick</td>
+    <td>https://www.photo-pick.com/</td>
+    <td><span title="https://www.photo-pick.com/online/AbCdEfGh.link">Albums</span></td>
+    <td></td>
+</tr>
 <tr id="photovogue" title="photovogue">
     <td>PhotoVogue</td>
     <td>https://www.vogue.com/photovogue/</td>
@@ -1814,6 +1832,12 @@ Consider all listed sites to potentially be NSFW.
     <td>https://tcbonepiecechapters.com/</td>
     <td><span title="https://tcbonepiecechapters.com/chapters/123/MANGA-chapter-123">Chapters</span> |
         <span title="https://tcbonepiecechapters.com/mangas/123/MANGA">Manga</span></td>
+    <td></td>
+</tr>
+<tr id="telegram" title="telegram">
+    <td>Telegram</td>
+    <td>https://t.me/</td>
+    <td><span title="https://t.me/telegram">User Profiles</span></td>
     <td></td>
 </tr>
 <tr id="telegraph" title="telegraph">
