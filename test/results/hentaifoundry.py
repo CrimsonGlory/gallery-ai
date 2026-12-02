@@ -183,6 +183,61 @@ Sorry for the bad quality, I made it on after effect because Flash works like sh
 },
 
 {
+    "#url"     : "https://www.hentai-foundry.com/pictures/user/camiloStarman/1208171/Revenant-Elden-Ring-Nightreign.-.",
+    "#comment" : 'onClick="this.src= (#686)',
+    "#class"   : hentaifoundry.HentaifoundryImageExtractor,
+    "#results" : "https://pictures.hentai-foundry.com/c/camiloStarman/1208171/camiloStarman-1208171-Revenant_Elden_Ring_Nightreign._..jpg",
+
+    "artist"     : "camiloStarman",
+    "date"       : "dt:2026-10-22 20:36:17",
+    "extension"  : "jpg",
+    "filename"   : "camiloStarman-1208171-Revenant_Elden_Ring_Nightreign._.",
+    "width"      : 1356,
+    "height"     : 1500,
+    "index"      : 1208171,
+    "media"      : "Digital drawing or painting",
+    "score"      : range(100, 500),
+    "src"        : "https://pictures.hentai-foundry.com/c/camiloStarman/1208171/camiloStarman-1208171-Revenant_Elden_Ring_Nightreign._..jpg",
+    "title"      : "Revenant / Elden Ring Nightreign. 💀🤍👻.",
+    "user"       : "camiloStarman",
+    "views"      : range(6000, 50000),
+    "description": """\
+You can find more art and different versions on my Patreon.
+
+
+  
+https://www.patreon.com/c/CamiloStarman
+https://www.instagram.com/camilo_starman/
+https://x.com/camilo_starman\
+""",
+    "categories" : [
+        "Games",
+        "Dark Souls",
+    ],
+    "ratings"    : [
+        "Nudity",
+        "Sexual content",
+        "Contains female nudity",
+    ],
+    "tags"       : [
+        "darksouls",
+        "darksoulsfanart",
+        "elden",
+        "elden-ring",
+        "elden-ring-nightreign",
+        "eldenreing",
+        "fanart",
+        "fromsoftware",
+        "gamer",
+        "gaming",
+        "nightreign",
+        "revenant",
+        "spicy",
+        "waifu",
+    ],
+},
+
+{
     "#url"     : "https://www.hentai-foundry.com/stories/user/SnowWolf35",
     "#category": ("", "hentaifoundry", "stories"),
     "#class"   : hentaifoundry.HentaifoundryStoriesExtractor,
