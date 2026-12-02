@@ -9,7 +9,9 @@ They are plain-text files containing:
 - [Comments](#comments)
 
 See [docs/options](/docs/options.md#input-options)
-for available input file command-line options.
+for available input file command-line options
+and [`input-files`](configuration.rst#input-files)
+for configuration file options.
 
 
 ## Options
