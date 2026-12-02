@@ -64,6 +64,30 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://vipergirls.to/threads/16387087-Women-wearing-ballet-flats",
+    "#comment" : "'Member Content' thread",
+    "#class"   : vipergirls.VipergirlsThreadExtractor,
+    "#auth"    : False,
+    "#exception": "AuthRequired",
+},
+
+{
+    "#url"     : "https://vipergirls.to/threads/3581686-Masturbation-Lonely-Girls-Excite-The-Imagination!-Release!-only-SD",
+    "#comment" : "1000+ pages thread (gh#9924)",
+    "#class"   : vipergirls.VipergirlsThreadExtractor,
+    "#range"   : "1-3",
+    "#results" : (
+        "https://pimpandhost.com/image/364048472",
+        "https://pimpandhost.com/image/364048488",
+        "https://pimpandhost.com/image/364085817",
+    ),
+
+    "forum_title" : "Softcore Videos",
+    "thread_id"   : "3581686",
+    "thread_title": "Masturbation Lonely Girls Excite The Imagination Release only SD",
+},
+
+{
     "#url"     : "https://vipergirls.to/threads/4328304-2011-05-28-Danica-Simply-Beautiful-x112-4500x3000?p=116038081&viewfull=1#post116038081",
     "#category": ("", "vipergirls", "post"),
     "#class"   : vipergirls.VipergirlsPostExtractor,
