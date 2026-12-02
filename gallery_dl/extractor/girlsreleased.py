@@ -45,22 +45,20 @@ class GirlsreleasedSetExtractor(GirlsreleasedExtractor):
     example = "https://girlsreleased.com/set/12345"
 
     def items(self):
-        url = f"{self.root}/api/0.2/set/{self.groups[0]}"
-        payload = self.request_json(url)
-        json = payload.get("set") if payload.__class__ is dict else None
-        if not json:
-            raise self.exc.NotFoundError("set")
+        url = f"{self.root}/api/0.3/set/{self.groups[0]}"
+        # 0.3 payload: [id, name, _, site, images, models]
+        sid, name, _, site, images, models = self.request_json(url)["set"][:6]
+        sid = str(sid)
         data = {
-            "title": json["name"] or json["id"],
-            "id": json["id"],
-            "site": json["site"],
-            "model": [model for _, model in json["models"]],
-            "date": self.parse_timestamp(json["date"]),
-            "count": len(json["images"]),
-            "url": "https://girlsreleased.com/set/" + json["id"],
+            "title": name or sid,
+            "id": sid,
+            "site": site,
+            "model": [model for _, model in models],
+            "count": len(images),
+            "url": "https://girlsreleased.com/set/" + sid,
         }
         yield Message.Directory, "", data
-        for data["num"], image in enumerate(json["images"], 1):
+        for data["num"], image in enumerate(images, 1):
             text.nameext_from_url(image[5], data)
             yield Message.Queue, image[3], data
 

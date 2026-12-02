@@ -19,21 +19,19 @@ __tests__ = (
     "title"     : "Monadiko",
     "model"     : ["Mia Sollis"],
     "site"      : "sexart.com",
-    "date"      : "dt:2014-07-27 07:57:19",
 },
 
 {
     "#url"     : "https://girlsreleased.com/set/124943",
     "#category": ("", "girlsreleased", "set"),
     "#class"   : girlsreleased.GirlsreleasedSetExtractor,
-    "#pattern" : r"https://(?:imx\.to/i/\w+|pixhost\.cc/show/\d+/.+)",
+    "#pattern" : r"https://pixhost\.cc/show/\d+/.+",
     "#count"   : 79,
 
     "id"        : "124943",
     "title"     : "124943",
     "model"     : ["Iveta"],
     "site"      : "errotica-archives.com",
-    "date"      : "dt:2022-02-21 14:08:32",
 },
 
 {
