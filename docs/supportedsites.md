@@ -1497,6 +1497,16 @@ Consider all listed sites to potentially be NSFW.
         <span title="http://www.poringa.net/USER">User Profiles</span></td>
     <td></td>
 </tr>
+<tr id="porngifpic" title="porngifpic">
+    <td>PornGifPic</td>
+    <td>https://www.porngifpic.com/</td>
+    <td><span title="https://www.porngifpic.com/board/TITLE-0123456789abcdef01234567">Boards</span> |
+        <span title="https://www.porngifpic.com/category/Big%20Tits">Categories</span> |
+        <span title="https://www.porngifpic.com/pin/TITLE-0123456789abcdef01234567">Pins</span> |
+        <span title="https://www.porngifpic.com/search/blonde">Search Results</span> |
+        <span title="https://www.porngifpic.com/user-profile/USER">User Profiles</span></td>
+    <td></td>
+</tr>
 <tr id="pornhub" title="pornhub">
     <td>Pornhub</td>
     <td>https://www.pornhub.com/</td>
