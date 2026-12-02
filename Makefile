@@ -65,7 +65,7 @@ requirements/windows: scripts/requirements.py requirements/versions requirements
 	$(PYTHON) scripts/requirements.py -i requirements/versions -i requirements/versions_pyinstaller -D --windows --x64 --py14 -o requirements/windows
 
 requirements/linux: scripts/requirements.py requirements/versions requirements/versions_pyinstaller requirements/versions_secretstorage
-	$(PYTHON) scripts/requirements.py -i requirements/versions -i requirements/versions_pyinstaller -i requirements/versions_secretstorage -D --glibc --x64 --py10 --py14 -o requirements/linux
+	$(PYTHON) scripts/requirements.py -i requirements/versions -i requirements/versions_pyinstaller -i requirements/versions_secretstorage -D --glibc --x64 --py14 -o requirements/linux
 
 requirements/macos: scripts/requirements.py requirements/versions requirements/versions_pyinstaller
 	$(PYTHON) scripts/requirements.py -i requirements/versions -i requirements/versions_pyinstaller -D --macos --x64 --arm64 --py14 -o requirements/macos
