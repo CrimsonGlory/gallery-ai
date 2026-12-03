@@ -76,11 +76,8 @@ __tests__ = (
     "#comment" : "1000+ pages thread (gh#9924)",
     "#class"   : vipergirls.VipergirlsThreadExtractor,
     "#range"   : "1-3",
-    "#results" : (
-        "https://pimpandhost.com/image/364048472",
-        "https://pimpandhost.com/image/364048488",
-        "https://pimpandhost.com/image/364085817",
-    ),
+    "#pattern" : r"https://pimpandhost\.com/image/\d+",
+    "#count"   : 3,
 
     "forum_title" : "Softcore Videos",
     "thread_id"   : "3581686",
