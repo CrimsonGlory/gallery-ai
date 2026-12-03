@@ -21,11 +21,12 @@ __tests__ = (
     "#class"   : cgcosplay.CgcosplayPostExtractor,
     "#count"   : 54,
 
-    "post_id"  : 212600,
-    "title"    : "Coser@Aumx1a",
-    "date"     : "dt:2025-03-08 00:00:00",
-    "categories": ["c", "social-coser", "video"],
-    "tags"     : ["cosplay", "luxlo"],
+    "post_id"    : 212600,
+    "title"      : "Coser@Aumx1a",
+    "description": "",
+    "date"       : "dt:2025-03-08 08:07:00",
+    "categories" : ["c", "social-coser", "video"],
+    "tags"       : ["cosplay", "luxlo"],
 },
 
 {

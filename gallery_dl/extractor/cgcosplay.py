@@ -6,17 +6,14 @@
 
 """Extractors for https://cgcosplay.org/"""
 
-import re
-
-from .. import text, util
 from .common import Extractor, Message
+from .. import text, util
 
 BASE_PATTERN = r"(?:https?://)?(?:www\.)?cgcosplay\.org"
 
 
 class CgcosplayExtractor(Extractor):
     """Base class for cgcosplay extractors"""
-
     category = "cgcosplay"
     root = "https://cgcosplay.org"
     directory_fmt = ("{category}", "{post_id} {title}")
@@ -27,59 +24,35 @@ class CgcosplayExtractor(Extractor):
 
 class CgcosplayPostExtractor(CgcosplayExtractor):
     """Extractor for individual cgcosplay posts"""
-
     subcategory = "post"
-    pattern = BASE_PATTERN + r"/(\d+)/?"
+    pattern = BASE_PATTERN + r"/(\d+)"
     example = "https://cgcosplay.org/212600/"
 
     def items(self):
-        page = self.request(self.url, notfound=self.subcategory).text
+        post_id = self.groups[0]
+        url = f"{self.root}/{post_id}/"
+        page = self.request(url, notfound=self.subcategory).text
+        extr = text.extract_from(page)
 
-        # title (heading may close as '</h2 >' with a space)
-        title = text.unescape(
-            re.sub(
-                r"<[^>]+>",
-                "",
-                text.extr(page, '<h2 class="elementor-heading-title', "</h2'"),
-            )
-        ).strip()
-        if not title:
-            title = text.unescape(text.extr(page, "<title>", "</title>"))
-            title = title.replace(" – CG Cosplay", "").strip()
-
-        # date (e.g. 'March 8, 2025')
-        date = self.parse_datetime(
-            text.unescape(text.extr(page, "<time>", "</time>")).strip(), "%B %d, %Y"
-        )
-
-        # description
-        description = text.unescape(
-            text.extr(page, '<meta name="description" content="', '"')
-        )
-
-        # categories (from the page info blocks)
-        categories = []
-        for block in text.extract_iter(page, 'itemprop="about"', "</li>"):
-            categories.extend(
-                re.findall(r'href="https://cgcosplay\.org/category/([^"/]+)/"', block)
-            )
-        categories = [text.unescape(name) for name in util.unique(categories)]
-
-        # tags
-        tags = [
-            text.unescape(name)
-            for name in util.unique(
-                re.findall(r'href="https://cgcosplay\.org/tag/([^"/]+)/"', page)
-            )
-        ]
+        descr = extr('name="description" content="', '"')
+        title = (extr("<h2", "<") or
+                 extr("<title", "<").replace(" – CG Cosplay", ""))
+        categories = text.extract_iter(
+            extr('itemprop="about"', "</li>"),
+            'href="https://cgcosplay.org/category/', "/")
+        date = extr('<time>', '<')
+        tags = text.extract_iter(
+            extr('itemprop="about"', "</li>"),
+            'href="https://cgcosplay.org/tag/', "/")
+        date = f"{date} {extr('<time>', '<')}"
 
         data = {
-            "post_id": text.parse_int(self.groups[0]),
-            "title": title,
-            "date": date,
-            "description": description,
-            "categories": categories,
-            "tags": tags,
+            "post_id": text.parse_int(post_id),
+            "title"  : text.unescape(title[title.find(">")+1:].strip()),
+            "date"   : self.parse_datetime(date, "%B %d, %Y %I:%M %p"),
+            "tags"   : [text.unquote(t) for t in tags],
+            "categories" : [text.unquote(c) for c in categories],
+            "description": text.unescape(descr),
         }
 
         # images from the elementor image-gallery widgets
