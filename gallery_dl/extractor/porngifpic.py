@@ -11,14 +11,13 @@ from .. import text
 
 BASE_PATTERN = r"(?:https?://)?(?:www\.)?porngifpic\.com"
 ID_PATTERN = r"(?:[^/?#]+-)?([0-9a-f]{24})"
-TRAILING_PATTERN = r"(?:[/?#]|$)"
 
 
 class PorngifpicExtractor(Extractor):
     """Base class for porngifpic extractors"""
     category = "porngifpic"
     root = "https://www.porngifpic.com"
-    api = root + "/api"
+    root_api = root + "/api"
     directory_fmt = ("{category}",)
     filename_fmt = "{id}_{filename}.{extension}"
     archive_fmt = "{id}"
@@ -38,29 +37,34 @@ class PorngifpicExtractor(Extractor):
     def pins(self):
         raise NotImplementedError
 
-    def _pagination(self, path, params=None, page_key="pg"):
-        params = dict(params or {})
-        page = 1
+    def _pagination(self, path, params=None, page_key="pg", callback=None):
+        if params is None:
+            params = {}
+        url = self.root_api + path
+        pnum = 1
 
         while True:
-            params[page_key] = page
-            data = self.request_json(self.api + path, params=params)
+            params[page_key] = pnum
+            data = self.request_json(url, params=params)
 
-            pins = data.get("pins") or ()
+            pins = data.get("pins")
             if not pins:
-                return
+                break
+            if callback is not None:
+                callback(data)
+                callback = None
             yield from pins
 
             total_pages = data.get("totalPages")
-            if total_pages is not None and page >= total_pages:
+            if total_pages is not None and pnum >= total_pages:
                 return
-            page += 1
+            pnum += 1
 
     def _pin_data(self, pin):
         data = {
             "id"        : pin["_id"],
             "title"     : pin.get("title") or "",
-            "tags"      : pin.get("tags") or [],
+            "tags"      : pin.get("tags") or (),
             "width"     : pin.get("width"),
             "height"    : pin.get("height"),
             "saves"     : pin.get("savesCount"),
@@ -86,25 +90,24 @@ class PorngifpicExtractor(Extractor):
 class PorngifpicPinExtractor(PorngifpicExtractor):
     """Extractor for individual pins on porngifpic.com"""
     subcategory = "pin"
-    pattern = BASE_PATTERN + r"/pin/" + ID_PATTERN + TRAILING_PATTERN
+    pattern = BASE_PATTERN + r"/pin/" + ID_PATTERN
     example = "https://www.porngifpic.com/pin/TITLE-0123456789abcdef01234567"
 
     def pins(self):
         pin_id = self.groups[0]
         return (self.request_json(
-            f"{self.api}/pins/{pin_id}", notfound="pin"),)
+            f"{self.root_api}/pins/{pin_id}", notfound="pin"),)
 
 
 class PorngifpicCategoryExtractor(PorngifpicExtractor):
     """Extractor for category listings on porngifpic.com"""
     subcategory = "category"
     directory_fmt = ("{category}", "{tag}")
-    pattern = BASE_PATTERN + r"/category/([^/?#]+)" + TRAILING_PATTERN
-    example = "https://www.porngifpic.com/category/Big%20Tits"
+    pattern = BASE_PATTERN + r"/category/([^/?#]+)"
+    example = "https://www.porngifpic.com/category/CATEGORY"
 
     def pins(self):
-        tag = text.unquote(self.groups[0])
-        self.kwdict["tag"] = tag
+        self.kwdict["tag"] = tag = text.unquote(self.groups[0])
         return self._pagination("/pins", {"tags": tag})
 
 
@@ -112,12 +115,11 @@ class PorngifpicSearchExtractor(PorngifpicExtractor):
     """Extractor for search results on porngifpic.com"""
     subcategory = "search"
     directory_fmt = ("{category}", "search", "{search}")
-    pattern = BASE_PATTERN + r"/search/([^/?#]+)" + TRAILING_PATTERN
+    pattern = BASE_PATTERN + r"/search/([^/?#]+)"
     example = "https://www.porngifpic.com/search/blonde"
 
     def pins(self):
-        term = text.unquote(self.groups[0])
-        self.kwdict["search"] = term
+        self.kwdict["search"] = term = text.unquote(self.groups[0])
         return self._pagination("/pins", {"search": term})
 
 
@@ -125,16 +127,14 @@ class PorngifpicUserExtractor(PorngifpicExtractor):
     """Extractor for user profiles on porngifpic.com"""
     subcategory = "user"
     directory_fmt = ("{category}", "{user}")
-    pattern = BASE_PATTERN + r"/user-profile/([^/?#]+)" + TRAILING_PATTERN
+    pattern = BASE_PATTERN + r"/user-profile/([^/?#]+)"
     example = "https://www.porngifpic.com/user-profile/USER"
 
     def pins(self):
-        user_id = self.groups[0]
+        self.kwdict["user_id"] = user_id = self.groups[0]
         user = self.request_json(
-            f"{self.api}/users/{user_id}", notfound="user")
+            f"{self.root_api}/users/{user_id}", notfound="user")
         self.kwdict["user"] = user.get("username") or user_id
-        self.kwdict["user_id"] = user_id
-        # the user endpoints use 'page' instead of 'pg'
         return self._pagination(f"/users/{user_id}/pins", page_key="page")
 
 
@@ -142,36 +142,20 @@ class PorngifpicBoardExtractor(PorngifpicExtractor):
     """Extractor for boards on porngifpic.com"""
     subcategory = "board"
     directory_fmt = ("{category}", "{board}")
-    pattern = BASE_PATTERN + r"/board/" + ID_PATTERN + TRAILING_PATTERN
+    pattern = BASE_PATTERN + r"/board/" + ID_PATTERN
     example = "https://www.porngifpic.com/board/TITLE-0123456789abcdef01234567"
 
     def pins(self):
-        board_id = self.groups[0]
-        page = 1
+        return self._pagination(
+            "/boards/" + self.groups[0], callback=self._extract_board)
 
-        while True:
-            data = self.request_json(
-                f"{self.api}/boards/{board_id}", params={"pg": page},
-                notfound="board")
-
-            if page == 1:
-                board = data.get("board") or {}
-                preview = data.get("boardPreview") or {}
-                creator = board.get("creator") or {}
-                self.kwdict.update({
-                    "board"            : preview.get("name") or board_id,
-                    "board_id"         : board_id,
-                    "board_description": board.get("description"),
-                    "board_creator"    : creator.get("username"),
-                    "board_creator_id" : creator.get("_id"),
-                })
-
-            pins = data.get("pins") or ()
-            if not pins:
-                return
-            yield from pins
-
-            total_pages = data.get("totalPages")
-            if total_pages is not None and page >= total_pages:
-                return
-            page += 1
+    def _extract_board(self, data):
+        board = data.get("board") or {}
+        preview = data.get("boardPreview") or {}
+        creator = board.get("creator") or {}
+        kw = self.kwdict
+        kw["board"] = preview.get("name") or self.groups[0]
+        kw["board_id"] = self.groups[0]
+        kw["board_creator"] = creator.get("username")
+        kw["board_creator_id"] = creator.get("_id")
+        kw["board_description"] = board.get("description")
