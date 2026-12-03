@@ -195,6 +195,7 @@ CATEGORY_MAP = {
     "pixhost"        : "PiXhost",
     "pixiv"          : "[pixiv]",
     "pixiv-novel"    : "[pixiv] Novels",
+    "porngifpic"     : "PornGifPic",
     "pornimage"      : "Porn Image",
     "pornpics"       : "PornPics.com",
     "pornreactor"    : "PornReactor",

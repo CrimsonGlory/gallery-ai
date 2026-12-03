@@ -200,6 +200,7 @@ modules = [
     "plurk",
     "poipiku",
     "poringa",
+    "porngifpic",
     "pornhub",
     "pornpics",
     "pornstarstube",
