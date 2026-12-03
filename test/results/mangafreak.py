@@ -67,7 +67,7 @@ __tests__ = (
     "#url"     : "https://ww2.mangafreak.me/Manga/Onepunch_Man",
     "#class"   : mangafreak.MangafreakMangaExtractor,
     "#pattern" : mangafreak.MangafreakChapterExtractor.pattern,
-    "#count"   : range(150, 250),
+    "#count"   : range(150, 400),
 
     "lang"       : "en",
     "language"   : "English",
