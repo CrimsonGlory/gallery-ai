@@ -300,6 +300,12 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://files.catbox.moe/NAME.EXT">Files</span></td>
     <td></td>
 </tr>
+<tr id="cgcosplay" title="cgcosplay">
+    <td>CG Cosplay</td>
+    <td>https://cgcosplay.org/</td>
+    <td><span title="https://cgcosplay.org/12345/">Posts</span></td>
+    <td></td>
+</tr>
 <tr id="naver-chzzk" title="naver-chzzk">
     <td>CHZZK</td>
     <td>https://chzzk.naver.com/</td>
@@ -337,12 +343,6 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://civitai.red/user/USER/posts">User Posts</span> |
         <span title="https://civitai.red/user/USER/videos">User Videos | Video Reactions</span> |
         <span title="https://civitai.red/videos">Video Listings</span></td>
-    <td></td>
-</tr>
-<tr id="cgcosplay" title="cgcosplay">
-    <td>CG Cosplay</td>
-    <td>https://cgcosplay.org/</td>
-    <td><span title="https://cgcosplay.org/ID/">Posts</span></td>
     <td></td>
 </tr>
 <tr id="clonr" title="clonr">

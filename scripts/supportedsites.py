@@ -55,6 +55,7 @@ CATEGORY_MAP = {
     "bunkr"          : "BUNKR",
     "celebforum"     : "celebforum",
     "cfake"          : "Celebrity Fakes",
+    "cgcosplay"      : "CG Cosplay",
     "cien"           : "Ci-en",
     "cohost"         : "cohost!",
     "comedywildlifephoto": "Comedy Wildlife Photography Awards",

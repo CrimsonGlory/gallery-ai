@@ -26,7 +26,7 @@ class CgcosplayPostExtractor(CgcosplayExtractor):
     """Extractor for individual cgcosplay posts"""
     subcategory = "post"
     pattern = BASE_PATTERN + r"/(\d+)"
-    example = "https://cgcosplay.org/212600/"
+    example = "https://cgcosplay.org/12345/"
 
     def items(self):
         post_id = self.groups[0]
