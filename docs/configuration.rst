@@ -648,6 +648,7 @@ Default
         ``arcalive``        |
         ``artfight``        |
         ``booth``           |
+        ``cgcosplay``       |
         ``civitai``         |
         ``[Danbooru]``      |
         ``[E621]``          |
@@ -2363,6 +2364,16 @@ Description
         Match URLs with *all* possible TLDs (e.g. ``bunkr.xyz`` or ``bunkrrr.duck``)
     ``false``
         Match only URLs with known TLDs
+
+
+extractor.cgcosplay.videos
+--------------------------
+Type
+    ``bool``
+Default
+    ``true``
+Description
+    Download video embeds.
 
 
 extractor.[chevereto].password
