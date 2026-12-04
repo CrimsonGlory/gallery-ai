@@ -47,6 +47,7 @@ modules = [
     "bunkr",
     "cara",
     "catbox",
+    "cgcosplay",
     "chevereto",
     "cien",
     "civitai",
