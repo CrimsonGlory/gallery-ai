@@ -12,7 +12,7 @@ __tests__ = (
     "#url"     : "https://hentaifox.com/gallery/56622/",
     "#category": ("IMHentai", "hentaifox", "gallery"),
     "#class"   : imhentai.ImhentaiGalleryExtractor,
-    "#pattern" : r"https://i\d*\.hentaifox\.com/\d+/\d+/\d+\.jpg",
+    "#pattern" : r"https://i\d*\.hentaifox(?:cd)?\.com/\d+/\d+/\d+\.jpg",
     "#count"   : 24,
 
     "count"     : 24,
