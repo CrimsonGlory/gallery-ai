@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-# Copyright 2018-2025 Mike Fährmann
+# Copyright 2018-2026 Mike Fährmann
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License version 2 as
@@ -21,7 +21,7 @@ import threading
 import http.server
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from gallery_dl import downloader, extractor, output, config, path  # noqa E402
+from gallery_dl import downloader, extractor, output, config, path, text  # noqa E402
 from gallery_dl.downloader.http import MIME_TYPES, SIGNATURE_CHECKS # noqa E402
 
 
@@ -237,6 +237,7 @@ class TestHTTPDownloader(TestDownloaderBase):
     @classmethod
     def setUpClass(cls):
         TestDownloaderBase.setUpClass()
+        config.setg("sleep-retries", "0")
         cls.downloader = downloader.find("http")(cls.job)
 
         host = "127.0.0.1"
@@ -308,6 +309,32 @@ class TestHTTPDownloader(TestDownloaderBase):
         self.assertEqual(log_info.output[0],
                          "WARNING:downloader.http:Empty file")
 
+    def test_http_empty_contentlength_invalid(self):
+        url = f"{self.address}/~NUL?cl=invalid"
+        pathfmt = self._prepare_destination(None, extension=None)
+        with self.assertLogs(self.downloader.log, "WARNING") as log_info:
+            success = self.downloader.download(url, pathfmt)
+        self.assertFalse(success)
+        retries = self.downloader.retries + 1
+        self.assertEqual(len(log_info.output), retries)
+        for i in range(retries):
+            self.assertEqual(
+                log_info.output[i],
+                f"WARNING:downloader.http:No data received ({i+1}/{retries})")
+
+    def test_http_empty_contentlength_missing(self):
+        url = f"{self.address}/~NUL?cl="
+        pathfmt = self._prepare_destination(None, extension=None)
+        with self.assertLogs(self.downloader.log, "WARNING") as log_info:
+            success = self.downloader.download(url, pathfmt)
+        self.assertFalse(success)
+        retries = self.downloader.retries + 1
+        self.assertEqual(len(log_info.output), retries)
+        for i in range(retries):
+            self.assertEqual(
+                log_info.output[i],
+                f"WARNING:downloader.http:No data received ({i+1}/{retries})")
+
 
 class TestTextDownloader(TestDownloaderBase):
 
@@ -330,13 +357,20 @@ class HttpRequestHandler(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self):
         try:
-            output = DATA[self.path[1:]]
+            path, sep, query = self.path[1:].partition("?")
+            output = DATA[path]
         except KeyError:
             self.send_response(404)
             self.wfile.write(self.path.encode())
             return
 
-        headers = {"Content-Length": len(output)}
+        if sep:
+            params = text.parse_query(query)
+            headers = {}
+            if cl := params.get("cl"):
+                headers["Content-Length"] = cl
+        else:
+            headers = {"Content-Length": len(output)}
 
         if "Range" in self.headers:
             status = 206
