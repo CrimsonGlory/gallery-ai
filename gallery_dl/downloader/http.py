@@ -341,11 +341,14 @@ class HttpDownloader(DownloaderBase):
                         self.log.warning(
                             result or "Invalid file signature bytes")
                         return False
-                if validate_ext and self._adjust_extension(
-                        pathfmt, file_header) and pathfmt.exists():
-                    pathfmt.temppath = ""
-                    response.close()
-                    return True
+                if validate_ext and (ext := self._adjust_extension(
+                        pathfmt, file_header)):
+                    if ext is ...:
+                        return False
+                    if pathfmt.exists():
+                        pathfmt.temppath = ""
+                        response.close()
+                        return True
 
             # set open mode
             if not offset:
@@ -368,7 +371,9 @@ class HttpDownloader(DownloaderBase):
                 elif offset:
                     if adjust_extension and \
                             pathfmt.extension in SIGNATURE_CHECKS:
-                        self._adjust_extension(pathfmt, fp.read(16))
+                        if self._adjust_extension(
+                                pathfmt, fp.read(16)) is ...:
+                            return False
                     fp.seek(offset)
 
                 self.out.start(pathfmt.path)
@@ -493,16 +498,25 @@ class HttpDownloader(DownloaderBase):
 
     def _adjust_extension(self, pathfmt, file_header):
         """Check filename extension against file header"""
-        if not SIGNATURE_CHECKS[pathfmt.extension](file_header):
-            for ext, check in SIGNATURE_CHECKS.items():
-                if check(file_header):
-                    self.log.debug(
-                        "Adjusting filename extension of '%s' to '%s'",
-                        pathfmt.filename, ext)
-                    pathfmt.set_extension(ext)
-                    pathfmt.build_path()
-                    return True
-        return False
+        if SIGNATURE_CHECKS[pathfmt.extension](file_header):
+            return False
+
+        for ext, check in SIGNATURE_CHECKS.items():
+            if check(file_header):
+                if ext == "html":
+                    self.log.warning("HTML response")
+                    return ...
+                self.log.debug(
+                    "Adjusting filename extension of '%s' to '%s'",
+                    pathfmt.filename, ext)
+                pathfmt.set_extension(ext)
+                pathfmt.build_path()
+                return True
+
+        self.log.debug(
+            "Unable to determine correct filename extension of '%s'",
+            pathfmt.filename)
+        return None
 
 
 MIME_TYPES = {

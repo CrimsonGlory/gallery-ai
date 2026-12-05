@@ -259,6 +259,14 @@ class TestHTTPDownloader(TestDownloaderBase):
             self, f"{self.address}/{ext}", input, output,
             extension, expected_extension)
 
+    def _run_test_fail(self, path):
+        url = self.address + path
+        pathfmt = self._prepare_destination(None, extension=None)
+        with self.assertLogs(self.downloader.log, "WARNING") as log_info:
+            success = self.downloader.download(url, pathfmt)
+        self.assertFalse(success)
+        return log_info.output
+
     def tearDown(self):
         self.downloader.minsize = self.downloader.maxsize = None
 
@@ -301,39 +309,26 @@ class TestHTTPDownloader(TestDownloaderBase):
         self.assertEqual(pathfmt.temppath, "")
 
     def test_http_empty(self):
-        url = f"{self.address}/~NUL"
-        pathfmt = self._prepare_destination(None, extension=None)
-        with self.assertLogs(self.downloader.log, "WARNING") as log_info:
-            success = self.downloader.download(url, pathfmt)
-        self.assertFalse(success)
-        self.assertEqual(log_info.output[0],
-                         "WARNING:downloader.http:Empty file")
+        out = self._run_test_fail("/~NUL")
+        self.assertEqual(out[0], "WARNING:downloader.http:Empty file")
 
     def test_http_empty_contentlength_invalid(self):
-        url = f"{self.address}/~NUL?cl=invalid"
-        pathfmt = self._prepare_destination(None, extension=None)
-        with self.assertLogs(self.downloader.log, "WARNING") as log_info:
-            success = self.downloader.download(url, pathfmt)
-        self.assertFalse(success)
+        out = self._run_test_fail("/~NUL?cl=invalid")
         retries = self.downloader.retries + 1
-        self.assertEqual(len(log_info.output), retries)
+        self.assertEqual(len(out), retries)
         for i in range(retries):
             # libcurl rejects invalid Content-Length (curl error 8)
-            self.assertIn("Invalid Content-Length", log_info.output[i])
+            self.assertIn("Invalid Content-Length", out[i])
             self.assertTrue(
-                log_info.output[i].endswith(f"({i+1}/{retries})"))
+                out[i].endswith(f"({i+1}/{retries})"))
 
     def test_http_empty_contentlength_missing(self):
-        url = f"{self.address}/~NUL?cl="
-        pathfmt = self._prepare_destination(None, extension=None)
-        with self.assertLogs(self.downloader.log, "WARNING") as log_info:
-            success = self.downloader.download(url, pathfmt)
-        self.assertFalse(success)
+        out = self._run_test_fail("/~NUL?cl=")
         retries = self.downloader.retries + 1
-        self.assertEqual(len(log_info.output), retries)
+        self.assertEqual(len(out), retries)
         for i in range(retries):
             self.assertEqual(
-                log_info.output[i],
+                out[i],
                 f"WARNING:downloader.http:No data received ({i+1}/{retries})")
 
     def test_http_contentlength_missing_with_data(self):
@@ -343,6 +338,10 @@ class TestHTTPDownloader(TestDownloaderBase):
         self.assertTrue(success)
         with pathfmt.open("rb") as fp:
             self.assertEqual(fp.read(), DATA["jpg"])
+
+    def test_http_html_wrong_contenttype(self):
+        out = self._run_test_fail("/htm?ct=video/mp4")
+        self.assertEqual(out[0], "WARNING:downloader.http:HTML response")
 
 
 class TestTextDownloader(TestDownloaderBase):
@@ -378,6 +377,8 @@ class HttpRequestHandler(http.server.BaseHTTPRequestHandler):
             headers = {}
             if cl := params.get("cl"):
                 headers["Content-Length"] = cl
+            if ct := params.get("ct"):
+                headers["Content-Type"] = ct
         else:
             headers = {"Content-Length": len(output)}
 
@@ -479,7 +480,8 @@ MIME_TYPES = {
 def generate_tests():
     def generate_test(idx, ext, content):
         def test(self):
-            self._run_test(f"S{idx:>02}", None, content, "bin", ext)
+            extension = ext if ext in {"htm", "html"} else "bin"
+            self._run_test(f"S{idx:>02}", None, content, extension, ext)
         test.__name__ = f"test_http_ext_{idx:>02}_{ext}"
         return test
 
