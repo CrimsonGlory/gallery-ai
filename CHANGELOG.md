@@ -9,6 +9,9 @@
   - [telegram] add support for t.me profile pictures
 - **instagram**
   - warn on private profiles, suggest cookies, and download the profile picture
+### Downloaders
+- **http**
+  - retry/fail when not receiving any data
 
 ## 1.32.22 - 2026-12-04
 ### Extractors

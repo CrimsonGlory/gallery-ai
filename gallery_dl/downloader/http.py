@@ -373,7 +373,7 @@ class HttpDownloader(DownloaderBase):
 
                 self.out.start(pathfmt.path)
                 try:
-                    self.receive(fp, content, size, offset)
+                    bytes_downloaded = self.receive(fp, content, size, offset)
                 except (RequestException, SSLError) as exc:
                     msg = str(exc)
                     output.stderr_write("\n")
@@ -386,7 +386,14 @@ class HttpDownloader(DownloaderBase):
                     raise
 
                 # check file size
-                if size and (fsize := fp.tell()) < size:
+                if size is None:
+                    # curl_cffi may yield the whole body as the first
+                    # signature-check chunk, so count that as received data
+                    if not bytes_downloaded and not file_header:
+                        msg = "No data received"
+                        output.stderr_write("\n")
+                        continue
+                elif (fsize := fp.tell()) < size:
                     if (segmented := kwdict.get("_http_segmented")) and \
                             segmented is True or segmented == fsize:
                         tries -= 1
@@ -424,10 +431,16 @@ class HttpDownloader(DownloaderBase):
 
     def receive(self, fp, content, bytes_total, bytes_start):
         write = fp.write
+        bytes_downloaded = 0
+
         for data in content:
             if FLAGS.DOWNLOAD is not None:
-                return FLAGS.process("DOWNLOAD")
+                FLAGS.process("DOWNLOAD")
+                break
+            bytes_downloaded += len(data)
             write(data)
+
+        return bytes_downloaded
 
     def _receive_rate(self, fp, content, bytes_total, bytes_start):
         rate = self.rate() if self.rate else None
@@ -439,7 +452,8 @@ class HttpDownloader(DownloaderBase):
 
         for data in content:
             if FLAGS.DOWNLOAD is not None:
-                return FLAGS.process("DOWNLOAD")
+                FLAGS.process("DOWNLOAD")
+                break
             time_elapsed = time.monotonic() - time_start
             bytes_downloaded += len(data)
 
@@ -457,6 +471,8 @@ class HttpDownloader(DownloaderBase):
                 time_expected = bytes_downloaded / rate
                 if time_expected > time_elapsed:
                     time.sleep(time_expected - time_elapsed)
+
+        return bytes_downloaded
 
     def _find_extension(self, response):
         """Get filename extension from MIME type"""
