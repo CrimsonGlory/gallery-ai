@@ -1158,7 +1158,8 @@ Default
         ``vsco``
     ``"chrome"``
         ``comicartfans`` |
-        ``instagram``
+        ``instagram``    |
+        ``khinsider``
     ``null``
         otherwise
 Example
