@@ -1125,11 +1125,13 @@ class DataJob(Job):
         except exception.StopExtraction:
             pass
         except Exception as exc:
-            self.exception = exc
-            self.data.append((-1, {
+            msg = (-1, {
                 "error"  : exc.__class__.__name__,
                 "message": str(exc),
-            }))
+            })
+            self.out(msg)
+            self.exception = exc
+            self.data.append(msg)
         except BaseException:
             pass
 

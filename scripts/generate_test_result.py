@@ -79,7 +79,8 @@ def generate_test_result(args):
             djob.run()
 
         opts = generate_opts(
-            args, djob.data_urls, djob.data_meta, djob.exception, log_info)
+            args, djob.data_urls, djob.data_meta, djob.exception,
+            djob.extractor.status, log_info)
         ool = (len(opts) > 1 or "#options" in opts)
 
         if args.metadata:
@@ -109,7 +110,7 @@ def generate_head(args):
     return head
 
 
-def generate_opts(args, urls, meta=(), exc=None, log=None):
+def generate_opts(args, urls, meta=(), exc=None, status=0, log=None):
     opts = {}
 
     if args.auth is not None:
@@ -144,6 +145,9 @@ def generate_opts(args, urls, meta=(), exc=None, log=None):
         if "#range" in opts:
             opts["#range"] = opts.pop("#range")
         opts["#count"] = len(urls)
+
+    if args.status or status:
+        opts["#status"] = status
 
     if log is not None:
         if not log.records:
@@ -229,6 +233,7 @@ def parse_args(args=None):
     parser.add_argument("-o", "--option", dest="options", action="append")
     parser.add_argument("-O", "--only-matching", action="store_true")
     parser.add_argument("-r", "--range")
+    parser.add_argument("-s", "--status", action="store_true")
     parser.add_argument("URL")
 
     return parser.parse_args()
