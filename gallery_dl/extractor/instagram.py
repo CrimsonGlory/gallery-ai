@@ -382,6 +382,10 @@ class InstagramExtractor(Extractor):
                 "width_original" : width_orig,
                 "height"         : height,
                 "height_original": height_orig,
+                "likes"      : item.get("like_count"),
+                "comments"   : item.get("comment_count"),
+                "shares"     : (item.get("reshare_count") or
+                                item.get("media_repost_count")),
             }
 
             if manifest is not None:
@@ -390,6 +394,10 @@ class InstagramExtractor(Extractor):
                 media["owner"] = item["owner"]
             if "reshared_story_media_author" in item:
                 media["author"] = item["reshared_story_media_author"]
+            if "play_count" in item:
+                media["views"] = item["play_count"]
+            if "video_duration" in item:
+                media["duration"] = item["video_duration"]
             if "expiring_at" in item:
                 media["expires"] = self.parse_timestamp(item["expiring_at"])
             if "subscription_media_visibility" in item:
