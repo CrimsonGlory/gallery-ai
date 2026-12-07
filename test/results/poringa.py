@@ -14,6 +14,7 @@ __tests__ = (
     "#category": ("", "poringa", "post"),
     "#class"   : poringa.PoringaPostExtractor,
     "#count"   : 0,
+    "#status"  : 4,
 
     "count"    : 0,
     "post_id"  : "3051081",
