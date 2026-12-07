@@ -117,6 +117,9 @@ class BunkrAlbumExtractor(LolisafeAlbumExtractor):
                 if exc.status != 403:
                     raise
 
+                # recovered via another domain; drop the challenge/HTTP status
+                self.status &= ~exc.code
+
                 # CF challenge
                 root, path = self._split(url)
                 CF_DOMAINS.add(root)
