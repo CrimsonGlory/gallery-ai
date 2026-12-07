@@ -376,6 +376,7 @@ __tests__ = (
     "#comment" : "stream without replay (#8339)",
     "#class"   : weibo.WeiboStatusExtractor,
     "#count"   : 0,
+    "#status"  : 4,
     "#log"     : "~HttpError: '404 ' for 'https://wblive-out.api.weibo.com/2/wblive/room/play?id=1022:2321325216257942356128'",
 },
 
