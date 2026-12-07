@@ -2522,12 +2522,11 @@ class TwitterAPI():
                             (entry.get("entryId") or "").rpartition("-")[2])
                         continue
 
-                    tweet = item["tweet_results"]["result"]
-                    if "tombstone" in tweet:
-                        tweet = self._process_tombstone(
-                            entry, tweet["tombstone"])
-                        if not tweet:
-                            continue
+                    result = item["tweet_results"]["result"]
+                    if "tombstone" in result:
+                        self._process_tombstone(entry, result["tombstone"])
+                        continue
+                    tweet = result
 
                     if "tweet" in tweet:
                         tweet = tweet["tweet"]
