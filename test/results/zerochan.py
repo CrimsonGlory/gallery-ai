@@ -50,6 +50,7 @@ __tests__ = (
     "#comment" : "handle HttpError exception (#8313)",
     "#class"   : zerochan.ZerochanTagExtractor,
     "#count"   : 0,
+    "#status"  : 4,
 },
 
 {
@@ -261,6 +262,7 @@ __tests__ = (
     "#category": ("booru", "zerochan", "image"),
     "#class"   : zerochan.ZerochanImageExtractor,
     "#count"   : 0,
+    "#status"  : 4,
     "#log"     : "'deleted'",
 },
 
@@ -269,6 +271,7 @@ __tests__ = (
     "#category": ("booru", "zerochan", "image"),
     "#class"   : zerochan.ZerochanImageExtractor,
     "#count"   : 0,
+    "#status"  : 4,
     "#log"     : "'Not found'",
 },
 
