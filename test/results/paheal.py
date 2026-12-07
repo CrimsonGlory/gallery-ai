@@ -64,6 +64,7 @@ __tests__ = (
     "#category": ("shimmie2", "paheal", "tag"),
     "#class"   : paheal.PahealTagExtractor,
     "#count"   : 0,
+    "#status"  : 4,
 },
 
 {
@@ -146,6 +147,7 @@ __tests__ = (
     "#category": ("shimmie2", "paheal", "post"),
     "#class"   : paheal.PahealPostExtractor,
     "#count"   : 0,
+    "#status"  : 4,
 },
 
 )
