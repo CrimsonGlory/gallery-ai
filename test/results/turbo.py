@@ -84,6 +84,7 @@ __tests__ = (
     "#comment": "'Page not found'",
     "#class"  : turbo.TurboMediaExtractor,
     "#count"  : 0,
+    "#status" : 4,
 },
 
 {
