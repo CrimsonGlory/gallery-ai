@@ -58,10 +58,13 @@ class BehanceExtractor(Extractor):
             if exc.status != 403 or not (value := text.extr(
                     exc.response.text, "js_challenge_value=", ";")):
                 raise
+            code = exc.code
 
         kwargs["interval"] = False
         self.cookies.set("js_challenge_value", value, domain="www.behance.net")
-        return Extractor.request(self, url, **kwargs).text
+        page = Extractor.request(self, url, **kwargs).text
+        self.status &= ~code
+        return page
 
     def request_graphql(self, opname, variables):
         url = self.root + "/v3/graphql"
