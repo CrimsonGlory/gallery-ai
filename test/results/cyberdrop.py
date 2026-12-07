@@ -61,6 +61,7 @@ __tests__ = (
     "#category": ("lolisafe", "cyberdrop", "media"),
     "#class"   : cyberdrop.CyberdropMediaExtractor,
     "#count"   : 0,
+    "#status"  : 4,
 
     "album_id"     : "",
     "album_name"   : "",
