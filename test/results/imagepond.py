@@ -94,14 +94,22 @@ __tests__ = (
 
 {
     "#url"     : "https://www.imagepond.net/videos/Ew9BR9Ji",
+    "#comment" : "plural /videos/ URL expired",
+    "#category": ("chevereto", "imagepond", "file"),
+    "#class"   : imagepond.ImagepondFileExtractor,
+    "#exception": exception.AbortExtraction,
+},
+
+{
+    "#url"     : "https://www.imagepond.net/videos/zb8Fxy",
     "#comment" : "plural /videos/ URL",
     "#category": ("chevereto", "imagepond", "file"),
     "#class"   : imagepond.ImagepondFileExtractor,
-    "#results" : "https://media.imagepond.net/media/videos/Leela_Egli_I1z3t54F.mp4",
+    "#results" : "https://media.imagepond.net/media/100042393993a6bfa75fc505e9.mp4",
 
     "extension": "mp4",
-    "filename" : "Leela_Egli_I1z3t54F",
-    "id"       : "Ew9BR9Ji",
+    "filename" : "100042393993a6bfa75fc505e9",
+    "id"       : "chv_787880",
     "mime"     : "video/mp4",
     "type"     : "video",
 },
