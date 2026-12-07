@@ -418,6 +418,7 @@ __tests__ = (
     "#class"   : kemono.KemonoPostExtractor,
     "#options" : {"archives": True},
     "#range"   : "1-2",
+    "#status"  : 4,
 
     "archives": [
         {
@@ -727,6 +728,7 @@ __tests__ = (
         "order-posts": "asc",
     },
     "#range"   : "1",
+    "#status"  : 4,
     "#results" : "https://kemono.cr/data/ae/16/ae16db15cc15cc250db003964d6cd3cf2590863d925d96730871b6e75db3e69a.zip",
 
     "added"        : "2021-10-24T09:11:03.268740",
