@@ -306,6 +306,7 @@ __tests__ = (
     "#pattern" : r"https://(uploads.ungrounded.net(/alternate)?/(\d+/\d+_.+|tmp/.+)|img.ngfiles.com/)",
     "#range"   : "1-10",
     "#count"   : 10,
+    "#status"  : 1,
 
     "type": {"archive", "game"},
 },
