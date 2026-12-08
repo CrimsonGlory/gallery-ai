@@ -2525,13 +2525,31 @@ Type
 Default
     ``["image", "video", "download", "gallery"]``
 Description
-    Determines the type and order of files to download.
+    Determines the type (and order) of files to download.
 Available Types
     * ``image``
     * ``video``
     * ``cover``
     * ``download``
     * ``gallery``
+
+
+extractor.cien.order
+--------------------
+Type
+    ``string``
+Default
+    ``"option"``
+Description
+    Determines the order in which to download
+    `files <extractor.cien.files_>`__ of an ``article``.
+
+    ``"option"``
+        Download them in the order given by the
+        `files <extractor.cien.files_>`__ option
+    ``"article"``
+        Download them in the order in which
+        they appear on an ``article`` page
 
 
 extractor.civitai.api

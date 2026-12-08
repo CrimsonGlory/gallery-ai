@@ -68,6 +68,22 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://ci-en.dlsite.com/creator/25509/article/1172460",
+    "#comment" : "'order-files' option",
+    "#class"   : cien.CienArticleExtractor,
+    "#options" : {
+        "files"      : ["download", "video", "cover", "image"],
+        "order-files": "article",
+    },
+    "#pattern" : (
+        r"https://media.ci-en.jp/public/article_cover/creator/00025509/4992c704bd640717128fa8501e1aca78b78e8dcfeb47baf0375fb695719082a8/image-1280-c.jpg",
+        r"https://media.ci-en.jp/private/attachment/creator/00025509/d733070e5a3627accea46e631278186c4892a3b11552d5f80ef3d6563545f3a3/upload/translater.gif",
+        r"https://media.ci-en.jp/private/attachment/creator/00025509/7fd3c039d2277ba9541e82592aca6f6751f6c268404038ccbf1112bcf2f93357/upload/VP%201.05.4%20Tim-v9%20ENG%20rec%20v3.zip",
+        r"https://media.ci-en.jp/private/attachment/creator/00025509/fb3369e0f6f7c969a87628dd4c76c55a5121371ab347d29ee83a0823b222dbbc/upload/image-800.jpg",
+    ),
+},
+
+{
     "#url"     : "https://ci-en.net/creator/11962",
     "#class"   : cien.CienCreatorExtractor,
     "#pattern" : cien.CienArticleExtractor.pattern,
