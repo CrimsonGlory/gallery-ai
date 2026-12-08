@@ -279,7 +279,7 @@ class XenforoExtractor(BaseExtractor):
         return content
 
     def _b64decode(self, value):
-        return util.b64decode(value.replace("-", "+").replace("_", "/") + "==")
+        return util.b64decode(value.replace("-", "+").replace("_", "/"))
 
     def _extract_error(self, html):
         if msg := (text.extr(html, "blockMessage--error", "</") or
