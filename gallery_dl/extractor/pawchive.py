@@ -239,6 +239,7 @@ class PawchiveExtractor(Extractor):
                             continue
                         post.update(file)
                         yield Message.Url, url, post
+                        post.pop("_fallback", None)
             else:
                 for post["num"], file in enumerate(files, 1):
                     if file["extension"] in exts_thmb:
