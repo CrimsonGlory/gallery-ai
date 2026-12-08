@@ -285,10 +285,11 @@ __tests__ = (
 
 {
     "#url"     : "https://deviantart.com/gdldev/banner",
+    "#comment" : "cover is no longer marked downloadable; serve the fullview preview",
     "#category": ("", "deviantart", "background"),
     "#class"   : deviantart.DeviantartBackgroundExtractor,
-    "#pattern"     : r"https://wixmp-\w+\.wixmp\.com/f/b042e0ae-a7ff-420b-a41a-b35503427360/dgntyqc-3deebb65-04b4-4085-992a-aa0c0e7e225d\.png\?token=ey[\w.-]+$",
-    "#sha1_content": "980eaa76ce515f1b6bef60dfadf26a5bbe9c583f",
+    "#pattern"     : r"https://images-wixmp-\w+\.wixmp\.com/f/b042e0ae-a7ff-420b-a41a-b35503427360/dgntyqc-3deebb65-04b4-4085-992a-aa0c0e7e225d\.png/v1/fill/w_\d+,h_\d+,q_\d+,strp/banner_by_gdldev_dgntyqc-fullview\.jpg\?token=ey[\w.-]+$",
+    "#sha1_content": "5ede56ab6537cc2ad0421b22ae162a1b729070d6",
 
     "allows_comments"  : True,
     "author"           : {
@@ -298,26 +299,24 @@ __tests__ = (
         "username": "gdldev"
     },
     "content"          : {
-        "filename"    : "banner_by_gdldev_dgntyqc.png",
         "filesize"    : 84510,
-        "height"      : 4000,
-        "src"         : r"re:https://wixmp-\w+\.wixmp\.com/f/b042e0ae-a7ff-420b-a41a-b35503427360/dgntyqc-3deebb65-04b4-4085-992a-aa0c0e7e225d\.png\?token=ey[\w.-]+$",
+        "height"      : 800,
+        "src"         : r"re:https://images-wixmp-\w+\.wixmp\.com/f/b042e0ae-a7ff-420b-a41a-b35503427360/dgntyqc-3deebb65-04b4-4085-992a-aa0c0e7e225d\.png/v1/fill/w_\d+,h_\d+,q_\d+,strp/banner_by_gdldev_dgntyqc-fullview\.jpg\?token=ey[\w.-]+$",
         "transparency": False,
-        "width"       : 6400
+        "width"       : 1280
     },
     "date"             : "dt:2024-01-02 21:16:06",
     "deviationid"      : "8C8D6B28-766A-DE21-7F7D-CE055C3BD50A",
-    "download_filesize": 84510,
-    "extension"        : "png",
+    "extension"        : "jpg",
     "filename"         : r"re:banner_by_gdldev[-_]dgntyqc",
     "index"            : 1007488020,
     "index_base36"     : "gntyqc",
     "is_blocked"       : False,
     "is_deleted"       : False,
-    "is_downloadable"  : True,
+    "is_downloadable"  : False,
     "is_favourited"    : False,
     "is_mature"        : False,
-    "is_original"      : True,
+    "is_original"      : False,
     "is_published"     : False,
     "preview"          : dict,
     "printid"          : None,
@@ -412,20 +411,18 @@ __tests__ = (
     "#url"     : "https://www.deviantart.com/stash/022c83odnaxc",
     "#category": ("", "deviantart", "stash"),
     "#class"   : deviantart.DeviantartStashExtractor,
-    "#pattern"     : r"https://wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/940f2d05-c5eb-4917-8192-7eb6a2d508c6/dcvdmbc-e506cdcf-3208-4c20-85ab-0bfa8a7bcb16.png\?token=ey.+",
+    "#pattern"     : r"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/940f2d05-c5eb-4917-8192-7eb6a2d508c6/dcvdmbc-e506cdcf-3208-4c20-85ab-0bfa8a7bcb16.png\?token=ey.+",
     "#count"       : 1,
     "#sha1_content": "057eb2f2861f6c8a96876b13cca1a4b7a408c11f",
 
     "content": {
-        "filename": "01_by_justatest235723_dcvdmbc.png",
         "filesize": 380,
         "width"   : 128,
         "height"  : 128,
-        "src"     : r"re:https://wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/940f2d05-c5eb-4917-8192-7eb6a2d508c6/dcvdmbc-e506cdcf-3208-4c20-85ab-0bfa8a7bcb16.png\?token=ey.+",
+        "src"     : r"re:https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/940f2d05-c5eb-4917-8192-7eb6a2d508c6/dcvdmbc-e506cdcf-3208-4c20-85ab-0bfa8a7bcb16.png\?token=ey.+",
     },
     "date"          : "dt:2018-12-26 14:49:27",
     "deviationid"   : "A4A6AD52-8857-46EE-ABFE-86D49D4FF9D0",
-    "download_filesize": 380,
     "extension"     : "png",
     "filename"      : r"re:01_by_justatest235723[-_]dcvdmbc",
     "index"         : 778297656,
@@ -444,12 +441,11 @@ __tests__ = (
     "#url"     : "https://sta.sh/022c83odnaxc",
     "#category": ("", "deviantart", "stash"),
     "#class"   : deviantart.DeviantartStashExtractor,
-    "#pattern" : r"https://wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/940f2d05-c5eb-4917-8192-7eb6a2d508c6/dcvdmbc-e506cdcf-3208-4c20-85ab-0bfa8a7bcb16.png\?token=ey.+",
+    "#pattern" : r"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/940f2d05-c5eb-4917-8192-7eb6a2d508c6/dcvdmbc-e506cdcf-3208-4c20-85ab-0bfa8a7bcb16.png\?token=ey.+",
     "#count"   : 1,
 
     "date"          : "dt:2018-12-26 14:49:27",
     "deviationid"   : "A4A6AD52-8857-46EE-ABFE-86D49D4FF9D0",
-    "download_filesize": 380,
     "extension"     : "png",
     "filename"      : r"re:01_by_justatest235723[-_]dcvdmbc",
     "index"         : 778297656,
@@ -481,11 +477,10 @@ __tests__ = (
 
 {
     "#url"     : "https://sta.sh/024t4coz16mi",
-    "#comment" : "downloadable, but no 'content' field (#307)",
+    "#comment" : "no longer downloadable, and no 'content' field (#307)",
     "#category": ("", "deviantart", "stash"),
     "#class"   : deviantart.DeviantartStashExtractor,
-    "#pattern" : r"https://wixmp-[^.]+\.wixmp\.com/f/.+/.+\.rar\?token=.+",
-    "#count"   : 1,
+    "#count"   : 0,
 },
 
 {
