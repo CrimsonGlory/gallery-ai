@@ -260,10 +260,40 @@ class CivitaiExtractor(Extractor):
                     "types", "fileFormats"})
 
     def _extract_meta_generation(self, image):
+        # tRPC getGenerationData requires login; REST ?withMeta=true is public
         try:
-            return self.api.image_generationdata(image["id"])
+            return self._generation_data_rest(image.get("id"))
         except Exception as exc:
             return self.log.traceback(exc)
+
+    def _generation_data_rest(self, image_id):
+        if not image_id:
+            return None
+        data = self.request_json(
+            self.root + "/api/v1/images",
+            params={
+                "imageId": image_id,
+                "nsfw"   : "X",
+                "withMeta": "true",
+            },
+            fatal=False,
+        )
+        items = data.get("items") or ()
+        if not items:
+            self.log.debug("No REST generation data for image %s", image_id)
+            return None
+        item = items[0]
+        meta = item.get("meta") or {}
+        if "prompt" not in meta and isinstance(meta.get("meta"), dict):
+            meta = meta["meta"]
+        return {
+            "resources" : (meta.get("resources") or
+                           item.get("civitaiResources") or
+                           item.get("modelVersionIds") or []),
+            "techniques": item.get("techniques") or [],
+            "tools"     : item.get("tools") or [],
+            "meta"      : meta,
+        }
 
     def _extract_meta_post(self, image):
         try:
