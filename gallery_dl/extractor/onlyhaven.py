@@ -62,7 +62,7 @@ class OnlyhavenExtractor(Extractor):
                 post["title"] = text.unescape(text.remove_html(chtml))
             else:
                 post["title"] = \
-                    post.get("caption") or post.get("contentText") or ""
+                    post.get("caption") or post.get("captionText") or ""
 
             if creator_info is not None:
                 key = f"{service}_{creator_id}"
