@@ -34,6 +34,7 @@ class CivitaiExtractor(Extractor):
         else:
             self.log.debug("Using tRPC API")
             self.api = CivitaiTrpcAPI(self)
+        self._cursor = None
 
         if quality := self.config("quality"):
             if quality.__class__ is not str:
@@ -148,6 +149,11 @@ class CivitaiExtractor(Extractor):
     def images(self):
         return ()
 
+    def finalize(self, status):
+        if status and self._cursor:
+            self.log.info("Use '-o cursor=%s' to continue downloading "
+                          "from the current position", self._cursor)
+
     def _url(self, image):
         url = image["url"]
         video = image.get("type") == "video"
@@ -207,6 +213,18 @@ class CivitaiExtractor(Extractor):
         if "reactions" not in params:
             params["reactions"] = ("Like", "Dislike", "Heart", "Laugh", "Cry")
         return self.api.images(params)
+
+    def _init_cursor(self):
+        cursor = self.config("cursor", True)
+        if not cursor:
+            self._update_cursor = util.identity
+        elif cursor.__class__ is str:
+            return cursor
+
+    def _update_cursor(self, cursor):
+        self.log.debug("Cursor: %s", cursor)
+        self._cursor = cursor
+        return cursor
 
     def _require_auth(self):
         if "Authorization" not in self.api.headers and \
@@ -901,7 +919,12 @@ class CivitaiTrpcAPI():
         return resolve(pack[0])
 
     def _pagination(self, endpoint, params, meta=None, user=False):
-        if "cursor" not in params:
+        extr = self.extractor
+        meta_ = None
+
+        if cursor := extr._init_cursor():
+            params["cursor"] = cursor
+        elif "cursor" not in params:
             params["cursor"] = None
             meta_ = {"cursor": ("undefined",)}
 
@@ -919,7 +942,7 @@ class CivitaiTrpcAPI():
             except KeyError:
                 return
 
-            params["cursor"] = data["nextCursor"]
+            params["cursor"] = extr._update_cursor(data["nextCursor"])
             meta_ = meta
             data = self._call(endpoint, params, meta_)
 
