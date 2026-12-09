@@ -911,7 +911,11 @@ class CivitaiTrpcAPI():
                         item[key] = (resolve(pack[value])
                                      if value >= 0 else None)
             elif item.__class__ is list:
-                if all(v.__class__ is int for v in item):
+                if not item:
+                    pass
+                elif item[0] == "Date":
+                    item = item[1]
+                elif all(v.__class__ is int for v in item):
                     for idx, value in enumerate(item):
                         item[idx] = (resolve(pack[value])
                                      if value >= 0 else None)
