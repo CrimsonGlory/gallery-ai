@@ -381,7 +381,8 @@ class MangadexAPI():
             if response.history and "/edge/challenge" in response.url:
                 raise self.extractor.exc.ChallengeError(
                     "POWBlock challenge", response.history[0])
-            if data and (err := data.get("error_description")):
+            if data and (err := (data.get("error_description") or
+                                 data.get("error"))):
                 raise self.extractor.exc.AuthenticationError(err)
             self.extractor.log.debug("Server response:\n%s", response.text)
             raise self.extractor.exc.AbortExtraction(

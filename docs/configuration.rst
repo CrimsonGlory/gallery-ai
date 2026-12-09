@@ -8345,6 +8345,27 @@ Description
     Custom ``offset`` starting value when paginating over image results.
 
 
+extractor.vk.order
+------------------
+Type
+    ``string``
+Default
+    ``album``
+        ``"asc"``
+    ``photos``
+        ``"desc"``
+Description
+    Controls the order in which
+    ``album`` and `photos` posts are processed.
+
+    ``"asc"``
+        Ascending order (oldest first)
+    ``"desc"``
+        Descending order (newest first)
+    ``"reverse"``
+        Opposite of the default order
+
+
 extractor.vsco.include
 ----------------------
 Type
