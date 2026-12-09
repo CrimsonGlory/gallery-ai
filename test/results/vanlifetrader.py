@@ -5,6 +5,7 @@
 # published by the Free Software Foundation.
 
 from gallery_dl.extractor import vanlifetrader
+from gallery_dl import exception
 
 
 __tests__ = (
@@ -26,6 +27,13 @@ __tests__ = (
 
 {
     "#url"     : "https://vanlifetrader.com/listing/2026-geotrek-flatiron-ascent-mercedes-sprinter-144-awd-89fec0/",
+    "#comment" : "listing removed",
+    "#class"   : vanlifetrader.VanlifetraderListingExtractor,
+    "#exception": exception.NotFoundError,
+},
+
+{
+    "#url"     : "https://vanlifetrader.com/listing/2025-nomad-euphoria-xl-queen-bed-awd-3500-sprinter-chassis-4cf88d/",
     "#class"   : vanlifetrader.VanlifetraderListingExtractor,
     "#pattern" : r"https://vanlifetrader\.com/wp\-content/uploads/\d{4}/\d{2}/.+",
     "#count"   : range(1, 100),
@@ -33,11 +41,11 @@ __tests__ = (
     "date"      : "type:datetime",
     "extension" : str,
     "filename"  : str,
-    "listing_id": 403606,
+    "listing_id": 525436,
     "media_id"  : int,
     "num"       : range(1, 100),
-    "slug"      : "2026-geotrek-flatiron-ascent-mercedes-sprinter-144-awd-89fec0",
-    "title"     : "2026 Geotrek Flatiron Ascent | Mercedes Sprinter 144 AWD",
+    "slug"      : "2025-nomad-euphoria-xl-queen-bed-awd-3500-sprinter-chassis-4cf88d",
+    "title"     : "2025 Nomad Euphoria XL Queen Bed (AWD 3500 Sprinter Chassis)",
 },
 
 {
