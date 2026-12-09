@@ -75,21 +75,28 @@ class _2chBoardExtractor(Extractor):
         Extractor.__init__(self, match)
 
     def items(self):
-        base = f"{self.root}/{self.groups[1]}"
+        board = self.groups[1]
+        base = f"{self.root}/{board}"
 
-        # index page
-        url = base + "/index.json"
-        index = self.request_json(url)
+        catalog = self.request_json(base + "/catalog.json", fatal=False)
+        if threads := catalog.get("threads"):
+            catalog["_extractor"] = _2chThreadExtractor
+            for thread in threads:
+                num = thread.get("thread_num") or thread["num"]
+                yield Message.Queue, f"{base}/res/{num}.html", catalog
+            return
+
+        index = self.request_json(base + "/index.json")
         index["_extractor"] = _2chThreadExtractor
         for thread in index["threads"]:
-            url = f"{base}/res/{thread['thread_num']}.html"
-            yield Message.Queue, url, index
+            yield Message.Queue, (
+                f"{base}/res/{thread['thread_num']}.html"), index
 
-        # pages 1..n
         for n in util.advance(index["pages"], 1):
-            url = f"{base}/{n}.json"
-            page = self.request_json(url)
+            page = self.request_json(f"{base}/{n}.json", fatal=False)
+            if not page or "threads" not in page:
+                break
             page["_extractor"] = _2chThreadExtractor
             for thread in page["threads"]:
-                url = f"{base}/res/{thread['thread_num']}.html"
-                yield Message.Queue, url, page
+                yield Message.Queue, (
+                    f"{base}/res/{thread['thread_num']}.html"), page
