@@ -25,6 +25,7 @@ class CivitaiExtractor(Extractor):
     filename_fmt = "{file[id]}.{extension}"
     archive_fmt = "{file[uuid]}"
     request_interval = (0.5, 1.5)
+    browser = "firefox"
 
     def _init(self):
         if self.config("api") == "rest":
@@ -711,11 +712,9 @@ class CivitaiTrpcAPI():
         self.extractor = extractor
         self.root = extractor.root + "/api/trpc/"
         self.headers = {
-            "content-type"    : "application/json",
-            "x-client-version": "5.0.2142",
-            "x-client-date"   : "",
             "x-client"        : "web",
-            "x-fingerprint"   : "undefined",
+            "x-client-date"   : "",
+            "x-client-version": "5.1.633",
         }
         if api_key := extractor.config("api-key"):
             extractor.log.debug("Using api_key authentication")

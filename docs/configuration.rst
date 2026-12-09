@@ -1147,6 +1147,7 @@ Default
     ``"firefox"``
         ``artstation`` |
         ``behance``    |
+        ``civitai``    |
         ``fanbox``     |
         ``simplyhentai`` |
         ``twitter``    |
