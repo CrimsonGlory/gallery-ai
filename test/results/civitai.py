@@ -102,8 +102,8 @@ __tests__ = (
         "username": "bolero537",
     },
     "generation": {
-        "canRemix"  : True,
-        "external"  : None,
+        "?canRemix" : True,
+        "?external" : None,
         "resources" : list,
         "techniques": [],
         "tools"     : [],
