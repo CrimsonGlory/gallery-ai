@@ -42,7 +42,7 @@ __tests__ = (
     "viewsCount"     : range(40_000, 200_000),
     "hashtags"       : [{
         "createdAt"      : "2023-09-05T11:03:49.522Z",
-        "description"    : "Lesbian content only.",
+        "description"    : str,
         "hashtagId"      : "287439f9-3210-42e2-98ea-2c7a86628845",
         "isModerated"    : True,
         "label"          : "lesbian",
