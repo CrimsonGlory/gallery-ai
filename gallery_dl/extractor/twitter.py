@@ -1325,8 +1325,9 @@ class TwitterTweetExtractor(TwitterExtractor):
             raise self.exc.AbortExtraction(
                 f"'{tweet.get('reason') or 'Unavailable'}'")
 
-        if legacy := tweet.pop("legacy", None):
-            tweet.update(legacy)
+        for key in ("legacy", "counts", "details"):
+            if value := tweet.pop(key, None):
+                tweet.update(value)
         tweet["id_str"] = tweet["rest_id"]
         tweet["extended_entities"] = {
             "media": tweet.pop("media_entities2", "")}
