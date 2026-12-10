@@ -58,8 +58,7 @@ class FilesfmFolderExtractor(Extractor):
             "include_folders": "1",
         })
         if items.__class__ is not list:
-            raise self.exc.AbortExtraction(
-                f"Unexpected file list response for '{folder_hash}'")
+            raise self.exc.NotFoundError("folder")
 
         for item in items:
             itype = (item.get("type") or "file").lower()
