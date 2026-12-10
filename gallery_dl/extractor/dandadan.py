@@ -59,7 +59,13 @@ class DandadanMangaExtractor(DandadanBase, MangaExtractor):
 
     def chapters(self, page):
         data = {}
-        return [
-            (text.extr(post, 'href="', '"'), data)
-            for post in text.extract_iter(page, '<li id="su-post', "</li>")
-        ]
+        seen = set()
+        chapters = []
+        # attribute order on <li> varies: id-first or class-first
+        for needle in ('<li class="su-post', '<li id="su-post'):
+            for post in text.extract_iter(page, needle, "</li>"):
+                url = text.extr(post, 'href="', '"')
+                if url and url not in seen:
+                    seen.add(url)
+                    chapters.append((url, data))
+        return chapters
