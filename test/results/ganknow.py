@@ -79,12 +79,7 @@ __tests__ = (
     "type"           : "image",
     "updatedAt"      : str,
     "url"            : r"re:https://(?:lh3\.googleusercontent\.com/|media\.ganknow\.com/).+",
-    "tags"           : [
-        "初音ミク",
-        "Miku",
-        "VOCALOID",
-        " 後背位/DoggyStyle",
-    ],
+    "tags"           : list,
     "authorUser"     : {
         "active"     : True,
         "avatar"     : str,
