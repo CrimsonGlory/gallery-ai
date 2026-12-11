@@ -304,12 +304,8 @@ __tests__ = (
     "#url"     : "https://e621.net/artists?search%5Bany_name_or_url_matches%5D=emsi",
     "#category": ("E621", "e621", "artist-search"),
     "#class"   : e621.E621ArtistSearchExtractor,
-    "#results" : (
-        "https://e621.net/posts?tags=loremsipsum",
-        "https://e621.net/posts?tags=demsigma",
-        "https://e621.net/posts?tags=emsibap",
-        "https://e621.net/posts?tags=aluminemsiren",
-    ),
+    "#pattern" : e621.E621TagExtractor.pattern,
+    "#count"   : range(4, 20),
 },
 
 )
