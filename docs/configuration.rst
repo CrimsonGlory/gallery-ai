@@ -779,6 +779,7 @@ Default
         ``civitai``         |
         ``[Danbooru]``      |
         ``[E621]``          |
+        ``eshuushuu``       |
         ``[foolfuuka]:search`` |
         ``hdoujin``         |
         ``itaku``           |
@@ -1101,6 +1102,7 @@ Type
 Default
     ``"gallery-dl/VERSION"``
         * ``[Danbooru]``
+        * ``eshuushuu``
         * ``mangadex``
         * ``[nitter]``
         * ``pawchive``
@@ -3459,6 +3461,18 @@ Default
     ``false``
 Description
     Include reposts when extracting albums from a user profile.
+
+
+extractor.eshuushuu.tags
+------------------------
+Type
+    ``bool``
+Default
+    ``true``
+Description
+    Group ``tags`` by type and
+    provide them as ``tags_<type>`` metadata fields,
+    for example ``tags_artist`` or ``tags_character``.
 
 
 extractor.exhentai.domain

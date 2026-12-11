@@ -73,6 +73,7 @@ CATEGORY_MAP = {
     "e926"           : "e926",
     "erome"          : "EroMe",
     "eporner"        : "EPORNER",
+    "eshuushuu"      : "e-shuushuu",
     "everia"         : "Everia.club",
     "e-hentai"       : "E-Hentai",
     "exhentai"       : "ExHentai",
@@ -374,6 +375,9 @@ SUBCATEGORY_MAP = {
     },
     "discord": {
         "direct-message" : "",
+    },
+    "eshuushuu": {
+        "recommended": "Recommended Posts"
     },
     "facebook": {
         "photos" : "Profile Photos",
