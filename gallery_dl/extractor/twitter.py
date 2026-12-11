@@ -572,8 +572,8 @@ class TwitterExtractor(Extractor):
         if mentions := entities.get("user_mentions"):
             tdata["mentions"] = [{
                 "id": text.parse_int(u["id_str"]),
-                "name": u["screen_name"],
-                "nick": u["name"],
+                "name": u.get("screen_name"),
+                "nick": u.get("name"),
             } for u in mentions]
 
         content = text.unescape(content)
@@ -1347,8 +1347,9 @@ class TwitterTweetExtractor(TwitterExtractor):
         return self._tweets_single(self.tweet_id)
 
     def _flatten_tweet(self, tweet, tweet_id=None):
-        if legacy := tweet.pop("legacy", None):
-            tweet.update(legacy)
+        for key in ("legacy", "counts", "details"):
+            if value := tweet.pop(key, None):
+                tweet.update(value)
         tweet["id_str"] = tweet.get("rest_id") or tweet_id or tweet.get(
             "id_str")
         if media := tweet.pop("media_entities2", None):
