@@ -570,8 +570,8 @@ class TwitterExtractor(Extractor):
         if mentions := entities.get("user_mentions"):
             tdata["mentions"] = [{
                 "id": text.parse_int(u["id_str"]),
-                "name": u["screen_name"],
-                "nick": u["name"],
+                "name": u.get("screen_name"),
+                "nick": u.get("name"),
             } for u in mentions]
 
         content = text.unescape(content)
