@@ -78,7 +78,7 @@ __tests__ = (
     "id"           : 2,
     "source"       : None,
     "uploader"     : "Giantess-7of9",
-    "views"        : range(400, 2000),
+    "views"        : range(400, 10000),
     "favorite"     : list,
     "tags"         : [
         "breasts",
