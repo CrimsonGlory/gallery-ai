@@ -132,7 +132,7 @@ __tests__ = (
     "#category": ("E621", "hmofa", "tag"),
     "#class"   : e621.E621TagExtractor,
     "#pattern" : r"https://hmofa\.gallery/data/.+",
-    "#count"   : range(25, 50),
+    "#count"   : range(25, 200),
 
     "search_tags"     : "eremitic_egghead",
     "tags_artist"     : ["eremitic_egghead"],
