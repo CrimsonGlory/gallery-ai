@@ -494,6 +494,15 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://e-hentai.org/?f_search=QUERY">Search Results</span></td>
     <td>Supported</td>
 </tr>
+<tr id="eshuushuu" title="eshuushuu">
+    <td>e-shuushuu</td>
+    <td>https://e-shuushuu.net/</td>
+    <td><span title="https://e-shuushuu.net/images/top">Popular Images</span> |
+        <span title="https://e-shuushuu.net/images/12345">Posts</span> |
+        <span title="https://e-shuushuu.net/recommended">Recommended Posts</span> |
+        <span title="https://e-shuushuu.net/search?tags=123">Search Results</span></td>
+    <td></td>
+</tr>
 <tr id="aryion" title="aryion">
     <td>Eka's Portal</td>
     <td>https://aryion.com/</td>
