@@ -355,6 +355,28 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://www.reddit.com/r/GlobalOffensive/comments/1ygmzeg/repost_lost_forgotten_esports_media_25_years_ago/",
+    "#comment" : "broken gallery data",
+    "#class"   : reddit.RedditSubmissionExtractor,
+    "#results" : (
+        "https://i.redd.it/32nxk9x78i6i1.png",
+        "https://i.redd.it/e8ny2j7dhi6i1.png",
+        "https://i.redd.it/cci94kigai6i1.png",
+        "https://i.redd.it/85zsghbb9i6i1.png",
+        "https://i.redd.it/bu66e8ns6i6i1.png",
+        "https://i.redd.it/u85eamx29i6i1.png",
+        "https://i.redd.it/erbl12jici6i1.png",
+        "https://i.redd.it/fhp0hokv7i6i1.png",
+        "https://i.redd.it/2wbf53ha8i6i1.png",
+        "https://i.redd.it/mtyncaww6i6i1.png",
+        "https://i.redd.it/zngt4hu69i6i1.png",
+        "https://i.redd.it/8dr4js199i6i1.png",
+        "https://i.redd.it/47jf134qci6i1.png",
+        "https://i.redd.it/kfjmlvaq6i6i1.png",
+    ),
+},
+
+{
     "#url"     : "https://i.redd.it/upjtjcx2npzz.jpg",
     "#category": ("", "reddit", "image"),
     "#class"   : reddit.RedditImageExtractor,

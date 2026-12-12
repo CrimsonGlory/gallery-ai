@@ -103,6 +103,7 @@ modules = [
     "hdoujin",
     "hentai2read",
     "hentaicosplays",
+    "hentaidad",
     "hentaifoundry",
     "hentaihand",
     "hentaihere",
