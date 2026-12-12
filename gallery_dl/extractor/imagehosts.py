@@ -164,7 +164,8 @@ class ImxtoImageExtractor(ImagehostImageExtractor):
             size = size[:-1]
 
         try:
-            _, y, m, d, _ = self.file_url.rsplit("/", 4)
+            y, m, d = text.re(r"/(\d{4})/(\d{2})/(\d{2})/").search(
+                self.file_url).groups()
             date = dt.datetime(int(y), int(m), int(d))
         except Exception as exc:
             self.log.traceback(exc)

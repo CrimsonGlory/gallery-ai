@@ -14,7 +14,7 @@ __tests__ = (
     "#comment" : "new-style URL",
     "#category": ("imagehost", "imxto", "image"),
     "#class"   : imagehosts.ImxtoImageExtractor,
-    "#results"     : "https://image.imx.to/u/i/2018/04/09/1qdeva.png",
+    "#results"     : "https://image.imx.to/u/i/2018/04/09/1qdeva/test.png",
     "#sha1_content": "0c8768055e4e20e7c7259608b67799171b691140",
 
     "filename" : "test-ãƒ†ã‚¹ãƒˆ",
@@ -33,7 +33,7 @@ __tests__ = (
     "#comment" : "old-style URL",
     "#category": ("imagehost", "imxto", "image"),
     "#class"   : imagehosts.ImxtoImageExtractor,
-    "#results"     : "https://image.imx.to/u/i/2016/08/03/57a2050547b60.jpg",
+    "#results"     : "https://image.imx.to/u/i/2016/08/03/57a2050547b60/test.jpg",
     "#sha1_content": "54592f2635674c25677c6872db3709d343cdf92f",
 
     "filename" : "test",
@@ -51,7 +51,7 @@ __tests__ = (
     "#comment" : "img.yt domain",
     "#category": ("imagehost", "imxto", "image"),
     "#class"   : imagehosts.ImxtoImageExtractor,
-    "#results" : "https://image.imx.to/u/i/2016/08/03/57a2050547b60.jpg",
+    "#results" : "https://image.imx.to/u/i/2016/08/03/57a2050547b60/test.jpg",
 
     "filename" : "test",
     "extension": "jpg",
