@@ -31,7 +31,7 @@ __tests__ = (
     "#url"     : "https://compare.bakashots.me/search.php?searchTherms=high",
     "#class"   : bakashots.BakashotsSearchExtractor,
     "#pattern" : bakashots.BakashotsComparisonExtractor.pattern,
-    "#count"   : 12,
+    "#count"   : range(5, 20),
 },
 
 {

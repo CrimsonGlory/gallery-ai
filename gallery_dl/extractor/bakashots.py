@@ -68,9 +68,10 @@ class BakashotsSearchExtractor(BakashotsExtractor):
 
         while True:
             page = self.request(url, params=params).text
+            main = text.extr(page, 'class="mainContent"', 'id="sidebar"')
 
             for set_id in text.extract_iter(
-                    page, 'href="/compare.php?setId=', '"'):
+                    main or page, 'href="/compare.php?setId=', '"'):
                 yield Message.Queue, base + set_id, data
 
             if ">Next >><" not in page:
