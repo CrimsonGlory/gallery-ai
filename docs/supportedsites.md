@@ -773,6 +773,14 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://hentai2read.com/original/12345-TITLE/">Manga</span></td>
     <td></td>
 </tr>
+<tr id="hentaidad" title="hentaidad">
+    <td>Hentaidad</td>
+    <td>https://hentaidad.com/</td>
+    <td><span title="https://hentaidad.com/SLUG-12345">Galleries</span> |
+        <span title="https://hentaidad.com/search?q=QUERY">Search Results</span> |
+        <span title="https://hentaidad.com/hentai/TAG">Tag Searches</span></td>
+    <td></td>
+</tr>
 <tr id="hentaihand" title="hentaihand">
     <td>HentaiHand</td>
     <td>https://hentaihand.com/</td>
