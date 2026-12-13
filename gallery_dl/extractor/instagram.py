@@ -578,32 +578,37 @@ class InstagramExtractor(Extractor):
         return user
 
 
+class InstagramShareExtractor(InstagramExtractor):
+    subcategory = "share"
+    pattern = BASE_PATTERN + r"/share/(?:(?:p|tv|reels?())/)?[^/?#]+"
+    example = "https://www.instagram.com/share/abcdefg/"
+
+    def items(self):
+        url = text.ensure_http_scheme(self.url)
+        headers = {
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "navigate",
+            "Sec-Fetch-Site": "same-origin",
+        }
+        location = self.request_location(url, headers=headers)
+        cls = (InstagramStoriesExtractor if "/stories/" in location else
+               InstagramPostExtractor)
+        yield Message.Queue, location, {"_extractor": cls}
+
+
 class InstagramPostExtractor(InstagramExtractor):
     """Extractor for an Instagram post"""
     subcategory = "post"
-    pattern = (r"(?:https?://)?(?:www\.)?instagram\.com"
-               r"/(?:share()(?:/(?:p|tv|reels?()))?"
-               r"|(?:[^/?#]+/)?(?:p|tv|reels?()))"
-               r"/([^/?#]+)")
+    pattern = BASE_PATTERN + r"/(?:[^/?#]+/)?(?:p|tv|reels?())/([^/?#]+)"
     example = "https://www.instagram.com/p/abcdefg/"
 
     def __init__(self, match):
-        if match[2] is not None or match[3] is not None:
+        if match[1] is not None:
             self.subcategory = "reel"
         InstagramExtractor.__init__(self, match)
 
     def posts(self):
-        share, _, _, shortcode = self.groups
-        if share is not None:
-            url = text.ensure_http_scheme(self.url)
-            headers = {
-                "Sec-Fetch-Dest": "empty",
-                "Sec-Fetch-Mode": "navigate",
-                "Sec-Fetch-Site": "same-origin",
-            }
-            location = self.request_location(url, headers=headers)
-            shortcode = location.split("/")[-2]
-        return self.api.media(shortcode)
+        return self.api.media(self.groups[1])
 
 
 class InstagramUserExtractor(Dispatch, InstagramExtractor):
