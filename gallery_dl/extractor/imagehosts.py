@@ -292,9 +292,10 @@ class ImagetwistImageExtractor(ImagehostImageExtractor):
     pattern = (r"(?:https?://)?((?:www\.|phun\.)?image(?:twist|haha)\.com"
                r"/([a-z0-9]{12}))")
     example = "https://imagetwist.com/123456abcdef/NAME.EXT"
+    _notfound = True
 
     def _cookies(self):
-        return self.request(self.page_url).cookies
+        return self.request(self.page_url, notfound=True).cookies
 
     def get_info(self, page):
         if 'class="it-missing' in page:
