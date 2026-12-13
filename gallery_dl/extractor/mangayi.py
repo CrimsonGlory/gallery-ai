@@ -85,8 +85,8 @@ class MangayiMangaExtractor(MangayiBase, MangaExtractor):
 
         results = []
         seen = set()
-        for chunk in text.extract_iter(page, 'class="c" href="', "</a>"):
-            path, _, rest = chunk.partition('"')
+        for chunk in text.extract_iter(page, 'class="c"', "</a>"):
+            path = text.extr(chunk, 'href="', '"')
             if "/chapter/" not in path or path in seen:
                 continue
             seen.add(path)
@@ -94,7 +94,7 @@ class MangayiMangaExtractor(MangayiBase, MangaExtractor):
             chapter = url[url.rfind("/", 0, -2)+1:-1]
             chapter, sep, minor = chapter.partition("-")
             title = text.unescape(
-                text.extr(rest, 'class="t"', "</p>").rpartition(">")[2])
+                text.extr(chunk, 'class="t"', "</p>").rpartition(">")[2])
 
             results.append((url, {
                 "manga"        : manga,
