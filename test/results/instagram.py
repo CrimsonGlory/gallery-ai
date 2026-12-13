@@ -291,24 +291,27 @@ __tests__ = (
 
 {
     "#url"     : "https://www.instagram.com/share/BACiUUUYQV",
-    "#category": ("", "instagram", "post"),
-    "#class"   : instagram.InstagramPostExtractor,
-    "shortcode"  : "C6q-XdvsU5v",
+    "#class"   : instagram.InstagramShareExtractor,
+    "#pattern" : r"https://www.instagram.com/p/C6q-XdvsU5v/\?igsh=\w+",
 },
 
 {
     "#url"     : "https://www.instagram.com/share/p/BACiUUUYQV",
-    "#category": ("", "instagram", "post"),
-    "#class"   : instagram.InstagramPostExtractor,
-    "shortcode"  : "C6q-XdvsU5v",
+    "#class"   : instagram.InstagramShareExtractor,
+    "#pattern" : r"https://www.instagram.com/p/C6q-XdvsU5v/\?igsh=\w+",
 },
 
 {
     "#url"     : "https://www.instagram.com/share/reel/BARSSL4rTu",
-    "#category": ("", "instagram", "reel"),
-    "#class"   : instagram.InstagramPostExtractor,
+    "#class"   : instagram.InstagramShareExtractor,
+    "#pattern" : r"https://www.instagram.com/reel/DHbVbT4Jx0c/\?igsh=\w+",
+},
 
-    "shortcode": "DHbVbT4Jx0c",
+{
+    "#url"     : "https://www.instagram.com/share/GO_KbCEVO",
+    "#comment" : "story (gh#9945)",
+    "#class"   : instagram.InstagramShareExtractor,
+    "#pattern" : r"https://www.instagram.com/stories/cristiano/4050690053532449682\?utm_source=ig_story_item_share&avpt=\w+",
 },
 
 {
