@@ -20,16 +20,18 @@ class AsurascansBase():
     browser = "firefox"
 
     def _extract_islands(self, page):
-        for match in text.re(r'<astro-island[^>]*props="([^"]+)"').finditer(page):
+        results = []
+        for match in text.re(
+                r'<astro-island[^>]*props="([^"]+)').finditer(page):
             try:
                 raw = util.json_loads(text.unescape(match[1]))
-            except ValueError:
+                if raw.__class__ is dict:
+                    results.append(_unastro(raw))
+            except Exception:
                 continue
-            if isinstance(raw, dict):
-                yield {k: _unastro(v) for k, v in raw.items()}
+        return results
 
-    @staticmethod
-    def _parse_chapter_number(number):
+    def _parse_chapter_number(self, number):
         if number is None:
             return 0, ""
         chapter, sep, minor = str(number).partition(".")
@@ -43,21 +45,13 @@ class AsurascansChapterExtractor(AsurascansBase, ChapterExtractor):
     pattern = BASE_PATTERN + r"(/comics/[^/?#]+/chapters?/[^/?#]+)"
     example = "https://asurascans.com/comics/TITLE/chapter/1"
 
-    def _find_chapter_props(self, page):
-        for props in self._extract_islands(page):
-            if "pages" in props:
-                return props
-        return None
-
     def metadata(self, page):
-        props = self._find_chapter_props(page)
-
-        if not props:
+        try:
+            self._props = props = self._extract_islands(page)[0]
+        except Exception:
             raise self.exc.AbortExtraction("Unable to find chapter data")
-        self._props = props
 
-        chapter, minor = self._parse_chapter_number(
-            props.get("chapterNumber"))
+        chapter, minor = self._parse_chapter_number(props.get("chapterNumber"))
 
         if props.get("isLocked") and not props.get("pages"):
             self.log.warning(
@@ -73,24 +67,17 @@ class AsurascansChapterExtractor(AsurascansBase, ChapterExtractor):
             "title"        : props.get("chapterTitle") or "",
             "date"         : self.parse_datetime_iso(
                 props.get("chapterPublishedAt")),
-            "is_locked"    : bool(props.get("isLocked")),
-            "is_premium"   : bool(props.get("isPremium")),
+            "locked"       : bool(props.get("isLocked")),
+            "premium"      : bool(props.get("isPremium")),
             "lang"         : "en",
-            "language"     : "English",
         }
 
-    def images(self, page):
-        props = getattr(self, "_props", None) or self._find_chapter_props(page)
-        if not props:
-            return ()
-
-        results = []
-        for p in props.get("pages") or ():
-            if not p or not (url := p.get("url")):
-                continue
-
-            results.append((url, None))
-        return results
+    def images(self, _):
+        return [
+            (url, page)
+            for page in self._props.get("pages") or ()
+            if page and (url := page.get("url"))
+        ]
 
 
 class AsurascansMangaExtractor(AsurascansBase, MangaExtractor):
@@ -112,12 +99,11 @@ class AsurascansMangaExtractor(AsurascansBase, MangaExtractor):
                     "artist"  : props.get("artist") or "",
                     "status"  : props.get("status") or "",
                     "type"    : props.get("type") or "",
+                    "lang"    : "en",
                     "genres"  : [
                         g["name"] for g in props.get("genres") or ()
-                        if isinstance(g, dict) and "name" in g
+                        if g.__class__ is dict and "name" in g
                     ],
-                    "lang"    : "en",
-                    "language": "English",
                 }
             elif "chapters" in props:
                 raw_chapters = props.get("chapters") or ()
@@ -126,40 +112,32 @@ class AsurascansMangaExtractor(AsurascansBase, MangaExtractor):
             raise self.exc.AbortExtraction("Unable to find chapters")
 
         results = []
-        base = self.page_url
+        base = self.page_url + "/chapter/"
         for ch in raw_chapters:
-            if not isinstance(ch, dict):
-                continue
-            num = ch.get("number")
-            if num is None:
+            if ch.__class__ is not dict or (num := ch.get("number")) is None:
                 continue
 
             chapter, minor = self._parse_chapter_number(num)
-            data = series_meta.copy()
-            data["chapter"] = chapter
-            data["chapter_minor"] = minor
-            data["title"] = ch.get("title") or ""
-            data["is_premium"] = bool(ch.get("is_premium"))
-            data["chapter_id"] = ch.get("id") or 0
-            if published := ch.get("published_at"):
-                data["date"] = self.parse_datetime_iso(published)
-
-            results.append((f"{base}/chapter/{num}", data))
-
+            results.append((base + str(num), {
+                **series_meta,
+                "chapter"   : chapter,
+                "chapter_minor": minor,
+                "chapter_id": ch.get("id") or 0,
+                "title"     : ch.get("title") or "",
+                "premium"   : bool(ch.get("is_premium")),
+                "date"      : self.parse_datetime_iso(ch.get("published_at")),
+            }))
         return results
 
 
 def _unastro(val):
-    if isinstance(val, list):
-        if len(val) == 1 and val[0] == 0:
-            return None
-        if len(val) == 2 and val[0] == 0:
-            inner = val[1]
-            if isinstance(inner, dict):
-                return {k: _unastro(v) for k, v in inner.items()}
-            return inner
-        if len(val) == 2 and val[0] == 1:
+    if val.__class__ is list:
+        if val[0]:
             return [_unastro(item) for item in val[1]]
-    if isinstance(val, dict):
-        return {k: _unastro(v) for k, v in val.items()}
+        if len(val) < 2:
+            return None
+        val = val[1]
+    if val.__class__ is dict:
+        for k, v in val.items():
+            val[k] = _unastro(v)
     return val
