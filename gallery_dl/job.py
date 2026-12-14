@@ -918,8 +918,6 @@ class SimulationJob(DownloadJob):
         kwdict["extension"] = self.pathfmt.extension_map(ext, ext)
         if self.sleep is not None:
             self.extractor.sleep(self.sleep(), "download")
-        if self.archive is not None and self._archive_write_skip:
-            self.archive.add(kwdict)
         self.out.skip(self.pathfmt.build_filename(kwdict))
 
     def handle_directory(self, kwdict):
