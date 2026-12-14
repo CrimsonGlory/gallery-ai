@@ -380,7 +380,9 @@ class PinterestRelatedBoardExtractor(PinterestBoardExtractor):
     example = "https://www.pinterest.com/USER/BOARD/#related"
 
     def pins(self):
-        return self.api.board_content_recommendation(self.board["id"])
+        for pin in self.api.board_content_recommendation(self.board["id"]):
+            if pin.get("type") != "story":
+                yield pin
 
 
 class PinterestPinitExtractor(PinterestExtractor):

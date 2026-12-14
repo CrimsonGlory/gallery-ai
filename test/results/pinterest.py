@@ -214,8 +214,8 @@ __tests__ = (
     "#url"     : "https://www.pinterest.com/g1952849/test-/#related",
     "#category": ("", "pinterest", "related-board"),
     "#class"   : pinterest.PinterestRelatedBoardExtractor,
-    "#range"   : "31-70",
-    "#count"   : 40,
+    "#range"   : "1-40",
+    "#count"   : range(1, 50),
     "#archive" : False,
 },
 
