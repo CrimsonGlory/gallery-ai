@@ -33,6 +33,7 @@ modules = [
     "artfight",
     "artstation",
     "aryion",
+    "asurascans",
     "audiochan",
     "bakashots",
     "batcave",

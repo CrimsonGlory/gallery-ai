@@ -40,6 +40,7 @@ CATEGORY_MAP = {
     "artfight"       : "Art Fight",
     "artstation"     : "ArtStation",
     "aryion"         : "Eka's Portal",
+    "asurascans"     : "Asura Scans",
     "atfbooru"       : "ATFBooru",
     "atfforum"       : "All The Fallen",
     "azurlanewiki"   : "Azur Lane Wiki",

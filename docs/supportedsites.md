@@ -185,6 +185,13 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://www.artstation.com/USER">User Profiles</span></td>
     <td></td>
 </tr>
+<tr id="asurascans" title="asurascans">
+    <td>Asura Scans</td>
+    <td>https://asurascans.com/</td>
+    <td><span title="https://asurascans.com/comics/TITLE/chapter/1">Chapters</span> |
+        <span title="https://asurascans.com/comics/TITLE">Manga</span></td>
+    <td></td>
+</tr>
 <tr id="audiochan" title="audiochan">
     <td>Audiochan</td>
     <td>https://audiochan.com/</td>
