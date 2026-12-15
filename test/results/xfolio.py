@@ -82,6 +82,18 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://xfolio.jp/en/portfolio/wing0319/works/857466",
+    "#comment" : "2 'fullscale_image' files",
+    "#class"   : xfolio.XfolioWorkExtractor,
+},
+
+{
+    "#url"     : "https://xfolio.jp/portfolio/wing0319/works/857132",
+    "#comment" : "2 '.webp' files",
+    "#class"   : xfolio.XfolioWorkExtractor,
+},
+
+{
     "#url"     : "https://xfolio.jp/portfolio/yutakashii",
     "#class"   : xfolio.XfolioUserExtractor,
     "#pattern" : xfolio.XfolioWorkExtractor.pattern,
