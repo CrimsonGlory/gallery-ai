@@ -102,8 +102,26 @@ class PinterestExtractor(Extractor):
         try:
             return (pin["images"]["orig"],)
         except Exception:
-            self.log.debug("%s: No files found", pin.get("id"))
-            return ()
+            pass
+
+        if sig := pin.get("image_signature"):
+            try:
+                return (self._extract_image({"image_signature": sig}, {}),)
+            except Exception:
+                pass
+
+        self.log.debug("%s: No files found", pin.get("id"))
+        return ()
+
+    def _iter_pins(self, items):
+        """Yield pin objects from a feed, flattening story modules."""
+        for item in items:
+            if item.__class__ is not dict:
+                continue
+            if item.get("type") == "story":
+                yield from self._iter_pins(item.get("objects") or ())
+                continue
+            yield item
 
     def _extract_story(self, pin, story):
         files = []
@@ -364,11 +382,15 @@ class PinterestRelatedPinExtractor(PinterestPinExtractor):
     pattern = BASE_PATTERN + r"/pin/([^/?#]+).*#related$"
     example = "https://www.pinterest.com/pin/12345/#related"
 
+    def _init(self):
+        PinterestPinExtractor._init(self)
+        self.api.headers["X-Pinterest-PWS-Handler"] = "www/pin/[id].js"
+
     def metadata(self):
         return {"original_pin": self.api.pin(self.pin_id)}
 
     def pins(self):
-        return self.api.pin_related(self.pin_id)
+        return self._iter_pins(self.api.pin_related(self.pin_id))
 
 
 class PinterestRelatedBoardExtractor(PinterestBoardExtractor):
@@ -379,10 +401,13 @@ class PinterestRelatedBoardExtractor(PinterestBoardExtractor):
     pattern = BASE_PATTERN + r"/(?!pin/)([^/?#]+)/([^/?#]+)/?#related$"
     example = "https://www.pinterest.com/USER/BOARD/#related"
 
+    def _init(self):
+        PinterestBoardExtractor._init(self)
+        self.api.headers["X-Pinterest-PWS-Handler"] = "www/[username]/[slug].js"
+
     def pins(self):
-        for pin in self.api.board_content_recommendation(self.board["id"]):
-            if pin.get("type") != "story":
-                yield pin
+        return self._iter_pins(
+            self.api.board_content_recommendation(self.board["id"]))
 
 
 class PinterestPinitExtractor(PinterestExtractor):
@@ -443,7 +468,7 @@ class PinterestAPI():
 
     def pin_related(self, pin_id):
         """Yield related pins of another pin"""
-        options = {"pin": pin_id, "add_vase": True, "pins_only": True}
+        options = {"pin": pin_id, "gated": True, "page_size": 25}
         return self._pagination("RelatedPinFeed", options)
 
     def board(self, user, board_name):
@@ -497,7 +522,13 @@ class PinterestAPI():
 
     def board_content_recommendation(self, board_id):
         """Yield related pins of a specific board"""
-        options = {"id": board_id, "type": "board", "add_vase": True}
+        options = {
+            "id": board_id,
+            "type": "board",
+            "gated": True,
+            "page_size": 25,
+            "add_vase": True,
+        }
         return self._pagination("BoardContentRecommendation", options)
 
     def user_pins(self, user):
@@ -525,11 +556,18 @@ class PinterestAPI():
         options = {"query": query, "scope": "pins", "rs": "typed"}
         return self._pagination("BaseSearch", options)
 
+    def _source_url(self):
+        hostpath = self.extractor.url.split("://", 1)[-1]
+        path = hostpath.partition("/")[2].partition("#")[0]
+        return f"/{path}" if path else ""
+
     def _call(self, resource, options):
         url = f"{self.root}/resource/{resource}Resource/get/"
+        source_url = self._source_url()
+        self.headers["X-Pinterest-Source-Url"] = source_url or None
         params = {
             "data"      : util.json_dumps({"options": options}),
-            "source_url": "",
+            "source_url": source_url,
         }
 
         response = self.extractor.request(
@@ -560,6 +598,8 @@ class PinterestAPI():
         while True:
             data = self._call(resource, options)
             results = data["resource_response"]["data"]
+            if results is None:
+                return
             if results.__class__ is dict:
                 results = results["results"]
             yield from results

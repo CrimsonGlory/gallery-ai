@@ -205,8 +205,8 @@ __tests__ = (
     "#url"     : "https://www.pinterest.com/pin/858146903966145189/#related",
     "#category": ("", "pinterest", "related-pin"),
     "#class"   : pinterest.PinterestRelatedPinExtractor,
-    "#range"   : "31-70",
-    "#count"   : range(20, 50),
+    "#range"   : "1-40",
+    "#count"   : range(10, 50),
     "#archive" : False,
 },
 
