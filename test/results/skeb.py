@@ -184,6 +184,7 @@ https://twitter.com/sousaku_suru/status/1404393369564946432\
 {
     "#url"     : "https://skeb.jp/search?q=bunny%20tree&t=works",
     "#class"   : skeb.SkebSearchExtractor,
+    "#auth"    : "token",
     "#count"   : ">= 18",
 
     "search_tags": "bunny tree",

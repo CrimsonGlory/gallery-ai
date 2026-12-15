@@ -6955,6 +6955,17 @@ Description
     Filters used during searches.
 
 
+extractor.skeb.search.token
+---------------------------
+Type
+    ``string``
+Example
+    ``"eyJhbGciOiJSUzI1NiJ9.eyJ…Q.0123456789abcdefg"`` (JWT)
+Description
+    ``X-Auth-Token`` header value
+    used to access search results.
+
+
 extractor.smugmug.videos
 ------------------------
 Type
