@@ -57,7 +57,8 @@ __tests__ = (
     "creator_userid" : "12192",
     "description"    : "",
     "extension"      : "webp",
-    "image_id"       : "1359786657",
+    "image_id"       : "305223",
+    "image_hash"     : "ryhzvHjwcY",
     "num"            : 1,
     "series_id"      : "1257",
     "title"          : "鈴の音も聞こえない",
@@ -80,6 +81,18 @@ __tests__ = (
     "image_id"       : 0,
     "title"          : "The Jorts Incident",
     "work_id"        : "190895",
+},
+
+{
+    "#url"     : "https://xfolio.jp/en/portfolio/wing0319/works/857466",
+    "#comment" : "2 'fullscale_image' files",
+    "#class"   : xfolio.XfolioWorkExtractor,
+},
+
+{
+    "#url"     : "https://xfolio.jp/portfolio/wing0319/works/857132",
+    "#comment" : "2 '.webp' files",
+    "#class"   : xfolio.XfolioWorkExtractor,
 },
 
 {
