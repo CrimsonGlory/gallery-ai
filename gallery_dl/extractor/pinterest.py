@@ -588,11 +588,20 @@ class PinterestAPI():
             raise self.extractor.exc.NotFoundError(resource)
 
         try:
-            msg = f'"{data["resource_response"]["error"]["message"]}"'
+            msg = data["resource_response"]["error"]["message"]
         except Exception:
-            msg = "API request failed"
+            msg = None
+
+        if response.status_code in (401, 403):
+            raise self.extractor.exc.AuthorizationError(
+                msg or response.reason)
+        if response.status_code == 429 or response.status_code >= 500:
+            raise self.extractor.exc.HttpError(response=response)
+
+        msg = f'"{msg}"' if msg else "API request failed"
         self.extractor.log.debug("Server response: %s", response.text)
-        raise self.extractor.exc.AbortExtraction(msg)
+        raise self.extractor.exc.AbortExtraction(
+            f"{msg} ({response.status_code})")
 
     def _pagination(self, resource, options):
         while True:
