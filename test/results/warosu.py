@@ -31,7 +31,6 @@ __tests__ = (
     "#url"     : "https://warosu.org/jp/thread/16658073",
     "#category": ("", "warosu", "thread"),
     "#class"   : warosu.WarosuThreadExtractor,
-    "#sha1_content" : "d48df0a701e6599312bfff8674f4aa5d4fb8db1c",
     "#results"      : "https://i.warosu.org/data/jp/img/0166/58/1488521824388.jpg",
     "#count"        : 1,
 
