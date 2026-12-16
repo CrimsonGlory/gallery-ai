@@ -4,7 +4,7 @@ gallery-dl offers generic support for a multitude of site backend software,
 each internally identified by its [`basecategory`](#base-categories).
 
 Several instances of each backend are already supported natively
-(see [docs/supportedsites](supportedsites.md#2chen)),
+(see [Supported Sites](supportedsites.md#2chen)),
 but it is also possible to configure support for additional custom instances.
 
 In general, this can be done in a configuration file by adding
@@ -13,7 +13,7 @@ This entry's key specifies the instance's `category`,
 while its value must be an `object`
 with a `root` key defining the site's root URL
 and an optional `pattern` key defining a
-[RegEx](https://docs.python.org/3/howto/regex.html)
+[regex](https://docs.python.org/3/howto/regex.html)
 pattern matching the site's domain.
 
 If omitted, `pattern` is automatically generated from `root`.
@@ -34,14 +34,14 @@ Instead of individually configuring each instance,
 it is also possible to download from URLs of otherwise unsupported instances
 by adding a `<basecategory>:` prefix before them.
 
-- `gelbooru_v01:https://shadowcrest.booru.org/index.php?page=post&s=view&id=60202`.
+- `gelbooru_v01:https://shadowcrest.booru.org/index.php?page=post&s=view&id=60202`
 - `mastodon:https://retro.pizza/@chchchch1tf/117716982060901643`
 
 
 ## Options
 
 Extractors options for custom instances
-can be configured in the same way as for natively supported site's:
+can be configured in the same way as for natively supported sites:
 by specifying them in a `<custom-category>` block
 in the `extractor` section next to all other sites:
 
@@ -53,39 +53,6 @@ in the `extractor` section next to all other sites:
             "directory": ["..."]
         },
 ```
-
-
-## Base Categories
-
-- [`Danbooru`](https://github.com/danbooru/danbooru)
-- [`E621`](https://github.com/e621ng/e621ng)
-- `IMHentai`
-- `Nijie`
-- `blogger`
-- [`chevereto`](https://chevereto.com/)
-- [`foolfuuka`](https://github.com/foolcode/foolfuuka)
-- [`foolslide`](https://github.com/FoolCode/FoOlSlide)
-- `gelbooru_v01`
-- `gelbooru_v02`
-- `hentaicosplays`
-- `jschan`
-- `kokonotsuba`
-- `lolisafe`
-- `lynxchan`
-- `manganelo`
-- [`mastodon`](https://joinmastodon.org/)
-- `misskey`
-- `moebooru`
-- `nitter`
-- `philomena`
-- `postmill`
-- `reactor`
-- `shimmie2`
-- `shopify`
-- `szurubooru`
-- `vichan`
-- `wikimedia`
-- `xenforo`
 
 
 ## Examples
@@ -105,3 +72,36 @@ in the `extractor` section next to all other sites:
     }
 }
 ```
+
+
+## Base Categories
+
+- [`Danbooru`](https://github.com/danbooru/danbooru)
+- [`E621`](https://github.com/e621ng/e621ng)
+- `IMHentai`
+- `Nijie`
+- `blogger`
+- [`chevereto`](https://chevereto.com/)
+- [`foolfuuka`](https://github.com/foolcode/foolfuuka)
+- [`foolslide`](https://github.com/FoolCode/FoOlSlide)
+- `gelbooru_v01`
+- `gelbooru_v02`
+- `hentaicosplays`
+- `jschan`
+- [`kokonotsuba`](https://github.com/Heyuri/kokonotsuba)
+- `lolisafe`
+- `lynxchan`
+- `manganelo`
+- [`mastodon`](https://joinmastodon.org/)
+- [`misskey`](https://misskey-hub.net/en/)
+- [`moebooru`](https://github.com/moebooru/moebooru)
+- [`nitter`](https://github.com/zedeus/nitter)
+- [`philomena`](https://github.com/derpibooru/philomena)
+- [`postmill`](https://postmill.xyz/)
+- `reactor`
+- [`shimmie2`](https://github.com/shish/shimmie2)
+- [`shopify`](https://www.shopify.com/)
+- [`szurubooru`](https://github.com/rr-/szurubooru)
+- [`vichan`](https://github.com/vichan-devel/vichan)
+- [`wikimedia`](https://www.wikimedia.org/)
+- [`xenforo`](https://xenforo.com/)
