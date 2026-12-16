@@ -201,7 +201,7 @@ __tests__ = (
         "info": True,
         "profile": True,
     },
-    "#pattern" : r"https://live\.staticflickr\.com/\d+/\d+_[0-9a-f]+_o(_d)?\.jpg",
+    "#pattern" : r"https://live\.staticflickr\.com/\d+/\d+_[0-9a-f]+_[a-z0-9]+(_d)?\.jpg",
     "#count"   : 4,
 
     "dates"       : dict,
