@@ -265,7 +265,7 @@ __tests__ = (
 },
 
 {
-    "#url"     : "https://bunkrrr.org/d/dJuETSzKLrUps",
+    "#url"     : "https://bunkr.cr/d/dJuETSzKLrUps",
     "#category": ("lolisafe", "bunkr", "media"),
     "#class"   : bunkr.BunkrMediaExtractor,
     "#pattern"     : CDN,
@@ -281,7 +281,7 @@ __tests__ = (
 },
 
 {
-    "#url"     : "https://bunkr.ph/v/rEeTUL8MXR17A",
+    "#url"     : "https://bunkr.cr/v/rEeTUL8MXR17A",
     "#comment" : "redirect to '/f/rEeTUL8MXR17A' (#6790)",
     "#category": ("lolisafe", "bunkr", "media"),
     "#class"   : bunkr.BunkrMediaExtractor,
