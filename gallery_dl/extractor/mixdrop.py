@@ -26,9 +26,19 @@ class MixdropFileExtractor(Extractor):
     def items(self):
         fid = self.groups[0]
         page = self.request(f"{self.root}/e/{fid}").text
+        if "can't find the video" in page or "can't find the file" in page:
+            raise self.exc.NotFoundError("file")
+
         string, pos = text.extract(page, "}}return p}('", "'")
-        items = text.extract(page, ",'", "'.split(", pos)[0].split("|")
-        txt = text.re(r"\b\w+\b").sub(lambda m: items[int(m[0])], string)
+        packed = text.extract(page, ",'", "'.split(", pos)[0]
+        if string and packed is not None:
+            items = packed.split("|")
+            txt = text.re(r"\b\w+\b").sub(lambda m: items[int(m[0])], string)
+        else:
+            txt = page
+            if not (text.extr(txt, '.wurl="', '"') or
+                    text.extr(txt, 'MDCore.wurl="', '"')):
+                raise self.exc.AbortExtraction("Unable to extract video URL")
 
         data = text.nameext_from_name(text.extr(txt, '.vfile="', '"'), {
             "id": fid,
