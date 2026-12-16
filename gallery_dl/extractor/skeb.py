@@ -249,19 +249,15 @@ class SkebSearchExtractor(SkebExtractor):
         return {"search_tags": text.unquote(self.groups[0])}
 
     def posts(self):
-        url = "https://hb1jt3kre9-2.algolianet.com/1/indexes/*/queries"
-        params = {
-            "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser",
-        }
-        headers = {
-            "x-algolia-api-key": None,
-            "x-algolia-application-id": "HB1JT3KRE9",
-        }
-
         token = self.config("token")
-        if token is None:
+        if not token:
+            headers = self.session.headers
+            token = headers.get("Authorization") or headers.get("X-Auth-Token")
+        if not token:
             raise self.exc.AuthRequired(
-                "'X-Auth-Token' header", "search results")
+                "'Authorization' or 'X-Auth-Token' header", "search results")
+        if token.startswith("Bearer "):
+            token = token[7:]
 
         filters = self.config("filters")
         if filters is None:
@@ -270,13 +266,22 @@ class SkebSearchExtractor(SkebExtractor):
         elif filters.__class__ is not str:
             filters = " OR ".join(filters)
 
-        page = 0
-        pams = "hitsPerPage=40&filters=" + text.quote(filters) + "&page="
+        url = "https://hb1jt3kre9-2.algolianet.com/1/indexes/*/queries"
+        params = {
+            "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser",
+        }
+        headers = {
+            "x-algolia-api-key": token,
+            "x-algolia-application-id": "HB1JT3KRE9",
+        }
+
+        pnum = 0
+        pams = f"hitsPerPage=40&filters={text.quote(filters)}&page="
 
         request = {
             "indexName": "Request",
             "query": text.unquote(self.groups[0]),
-            "params": pams + str(page),
+            "params": pams + str(pnum),
         }
         data = {"requests": (request,)}
 
@@ -291,10 +296,10 @@ class SkebSearchExtractor(SkebExtractor):
                 parts = post["path"].split("/")
                 yield parts[1][1:], parts[3]
 
-            if page >= result["nbPages"]:
-                return
-            page += 1
-            request["params"] = pams + str(page)
+            if pnum >= result["nbPages"]:
+                break
+            pnum += 1
+            request["params"] = pams + str(pnum)
 
     def _api_key(self, token):
         url = self.root + "/api/v2/searches/token"

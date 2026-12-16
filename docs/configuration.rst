@@ -6957,7 +6957,7 @@ Type
 Example
     ``"eyJhbGciOiJSUzI1NiJ9.eyJ…Q.0123456789abcdefg"`` (JWT)
 Description
-    ``X-Auth-Token`` header value
+    ``Authorization`` or ``X-Auth-Token`` header value
     used to access search results.
 
 
