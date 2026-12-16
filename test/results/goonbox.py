@@ -31,6 +31,11 @@ __tests__ = (
     "original_url"   : "https://simp6.cuckcapital.cr/images4/9c32b778-15fb-4b2c-b65a-0ced5c373c3c.png",
     "thumb_url"      : "https://simp6.cuckcapital.cr/images4/9c32b778-15fb-4b2c-b65a-0ced5c373c3c.png",
     "updated_at"     : "2026-06-28T11:06:50.000000Z",
+    "user"           : {
+        "display_name": None,
+        "flair"       : None,
+        "username"    : "mikf",
+    },
 },
 
 {
