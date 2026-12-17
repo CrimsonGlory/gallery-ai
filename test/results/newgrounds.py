@@ -234,9 +234,9 @@ Also wanna give a big shout-out to by by Zachary (Zachary.newgrounds.com) for pr
     "#comment" : "flash animation (#1257)",
     "#category": ("", "newgrounds", "media"),
     "#class"   : newgrounds.NewgroundsMediaExtractor,
-    "#results" : "https://uploads.ungrounded.net/161000/161181_ddautta_mask__550x281_.swf",
+    "#results" : "https://uploads.ungrounded.net/161000/161181_ddautta_mask__550x281_.swf?1081628129",
 
-    "type": "movie",
+    "type": "flash",
 },
 
 {
@@ -263,12 +263,12 @@ Also wanna give a big shout-out to by by Zachary (Zachary.newgrounds.com) for pr
     "#category": ("", "newgrounds", "media"),
     "#class"   : newgrounds.NewgroundsMediaExtractor,
     "#results" : (
-        "https://uploads.ungrounded.net/829000/829032_picovsbeardx.swf",
+        "https://uploads.ungrounded.net/829000/829032_picovsbeardx.swf?1641968445",
         "https://uploads.ungrounded.net/tmp/img/521000/iu_521265_5431202.gif",
     ),
 
     "artist"     : [
-        "dungeonation",
+        "tomfulp",
         "carpetbakery",
         "animalspeakandrews",
         "bill",
@@ -283,6 +283,7 @@ Also wanna give a big shout-out to by by Zachary (Zachary.newgrounds.com) for pr
     "rating"     : "m",
     "score"      : float,
     "tags"       : [
+        "a-dungeonation-led-game",
         "assassin",
         "boyfriend",
         "darnell",
@@ -292,7 +293,43 @@ Also wanna give a big shout-out to by by Zachary (Zachary.newgrounds.com) for pr
     ],
     "title"      : "PICO VS BEAR DX",
     "type"       : "game",
-    "url"        : "https://uploads.ungrounded.net/829000/829032_picovsbeardx.swf",
+    "url"        : "https://uploads.ungrounded.net/829000/829032_picovsbeardx.swf?1641968445",
+},
+
+{
+    "#url"     : "https://www.newgrounds.com/portal/view/1062195",
+    "#comment" : "HTML5 game (#727)",
+    "#class"   : newgrounds.NewgroundsMediaExtractor,
+    "#count"   : 0,
+    "#metadata": "post",
+    "#log"     : "1062195: HTML5 game, not downloadable",
+
+    "artist"      : ["speed8327"],
+    "comment"     : "Dead, but not done yet.Updates- Feedback fix(v1.1.4): make & share your own rooms with the new level editor, added continue/play feature and a pause menu with music settings with balanced music volume.Bones was out picking pumpkins on Halloween night when he fell into an old crypt. Now he has to find his way out, room by room and he's not leaving without his pumpkins.How it playsBones can turn into a ghost and back whenever he likes, even mid-air.- As Bones he walks, falls and gets in the way of the light.- As the Ghost he floats up to the ceiling and runs along it, safe from spikes.Each room is a little light puzzle: get the eyeball's beam through the skulls to the portal, grab the pumpkin on the way and carry it home. You get one swap before you have to land again, so timing matters.Controls- Arrow keys to move- X to swap- On phones: on-screen buttons, just hold it sidewaysWhat's inside- Make & share(v1.1.4): build your own rooms, share them with a room code, and play and like rooms from other players- 15 rooms over three chapters, each adding a new twist- A pumpkin to bring home in every room- A little chiptune soundtrack, one song per chapter- A run timer and death counter- Settings for music, sound and screen shake and flashesThanks for playing!",
+    "date"        : "dt:2026-11-13 22:44:16",
+    "description" : "Dead, but not done yet. Swap to escape!",
+    "favorites"   : range(60, 500),
+    "index"       : 1062195,
+    "post_url"    : "https://www.newgrounds.com/portal/view/1062195",
+    "rating"      : "e",
+    "score"       : range(3, 5),
+    "slug"        : "1062195",
+    "subcategory" : "media",
+    "title"       : "Bones & Ghost",
+    "type"        : "game (html5)",
+    "url"         : False,
+    "user"        : "speed8327",
+    "tags"        : [
+        "2-5d",
+        "browser",
+        "halloween",
+        "level-editor",
+        "mobile-friendly",
+        "online",
+        "pixel-art",
+        "puzzle-platformer",
+        "short",
+    ],
 },
 
 {
