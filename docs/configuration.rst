@@ -858,7 +858,6 @@ Description
     * ``floofgens`` (`* <pw-apikey_>`__)
     * ``girlswithmuscle``
     * ``hmofa`` (`* <pw-apikey_>`__)
-    * ``horne`` (`R <pw-required_>`__)
     * ``idolcomplex``
     * ``imgbb``
     * ``inkbunny``
@@ -868,7 +867,6 @@ Description
     * ``mangadex``
     * ``mangoxo``
     * ``newgrounds``
-    * ``nijie`` (`R <pw-required_>`__)
     * ``nudostarforum``
     * ``pawchive``
     * ``pillowfort``
