@@ -100,14 +100,6 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://agn.ph/gallery/post/?search=TAG">Tag Searches</span></td>
     <td></td>
 </tr>
-<tr id="ahottie" title="ahottie">
-    <td>AHottie</td>
-    <td>https://ahottie.top/</td>
-    <td><span title="https://ahottie.top/albums/1234567890">Galleries</span> |
-        <span title="https://ahottie.top/search?kw=QUERY">Search Results</span> |
-        <span title="https://ahottie.top/tags/TAG">Tag Searches</span></td>
-    <td></td>
-</tr>
 <tr id="allporncomic" title="allporncomic">
     <td>AllPornComic</td>
     <td>https://allporncomic.com/</td>
