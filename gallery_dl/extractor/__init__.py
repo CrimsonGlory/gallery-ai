@@ -23,7 +23,6 @@ modules = [
     "adultempire",
     "adultphotosets",
     "agnph",
-    "ahottie",
     "allporncomic",
     "animepictures",
     "ao3",

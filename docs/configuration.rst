@@ -773,6 +773,7 @@ Default
     ``"0.5-1.5"``
         ``ao3``             |
         ``arcalive``        |
+        ``arena``           |
         ``artfight``        |
         ``booth``           |
         ``cgcosplay``       |
@@ -863,7 +864,6 @@ Description
     * ``floofgens`` (`* <pw-apikey_>`__)
     * ``girlswithmuscle``
     * ``hmofa`` (`* <pw-apikey_>`__)
-    * ``horne`` (`R <pw-required_>`__)
     * ``idolcomplex``
     * ``imgbb``
     * ``inkbunny``
@@ -873,7 +873,6 @@ Description
     * ``mangadex``
     * ``mangoxo``
     * ``newgrounds``
-    * ``nijie`` (`R <pw-required_>`__)
     * ``nudostarforum``
     * ``pawchive``
     * ``pillowfort``
@@ -1101,6 +1100,7 @@ Type
     ``string``
 Default
     ``"gallery-dl/VERSION"``
+        * ``arena``
         * ``[Danbooru]``
         * ``eshuushuu``
         * ``mangadex``
