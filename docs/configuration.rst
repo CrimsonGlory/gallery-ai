@@ -768,6 +768,7 @@ Default
     ``"0.5-1.5"``
         ``ao3``             |
         ``arcalive``        |
+        ``arena``           |
         ``artfight``        |
         ``booth``           |
         ``cgcosplay``       |
@@ -1094,6 +1095,7 @@ Type
     ``string``
 Default
     ``"gallery-dl/VERSION"``
+        * ``arena``
         * ``[Danbooru]``
         * ``eshuushuu``
         * ``mangadex``
