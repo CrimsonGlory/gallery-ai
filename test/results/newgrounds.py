@@ -215,7 +215,7 @@ __tests__ = (
     "#class"   : newgrounds.NewgroundsMediaExtractor,
     "#pattern" : r"https://uploads\.ungrounded\.net/161000/161181_ddautta_mask__550x281_\.swf(?:\?.*)?",
 
-    "type": {"movie", "game"},
+    "type": "flash",
 },
 
 {
@@ -256,6 +256,32 @@ __tests__ = (
     "title"      : "PICO VS BEAR DX",
     "type"       : "game",
     "url"        : r"re:https://uploads\.ungrounded\.net/829000/829032_picovsbeardx\.swf(?:\?.*)?",
+},
+
+{
+    "#url"     : "https://www.newgrounds.com/portal/view/1062195",
+    "#comment" : "HTML5 game (#727)",
+    "#class"   : newgrounds.NewgroundsMediaExtractor,
+    "#count"   : 0,
+    "#metadata": "post",
+    "#log"     : "1062195: HTML5 game, not downloadable",
+
+    "artist"      : ["speed8327"],
+    "comment"     : str,
+    "date"        : "dt:2026-11-13 22:44:16",
+    "description" : "Dead, but not done yet. Swap to escape!",
+    "favorites"   : range(60, 500),
+    "index"       : 1062195,
+    "post_url"    : "https://www.newgrounds.com/portal/view/1062195",
+    "rating"      : "e",
+    "score"       : range(3, 5),
+    "slug"        : "1062195",
+    "subcategory" : "media",
+    "title"       : "Bones & Ghost",
+    "type"        : "game (html5)",
+    "url"         : False,
+    "user"        : "speed8327",
+    "tags"        : list,
 },
 
 {
