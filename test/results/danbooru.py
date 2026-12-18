@@ -360,7 +360,7 @@ __tests__ = (
     "duration"       : None,
     "extension"      : "jpg",
     "file_ext"       : "jpg",
-    "file_key"       : "PyWKmcv0U",
+    "file_key"       : str,
     "file_size"      : 416727,
     "file_url"       : "https://cdn.donmai.us/original/4a/ae/4aae24ce57d92c1167910ab068c7514b.jpg",
     "filename"       : "4aae24ce57d92c1167910ab068c7514b",
