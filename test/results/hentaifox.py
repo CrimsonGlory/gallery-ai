@@ -130,7 +130,7 @@ __tests__ = (
     "#category": ("IMHentai", "hentaifox", "tag"),
     "#class"   : imhentai.ImhentaiTagExtractor,
     "#pattern" : imhentai.ImhentaiGalleryExtractor.pattern,
-    "#count"   : range(150, 300),
+    "#count"   : range(150, 320),
 },
 
 {

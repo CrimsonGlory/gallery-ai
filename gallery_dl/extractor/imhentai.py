@@ -27,8 +27,10 @@ class ImhentaiExtractor(BaseExtractor):
             seen_urls.add(url)
             page_full = self.request(url).text
             page = page_full
-            pos = page.find('class="ranking_list"')
-            if pos >= 0:
+
+            if (pos := page.find('class="ranking_list"')) >= 0:
+                page = page[:pos]
+            elif (pos := page.find('-home-ranking')) >= 0:
                 page = page[:pos]
 
             extr = text.extract_from(page)
@@ -48,9 +50,8 @@ class ImhentaiExtractor(BaseExtractor):
             if not href or href == "#":
                 href = text.rextr(page_full, 'class="page-link" href="', '"')
             if not href or href == "#":
-                pos = page_full.find('rel="next"')
-                href = (text.rextr(page_full, 'href="', '"', pos)
-                        if pos >= 0 else None)
+                if nxt := text.iextr(page_full, 'rel="next"', "<", ">"):
+                    href = text.unescape(text.extr(nxt, 'href="', '"'))
             if not found or not href or href == "#":
                 return
             url = self._join_next(url, href)
@@ -108,23 +109,24 @@ class ImhentaiGalleryExtractor(ImhentaiExtractor, GalleryExtractor):
         ImhentaiExtractor.__init__(self, match)
         self.gallery_id = self.groups[-1]
         self.page_url = f"{self.root}/gallery/{self.gallery_id}/"
+        self._pages = None
 
     def metadata(self, page):
-        if ("hnv-gallery-metadata" in page or
-                "hz-gallery-metadata" in page or
-                'id="gallery-title"' in page or
-                "hnv-gallery-entity" in page or
-                "hz-gallery-entity" in page):
-            return self._metadata_hnv(page)
-
         extr = text.extract_from(page)
-        title = extr("<h1>", "<")
-        title_alt = extr('class="subtitle">', "<")
-        end = "</li>" if extr('<ul class="galleries_info', ">") else "</ul>"
+
+        title = extr("<h1", "<")
+        if pages := text.extr(page, "$.parseJSON('", "'"):
+            self._pages = pages
+            title_alt = extr('class="subtitle">', "<")
+            end = "</li" if extr('<ul class="galleries_info', ">") else "</ul"
+        else:
+            self._pages = None
+            title_alt = extr('-gallery-description">', "<")
+            end = "</div"
 
         data = {
             "gallery_id": text.parse_int(self.gallery_id),
-            "title"     : text.unescape(title),
+            "title"     : text.unescape(title[title.find(">")+1:]),
             "title_alt" : text.unescape(title_alt),
             "parody"    : self._split(extr(">Parodies", end)),
             "character" : self._split(extr(">Characters", end)),
@@ -132,121 +134,93 @@ class ImhentaiGalleryExtractor(ImhentaiExtractor, GalleryExtractor):
             "artist"    : self._split(extr(">Artists", end)),
             "group"     : self._split(extr(">Groups", end)),
             "language"  : self._split(extr(">Languages", end)),
-            "type"      : extr("href='/category/", "/"),
+            "type"      : extr("/category/", "/"),
         }
+
+        if not data["title"]:
+            data["title"] = text.unescape(text.extr(
+                page, 'id="gallery-title">', "<"))
 
         if data["language"]:
             data["lang"] = util.language_to_code(data["language"][0])
 
-        return data
-
-    def _metadata_hnv(self, page):
-        def group(label):
-            start = page.find(f">{label}:</span>")
-            if start < 0:
-                start = page.find(f">{label}</span>")
-            if start < 0:
-                return []
-            end = page.find("-gallery-entity-group", start + 1)
-            for marker in ("-gallery-pages", "-gallery-actions",
-                           "-gallery-votes"):
-                pos = page.find(marker, start + 1)
-                if pos > start and (end < 0 or pos < end):
-                    end = pos
-            html = page[start:end if end > start else start + 4000]
-            names = [
-                text.unescape(name)
-                for name in text.extract_iter(html, 'title="', '"')
-                if name
-            ]
-            if not names:
-                names = []
-                for match in text.re(
-                    r'gallery-tag__name">([^<]+)'
-                    r'(?:<span[^>]*>\s*([^<]*)</span>)?'
-                ).finditer(html):
-                    name = " ".join(
-                        (match.group(1) + (match.group(2) or "")).split())
-                    if "|" in name:
-                        name = " | ".join(
-                            part.strip() for part in name.split("|")
-                            if part.strip())
-                    if name:
-                        names.append(text.unescape(name))
-            names.sort()
-            return names
-
-        title = text.unescape(text.extr(
-            page, 'id="gallery-title">', "<") or text.extr(page, "<h1>", "<"))
-        title_alt = text.unescape(
-            text.extr(page, 'hr-gallery-description">', "<") or
-            text.extr(page, 'hnv-gallery-description">', "<") or
-            text.extr(page, 'hz-gallery-description">', "<") or
-            text.extr(page, 'class="subtitle">', "<"))
-        data = {
-            "gallery_id": text.parse_int(self.gallery_id),
-            "title"     : title,
-            "title_alt" : title_alt,
-            "parody"    : group("Parodies"),
-            "character" : group("Characters"),
-            "tags"      : group("Tags"),
-            "artist"    : group("Artists"),
-            "group"     : group("Groups"),
-            "language"  : group("Languages"),
-            "type"      : (group("Category") or [""])[0],
-        }
-        if data["language"]:
-            data["lang"] = util.language_to_code(data["language"][0])
         return data
 
     def _split(self, html):
         results = []
         for tag in text.extract_iter(html, ">", "</a>"):
-            badge = ("badge'>" in tag or "class='badge" in tag)
+            trim = ("-gallery-tag__count" in tag or
+                    "badge'>" in tag or
+                    "class='badge" in tag)
             tag = text.remove_html(tag)
-            if badge:
+            if trim:
                 tag = tag.rpartition(" ")[0]
             results.append(tag)
         results.sort()
         return results
 
     def images(self, page):
-        base = text.extr(page, 'data-src="', '"').rpartition("/")[0] + "/"
         exts = {"j": "jpg", "p": "png", "g": "gif", "w": "webp", "a": "avif"}
 
+        if self._pages:
+            base = text.extr(page, 'data-src="', '"').rpartition("/")[0] + "/"
+            try:
+                data = util.json_loads(self._pages)
+            except ValueError:
+                data = None
+            if data is not None:
+                results = []
+                for i in map(str, range(1, len(data)+1)):
+                    ext, width, height = data[i].split(",")
+                    url = f"{base}{i}.{exts[ext]}"
+                    results.append((url, {
+                        "width" : text.parse_int(width),
+                        "height": text.parse_int(height),
+                    }))
+                return results
+
+        images = self._images_reader()
+        if images:
+            return images
+
+        images = self._images_hnv(page)
+        if images:
+            return images
+
+        self.log.warning("%s: Missing image data", self.gallery_id)
+
+        base = text.extr(page, 'data-src="', '"').rpartition("/")[0] + "/"
+
+        def _fallback_exts(i):
+            for ext in util.advance(exts.values(), 1):
+                yield f"{base}{i}.{ext}"
+        cnt = text.parse_int(text.extr(
+            page, 'id="load_pages" value="', '"'))
+        return [(f"{base}{i}.jpg", {"_fallback": _fallback_exts(i)})
+                for i in range(1, cnt+1)]
+
+    def _images_reader(self):
         try:
-            data = util.json_loads(text.extr(page, "$.parseJSON('", "'"))
+            url = f"{self.root}/g/{self.gallery_id}/1/"
+            page = self.request(url).text
+            base = text.extr(page, 'data-reader-image-base="', '"')
+            raw = text.extr(page, '="readerPagesJson">', "<")
+            data = util.json_loads(raw) if raw else None
+            if not base or not data:
+                return None
+            return [
+                (f"{base}/{img['page']}.{img['ext']}", img)
+                for img in data
+            ]
         except Exception:
-            data = None
-
-        if data is None and (
-                "hnv-gallery-thumb" in page or
-                "hz-gallery-thumb" in page or
-                "data-total-pages" in page):
-            return self._images_hnv(page)
-
-        if data is None:
-            self.log.warning("%s: Missing image data", self.gallery_id)
-
-            def _fallback_exts(i):
-                for ext in util.advance(exts.values(), 1):
-                    yield f"{base}{i}.{ext}"
-            cnt = text.parse_int(text.extr(
-                page, 'id="load_pages" value="', '"'))
-            return [(f"{base}{i}.jpg", {"_fallback": _fallback_exts(i)})
-                    for i in range(1, cnt+1)]
-
-        results = []
-        for i in map(str, range(1, len(data)+1)):
-            ext, width, height = data[i].split(",")
-            url = f"{base}{i}.{exts[ext]}"
-            results.append((url, {
-                "width" : text.parse_int(width),
-                "height": text.parse_int(height),
-            }))
-        return results
+            return None
 
     def _images_hnv(self, page):
+        if not ("hnv-gallery-thumb" in page or
+                "hz-gallery-thumb" in page or
+                "hr-gallery-thumb" in page or
+                "data-total-pages" in page):
+            return None
         cnt = text.parse_int(text.extr(page, 'data-total-pages="', '"'))
         match = text.re(
             r'(https://m\d+\.[^"\s]+/\d+/[^"/\s]+/)'
@@ -255,7 +229,7 @@ class ImhentaiGalleryExtractor(ImhentaiExtractor, GalleryExtractor):
             src = text.extr(page, "gallery-thumb__image", "</span>")
             url = text.extr(src, 'src="', '"')
             if not url:
-                return ()
+                return None
             ext = url.rsplit(".", 1)[-1]
             base = url.rsplit("/", 1)[0] + "/"
         else:
@@ -267,6 +241,8 @@ class ImhentaiGalleryExtractor(ImhentaiExtractor, GalleryExtractor):
         if cnt < 1:
             cnt = sum(1 for _ in text.extract_iter(
                 page, "gallery-thumb", "</div>"))
+        if cnt < 1:
+            return None
         return [(f"{base}{i}.{ext}", None) for i in range(1, cnt + 1)]
 
 

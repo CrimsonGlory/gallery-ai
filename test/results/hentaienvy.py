@@ -22,8 +22,10 @@ __tests__ = (
     "lang"      : "en",
     "num"       : range(1, 94),
     "title"     : "(C67) [Studio Kimigabuchi (Kimimaru)] RE-TAKE 2 (Neon Genesis Evangelion) [English]",
-    "title_alt" : str,
+    "title_alt" : "(C67) [スタジオKIMIGABUCHI (きみまる)] RE-TAKE2 (新世紀エヴァンゲリオン) [英訳]",
     "type"      : "doujinshi",
+    "width"     : {835, 838, 841, 1200},
+    "height"    : {862, 865, 1200},
 
     "artist":    [
         "kimimaru | entokkun",
@@ -73,8 +75,10 @@ __tests__ = (
     "gallery_id": 1293743,
     "lang"      : "ru",
     "title"     : "(C102) [Koniro Kajitsu (KonKa)] Konbucha wa Ikaga desu ka | Хотите немного чая из водорослей? (Blue Archive) [Russian] [graun]",
-    "title_alt" : str,
+    "title_alt" : "(C102) [紺色果実 (紺菓)] コンブチャはいかがですか (ブルーアーカイブ) [ロシア翻訳]",
     "type"      : "doujinshi",
+    "?width"    : 1280,
+    "?height"   : range(1804, 1832),
 
     "artist": [
         "konka",
@@ -136,7 +140,7 @@ __tests__ = (
 },
 
 {
-    "#url"     : "https://hentaienvy.com/search/?s_key=asutora",
+    "#url"     : "https://hentaienvy.com/search/?key=asutora",
     "#category": ("IMHentai", "hentaienvy", "search"),
     "#class"   : imhentai.ImhentaiSearchExtractor,
     "#pattern" : imhentai.ImhentaiGalleryExtractor.pattern,
