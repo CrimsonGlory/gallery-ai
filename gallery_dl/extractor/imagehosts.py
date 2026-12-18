@@ -145,16 +145,23 @@ class ImxtoImageExtractor(ImagehostImageExtractor):
     def metadata(self, page):
         page = getattr(self, "_page", page)
         if 'class="img-meta"' in page:
-            extr = text.extract_from(page, page.index('class="img-meta"'))
-            size = extr("<b>", "</b>").replace(" ", "")
-            dim = extr("<b>", "</b>")
+            meta = text.extr(page, 'class="img-meta"', "</p>")
+            if "File size <b>" in meta:
+                size = text.extr(meta, "File size <b>", "</b>").replace(" ", "")
+                dim = text.extr(meta, "Dimensions <b>", "</b>")
+                file_hash = text.extr(
+                    page, 'id="img-meta-hash"', "</span").rpartition(">")[2]
+            else:
+                extr = text.extract_from(page, page.index('class="img-meta"'))
+                size = extr("<b>", "</b>").replace(" ", "")
+                dim = extr("<b>", "</b>")
+                file_hash = extr("<b>", "</b>")
             width, _, height = (dim
                                 .replace("&times;", "x")
                                 .replace("\xd7", "x")
                                 .partition("x"))
             height = height.replace("px", "").strip()
             width = width.strip()
-            file_hash = extr("<b>", "</b>")
         else:
             extr = text.extract_from(page, page.index("[ FILESIZE <"))
             size = extr(">", "</span>").replace(" ", "")
