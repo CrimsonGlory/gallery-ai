@@ -83,7 +83,8 @@ class InstagramExtractor(Extractor):
         else:
             self.videos_dash = False
 
-        if audio := self.config("audio", False):
+        self.audio = audio = self.config("audio", False)
+        if audio:
             audio_dash = (audio != "merged")
         else:
             audio_dash = False
@@ -97,6 +98,7 @@ class InstagramExtractor(Extractor):
             previews_audio = ("audio" in previews)
         else:
             previews_video = previews_audio = False
+        self.previews_audio = previews_audio
         del previews
 
         pinned = self.config("pinned", True)
@@ -440,7 +442,7 @@ class InstagramExtractor(Extractor):
         if "subscription_media_visibility" in post:
             data["subscription"] = post["subscription_media_visibility"]
         if "type" not in data:
-            if len(files) == 1 and files[0]["video_url"]:
+            if len(items) == 1 and files and files[0].get("video_url"):
                 data["type"] = "reel"
                 data["post_url"] = f"{self.root}/reel/{post['code']}/"
             else:
@@ -521,6 +523,10 @@ class InstagramExtractor(Extractor):
 
         if not (url := audio.get("progressive_download_url")):
             return None
+        if not self.audio and not (
+                self.previews_audio and audio.get("cover_artwork_uri")):
+            return None
+
         audio_id = audio.get("id") or audio.get("audio_asset_id") or 0
 
         file = {
