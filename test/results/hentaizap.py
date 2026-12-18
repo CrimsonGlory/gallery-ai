@@ -22,7 +22,7 @@ __tests__ = (
     "lang"      : "en",
     "num"       : range(1, 94),
     "title"     : "(C67) [Studio Kimigabuchi (Kimimaru)] RE-TAKE 2 (Neon Genesis Evangelion) [English]",
-    "title_alt" : "",
+    "title_alt" : "(C67) [スタジオKIMIGABUCHI (きみまる)] RE-TAKE2 (新世紀エヴァンゲリオン) [英訳]",
     "type"      : "doujinshi",
     "width"     : {835, 838, 841, 1200},
     "height"    : {862, 865, 1200},
@@ -75,7 +75,7 @@ __tests__ = (
     "gallery_id": 1329498,
     "lang"      : "ru",
     "title"     : "(C102) [Koniro Kajitsu (KonKa)] Konbucha wa Ikaga desu ka | Хотите немного чая из водорослей? (Blue Archive) [Russian] [graun]",
-    "title_alt" : "",
+    "title_alt" : "(C102) [紺色果実 (紺菓)] コンブチャはいかがですか (ブルーアーカイブ) [ロシア翻訳]",
     "type"      : "doujinshi",
     "width"     : 1280,
     "height"    : range(1804, 1832),
@@ -114,7 +114,7 @@ __tests__ = (
     "#category": ("IMHentai", "hentaizap", "tag"),
     "#class"   : imhentai.ImhentaiTagExtractor,
     "#pattern" : imhentai.ImhentaiGalleryExtractor.pattern,
-    "#count"   : range(45, 50),
+    "#count"   : range(50, 80),
 },
 
 {
@@ -122,7 +122,7 @@ __tests__ = (
     "#category": ("IMHentai", "hentaizap", "search"),
     "#class"   : imhentai.ImhentaiSearchExtractor,
     "#pattern" : imhentai.ImhentaiGalleryExtractor.pattern,
-    "#count"   : range(45, 60),
+    "#count"   : range(50, 80),
 },
 
 )

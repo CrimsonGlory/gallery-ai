@@ -12,7 +12,7 @@ __tests__ = (
     "#url"     : "https://hentaifox.com/gallery/56622/",
     "#category": ("IMHentai", "hentaifox", "gallery"),
     "#class"   : imhentai.ImhentaiGalleryExtractor,
-    "#pattern" : r"https://i\d*\.hentaifox\.com/\d+/\d+/\d+\.jpg",
+    "#pattern" : r"https://i\d*\.hentaifoxcd\.com/\d+/\d+/\d+\.jpg",
     "#count"   : 24,
 
     "count"     : 24,
@@ -130,7 +130,7 @@ __tests__ = (
     "#category": ("IMHentai", "hentaifox", "tag"),
     "#class"   : imhentai.ImhentaiTagExtractor,
     "#pattern" : imhentai.ImhentaiGalleryExtractor.pattern,
-    "#count"   : range(180, 220),
+    "#count"   : range(220, 320),
 },
 
 {
@@ -138,7 +138,7 @@ __tests__ = (
     "#category": ("IMHentai", "hentaifox", "search"),
     "#class"   : imhentai.ImhentaiSearchExtractor,
     "#pattern" : imhentai.ImhentaiGalleryExtractor.pattern,
-    "#count"   : range(20, 30),
+    "#count"   : range(30, 50),
 },
 
 {
