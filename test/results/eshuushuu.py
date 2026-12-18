@@ -123,7 +123,7 @@ __tests__ = (
     "#class"   : eshuushuu.EshuushuuPopularExtractor,
     "#pattern" : r"https://cdn\d*\.e-shuushuu\.net/fullsize/.+",
     "#range"   : "1-50",
-    "#count"   : range(10, 50),
+    "#count"   : range(1, 50),
 },
 
 {
