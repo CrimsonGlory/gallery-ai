@@ -13,7 +13,6 @@ __tests__ = (
     "#comment" : "direct attachments from the site's CDN",
     "#category": ("xenforo", "xamvn", "thread"),
     "#class"   : xenforo.XenforoThreadExtractor,
-    "#auth"    : True,
 
     "thread": {
         "id"   : "177023",
@@ -26,7 +25,6 @@ __tests__ = (
     "#url"     : "https://xamvn.help/threads/177023/post-4957547",
     "#category": ("xenforo", "xamvn", "post"),
     "#class"   : xenforo.XenforoPostExtractor,
-    "#auth"    : True,
     "#results" : "https://s2.rocketcdn.top/attachments/584/584285-b7d0e13dccd4.png",
 
     "count"    : 1,

@@ -112,7 +112,7 @@ class XenforoExtractor(BaseExtractor):
                     data["id"] = id = text.parse_int(id)
                     direct = None
                     if not id:
-                        direct = text.nameext_from_url(text.unescape(url), {})
+                        direct = text.nameext_from_url(text.unescape(url))
                         if not direct["extension"] or \
                                 direct["extension"].isdecimal():
                             direct = None
@@ -126,14 +126,12 @@ class XenforoExtractor(BaseExtractor):
                             continue
                         else:
                             id_last = id
-                    if direct:
-                        pass
-                    elif alt := (text.extr(inline, 'alt="', '"') or
-                                 text.extr(inline, 'title="', '"')):
+                    if alt := (text.extr(inline, 'alt="', '"') or
+                               text.extr(inline, 'title="', '"')):
                         text.nameext_from_name(alt, data)
                         if not data["extension"]:
                             data["extension"] = name.rpartition("-")[2]
-                    else:
+                    elif not direct:
                         data["filename"], _, data["extension"] = \
                             name.rpartition("-")
                     data["num"] += 1
@@ -544,7 +542,7 @@ BASE_PATTERN = XenforoExtractor.update({
         "pattern": r"(?:www\.)?blacktowhite\.net",
     },
     "xamvn": {
-        "root": "",
+        "root": None,
         "pattern": r"(?:www\.)?xamvn\.(?:help|lat|lifestyle|team|work)",
     },
     "thefappeningforum": {
