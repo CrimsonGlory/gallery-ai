@@ -52,7 +52,14 @@ __tests__ = (
     "#url"     : "https://www.xvideos.com/model-channels/little-caprice",
     "#category": ("", "xvideos", "user"),
     "#class"   : xvideos.XvideosUserExtractor,
-    "#pattern"      : r"https://www\.xvideos\.com/profiles/little-caprice/photos/\d+",
+    "#exception": exception.NotFoundError,
+},
+
+{
+    "#url"     : "https://www.xvideos.com/model-channels/mia-khalifa",
+    "#category": ("", "xvideos", "user"),
+    "#class"   : xvideos.XvideosUserExtractor,
+    "#pattern"      : r"https://www\.xvideos\.com/profiles/mia-khalifa/photos/\d+",
     "#count"        : range(1, 50),
 },
 
