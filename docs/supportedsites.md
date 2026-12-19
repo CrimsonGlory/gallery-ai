@@ -3152,6 +3152,19 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://www.blacktowhite.net/threads/TITLE.12345/">Threads</span></td>
     <td></td>
 </tr>
+<tr id="xamvn" title="xamvn">
+    <td>XamVN</td>
+    <td>https://xamvn.help/</td>
+    <td><span title="https://xamvn.help/forums/TITLE.123/">Forums</span> |
+        <span title="https://xamvn.help/media/albums/ALBUM.123/">Albums</span> |
+        <span title="https://xamvn.help/media/categories/CATEGORY.123/">Media Categories</span> |
+        <span title="https://xamvn.help/media/NAME.123/">Media Files</span> |
+        <span title="https://xamvn.help/media/users/USER.123/">User Media</span> |
+        <span title="https://xamvn.help/threads/TITLE.12345/post-54321">Posts</span> |
+        <span title="https://xamvn.help/members/USER.123/">Profiles</span> |
+        <span title="https://xamvn.help/threads/TITLE.12345/">Threads</span></td>
+    <td>Supported</td>
+</tr>
 <tr id="thefappeningforum" title="thefappeningforum">
     <td>The Fappening Forum</td>
     <td>https://thefappeningblog.com/forum/</td>

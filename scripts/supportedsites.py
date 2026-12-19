@@ -267,6 +267,7 @@ CATEGORY_MAP = {
     "wikiart"        : "WikiArt.org",
     "wikigg"         : "wiki.gg",
     "wikimediacommons": "Wikimedia Commons",
+    "xamvn"          : "XamVN",
     "xbunkr"         : "xBunkr",
     "xhamster"       : "xHamster",
     "xvideos"        : "XVideos",
@@ -750,6 +751,7 @@ AUTH_MAP = {
     "vipergirls"     : "Supported",
     "wallhaven"      : _APIKEY_WH,
     "weasyl"         : _APIKEY_WY,
+    "xamvn"          : "Supported",
     "zerochan"       : "Supported",
 }
 
