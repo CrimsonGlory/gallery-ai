@@ -389,21 +389,24 @@ __tests__ = (
 
 {
     "#url"     : "https://www.tumblr.com/claredelun3e/825259888123035648",
+    "#comment" : "files below 'Keep Reading' cut (#391); post gone",
+    "#class"   : tumblr.TumblrPostExtractor,
+    "#exception": exception.NotFoundError,
+},
+
+{
+    "#url"     : "https://www.tumblr.com/gravityr00m/833384264197341184",
     "#comment" : "files below 'Keep Reading' cut (#391)",
     "#class"   : tumblr.TumblrPostExtractor,
     "#options" : {"file-filter": "keepreading"},
-    "#results" : "https://64.media.tumblr.com/93f5b5aefeec5a2b650cd20a871ce3cc/2ef65ca09d33fb3e-b9/s99999x99999/b2887332f0c18243cf3d7fe4774720f6f7fa6cc8.jpg",
+    "#count"   : 2,
 
-    "count"      : 2,
-    "date"       : "dt:2026-08-18 04:59:19",
-    "extension"  : "jpg",
-    "filename"   : "b2887332f0c18243cf3d7fe4774720f6f7fa6cc8",
-    "hash"       : "b2887332f0c18243cf3d7fe4774720f6f7fa6cc8",
-    "id"         : 825259888123035648,
+    "count"      : 3,
+    "date"       : "dt:2026-11-15 21:12:48",
+    "id"         : 833384264197341184,
     "keepreading": True,
-    "num"        : 2,
-    "post_url"   : "https://www.tumblr.com/blog/view/claredelun3e/825259888123035648",
-    "slug"       : "that-cat-reminded-me-of-him-cat-in-question",
+    "num"        : {2, 3},
+    "post_url"   : "https://www.tumblr.com/blog/view/gravityr00m/833384264197341184",
     "source"     : "inline",
 },
 
