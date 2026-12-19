@@ -241,7 +241,7 @@ __tests__ = (
 },
 
 {
-    "#url"     : "https://bunkr.black/i/image-sZrQUeOx.jpg",
+    "#url"     : "https://bunkr.cr/i/image-sZrQUeOx.jpg",
     "#category": ("lolisafe", "bunkr", "media"),
     "#class"   : bunkr.BunkrMediaExtractor,
     "#pattern" : CDN,
