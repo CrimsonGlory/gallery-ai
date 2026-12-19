@@ -110,14 +110,26 @@ class XenforoExtractor(BaseExtractor):
                     name, _, id = url[url.rfind("/", 0, -1):].strip(
                         "/").rpartition(".")
                     data["id"] = id = text.parse_int(id)
+                    direct = None
+                    if not id:
+                        direct = text.nameext_from_url(text.unescape(url), {})
+                        if not direct["extension"] or \
+                                direct["extension"].isdecimal():
+                            direct = None
+                    if direct:
+                        data.update(direct)
+                        data["id"] = id = text.parse_int(
+                            data["filename"].partition("-")[0])
                     if id:
                         if id == id_last:
                             id_last = None
                             continue
                         else:
                             id_last = id
-                    if alt := (text.extr(inline, 'alt="', '"') or
-                               text.extr(inline, 'title="', '"')):
+                    if direct:
+                        pass
+                    elif alt := (text.extr(inline, 'alt="', '"') or
+                                 text.extr(inline, 'title="', '"')):
                         text.nameext_from_name(alt, data)
                         if not data["extension"]:
                             data["extension"] = name.rpartition("-")[2]
@@ -247,7 +259,7 @@ class XenforoExtractor(BaseExtractor):
         with self.request_page(url) as response:
             if pnum is None and not response.history:
                 self._require_auth()
-            url = response.url
+            url = response.url.partition("?")[0]
             if url[-1] == "/":
                 pnum = 1
             else:
@@ -333,7 +345,7 @@ class XenforoExtractor(BaseExtractor):
             section = part["name"]
 
         self.kwdict["thread"] = thread = self._parse_author(main["author"], {
-            "id"   : url[url.rfind(".")+1:-1],
+            "id"   : url[url.rfind("/", 0, -1)+1:-1].rpartition(".")[2],
             "url"  : url,
             "title": main["headline"],
             "date" : self.parse_datetime_iso(main["datePublished"]),
@@ -530,6 +542,10 @@ BASE_PATTERN = XenforoExtractor.update({
     "blacktowhite": {
         "root": "https://www.blacktowhite.net",
         "pattern": r"(?:www\.)?blacktowhite\.net",
+    },
+    "xamvn": {
+        "root": "",
+        "pattern": r"(?:www\.)?xamvn\.(?:help|lat|lifestyle|team|work)",
     },
     "thefappeningforum": {
         "root": "https://thefappeningblog.com/forum",

@@ -881,6 +881,7 @@ Description
     * ``subscribestar``
     * ``tapas``
     * ``vipergirls``
+    * ``xamvn``
     * ``zerochan``
 
     These values can also be specified via the
