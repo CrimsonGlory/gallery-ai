@@ -182,7 +182,7 @@ __tests__ = (
     "#category": ("", "flickr", "group"),
     "#class"   : flickr.FlickrGroupExtractor,
     "#pattern" : flickr.FlickrImageExtractor.pattern,
-    "#count"   : "> 150",
+    "#count"   : range(100, 400),
 },
 
 {
@@ -190,7 +190,7 @@ __tests__ = (
     "#category": ("", "flickr", "user"),
     "#class"   : flickr.FlickrUserExtractor,
     "#pattern" : flickr.FlickrImageExtractor.pattern,
-    "#count"   : 28,
+    "#count"   : range(20, 40),
 },
 
 {

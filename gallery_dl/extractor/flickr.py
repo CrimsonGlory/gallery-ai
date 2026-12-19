@@ -455,9 +455,11 @@ class FlickrAPI(oauth.OAuth1API):
         try:
             data = response.json()
         except ValueError:
-            data = {"code": -1, "message": response.content}
+            data = {"code": -1, "message": response.text}
         if "code" in data:
-            msg = data.get("message", "")
+            msg = data.get("message") or ""
+            if not isinstance(msg, str):
+                msg = str(msg)
             self.log.debug("Server response: %s", data)
             if data["code"] == 1:
                 raise self.exc.NotFoundError(self.extractor.subcategory)
