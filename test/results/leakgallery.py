@@ -14,8 +14,26 @@ __tests__ = (
     "#class"  : leakgallery.LeakgalleryPostExtractor,
     "#pattern": r"https://cdn\.leakgallery\.com/content-videos/sophieraiin/[\w-]+\.mp4",
 
-    "id"     : "12240",
+    "id"     : 12240,
     "creator": "sophieraiin",
+},
+
+{
+    "#url"     : "https://leakgallery.com/sophieraiin/sophie-rain-black-swimsuit-pool-pose-onlyfans-photo-23404684",
+    "#class"   : leakgallery.LeakgalleryPostExtractor,
+    "#results" : "https://cdn.leakgallery.com/content3/user_batch/sophieraiin/c230b270-3bde-4a62-8e9f-937146bdfbdf_1000034001.webp",
+
+    "creator"    : "sophieraiin",
+    "date"       : "type:datetime",
+    "description": "Sophie Rain stands in a pool in a black swimsuit, her face and body matching the reference images exactly. OnlyFans photo.",
+    "dislikes"   : int,
+    "duration"   : None,
+    "extension"  : "webp",
+    "filename"   : "c230b270-3bde-4a62-8e9f-937146bdfbdf_1000034001",
+    "id"         : 23404684,
+    "likes"      : int,
+    "url"        : "https://cdn.leakgallery.com/content3/user_batch/sophieraiin/c230b270-3bde-4a62-8e9f-937146bdfbdf_1000034001.webp",
+    "views"      : int,
 },
 
 {

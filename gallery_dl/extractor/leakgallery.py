@@ -65,6 +65,16 @@ class LeakgalleryExtractor(Extractor):
 
             media["url"] = url = "https://cdn.leakgallery.com/" + path
             text.nameext_from_url(url, media)
+            if "description" not in media:
+                media["description"] = media.get("caption_description")
+            if "likes" not in media:
+                media["likes"] = media.get("likes_count")
+            if "dislikes" not in media:
+                media["dislikes"] = media.get("dislikes_count")
+            if "views" not in media:
+                media["views"] = media.get("views_count")
+            if "date" not in media and (added := media.get("added")):
+                media["date"] = self.parse_datetime(added, "%B %d, %Y")
             yield Message.Directory, "", media
             yield Message.Url, url, media
 
@@ -138,12 +148,67 @@ class LeakgalleryMostlikedExtractor(LeakgalleryExtractor):
 class LeakgalleryPostExtractor(LeakgalleryExtractor):
     """Extractor for individual posts on leakgallery.com"""
     subcategory = "post"
-    pattern = BASE_PATTERN + r"/([^/?#]+)/(\d+)"
-    example = "https://leakgallery.com/CREATOR/12345"
+    browser = "firefox"
+    pattern = BASE_PATTERN + r"/([^/?#]+)/((?:[\w-]+-)?\d+)"
+    example = "https://leakgallery.com/CREATOR/SLUG-12345"
 
     def items(self):
-        creator, post_id = self.groups
-        media = self.request_json(
-            f"{self.root_api}/media/{post_id}")
-        media["id"] = post_id
-        return self._yield_media_items((media,), creator)
+        creator, path = self.groups
+        post_id = path.rsplit("-", 1)[-1]
+
+        try:
+            media = self.request_json(
+                f"{self.root_api}/media/{post_id}")
+            if media.get("file_path"):
+                return self._yield_media_items((media,), creator)
+        except Exception as exc:
+            self.log.debug("API media lookup failed for %s: %s",
+                           post_id, exc)
+
+        return self._items_jsonld(creator, path, post_id)
+
+    def _items_jsonld(self, creator, path, post_id):
+        url = f"{self.root}/{creator}/{path}"
+        try:
+            page = self.request(url).text
+            data = self._extract_jsonld(page)
+
+            url = data["contentUrl"]
+            creator_data = data.get("creator")
+            if creator_data.__class__ is dict:
+                creator = creator_data.get("name") or creator
+            post = text.nameext_from_url(url, {
+                "id"      : data.get("identifier", post_id),
+                "creator" : creator,
+                "date"    : self.parse_datetime_iso(data.get("datePublished")),
+                "description": data.get("description"),
+                "duration": data.get("duration"),
+                "url"     : url,
+            })
+            stats = data.get("interactionStatistic")
+            if stats.__class__ is list:
+                for stat in stats:
+                    itype = stat.get("interactionType") or ""
+                    if itype.__class__ is dict:
+                        itype = itype.get("@type") or ""
+                    if itype.__class__ is str:
+                        itype = itype.rsplit("/", 1)[-1]
+                    count = stat.get("userInteractionCount")
+                    if itype in {"WatchAction", "ViewAction"}:
+                        post["views"] = count
+                    elif itype == "LikeAction":
+                        post["likes"] = count
+                    elif itype == "DislikeAction":
+                        post["dislikes"] = count
+                if "views" not in post and stats:
+                    post["views"] = stats[0].get("userInteractionCount")
+                if "likes" not in post and len(stats) >= 2:
+                    post["likes"] = stats[1].get("userInteractionCount")
+                if "dislikes" not in post and len(stats) >= 3:
+                    post["dislikes"] = stats[2].get("userInteractionCount")
+
+            yield Message.Directory, "", post
+            yield Message.Url, url, post
+        except Exception as exc:
+            self.log.error("Failed to extract post page %s/%s: %s",
+                           creator, path, exc)

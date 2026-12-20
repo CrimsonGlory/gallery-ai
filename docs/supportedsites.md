@@ -1086,7 +1086,7 @@ Consider all listed sites to potentially be NSFW.
     <td>Leak Gallery</td>
     <td>https://leakgallery.com</td>
     <td><span title="https://leakgallery.com/most-liked">Most Liked Posts</span> |
-        <span title="https://leakgallery.com/CREATOR/12345">Posts</span> |
+        <span title="https://leakgallery.com/CREATOR/SLUG-12345">Posts</span> |
         <span title="https://leakgallery.com/trending-medias/Week">Trending Medias</span> |
         <span title="https://leakgallery.com/creator">User Profiles</span></td>
     <td></td>

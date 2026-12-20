@@ -9,7 +9,7 @@ from gallery_dl.extractor import xenforo
 
 __tests__ = (
 {
-    "#url"     : "https://celebforum.cc/thema/addison-vodka.84947/post-885855",
+    "#url"     : "https://celebforum.cc/threadz/addison-vodka.84947/post-885855",
     "#category": ("xenforo", "celebforum", "post"),
     "#class"   : xenforo.XenforoPostExtractor,
     "#results" : (
@@ -30,7 +30,7 @@ __tests__ = (
         "author"     : "kamikaze-770807",
         "author_id"  : "post-88585",
         "author_slug": "",
-        "author_url" : r"re:/th(?:reads?|ema|emen)/addison-vodka\.84947/post-885855",
+        "author_url" : r"re:/th(?:read[sz]?|ema|emen)/addison-vodka\.84947/post-885855",
         "count"      : 4,
         "date"       : "dt:2024-09-15 08:08:16",
         "id"         : "885855",
@@ -47,10 +47,16 @@ __tests__ = (
         "section"    : "Pornostars",
         "tags"       : (),
         "title"      : "Addison Vodka",
-        "url"        : r"re:https://celebforum\.(?:cc|to)/th(?:reads?|ema|emen)/addison-vodka\.84947/",
+        "url"        : r"re:https://celebforum\.(?:cc|to)/th(?:read[sz]?|ema|emen)/addison-vodka\.84947/",
         "views"      : int,
         "path"       : list,
     },
+},
+
+{
+    "#url"     : "https://celebforum.cc/thema/addison-vodka.84947/post-885855",
+    "#category": ("xenforo", "celebforum", "post"),
+    "#class"   : xenforo.XenforoPostExtractor,
 },
 
 {
@@ -104,9 +110,15 @@ __tests__ = (
         "section"    : "Pornostars",
         "tags"       : (),
         "title"      : "Addison Vodka",
-        "url"        : r"re:https://celebforum\.(?:cc|to)/th(?:reads?|ema|emen)/addison-vodka\.84947/",
+        "url"        : r"re:https://celebforum\.(?:cc|to)/th(?:read[sz]?|ema|emen)/addison-vodka\.84947/",
         "views"      : int,
     },
+},
+
+{
+    "#url"     : "https://celebforum.cc/threadz/addison-vodka.84947/",
+    "#category": ("xenforo", "celebforum", "thread"),
+    "#class"   : xenforo.XenforoThreadExtractor,
 },
 
 {
