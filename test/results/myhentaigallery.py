@@ -12,7 +12,7 @@ __tests__ = (
     "#url"     : "https://myhentaigallery.com/a/16247",
     "#category": ("", "myhentaigallery", "gallery"),
     "#class"   : myhentaigallery.MyhentaigalleryGalleryExtractor,
-    "#pattern" : r"https://(cdn|images)\.myhentaicomics\.com/m\w\w/images/[^/]+/original/\d+\.jpg",
+    "#pattern" : r"https://img.myhentaicomics.com/mhc/images/Attack Of The 50ft Woman 1/original/\d+\.jpg\?\d+",
 
     "artist"    : list,
     "count"     : 11,
@@ -31,7 +31,7 @@ __tests__ = (
     "#url"     : "https://myhentaigallery.com/g/16247",
     "#category": ("", "myhentaigallery", "gallery"),
     "#class"   : myhentaigallery.MyhentaigalleryGalleryExtractor,
-    "#pattern" : r"https://(cdn|images)\.myhentaicomics\.com/m\w\w/images/[^/]+/original/\d+\.jpg",
+    "#pattern" : r"https://img.myhentaicomics.com/mhc/images/Attack Of The 50ft Woman 1/original/\d+\.jpg\?\d+",
 
     "artist"    : list,
     "count"     : 11,
