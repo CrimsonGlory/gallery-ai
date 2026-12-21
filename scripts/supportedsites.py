@@ -241,6 +241,7 @@ CATEGORY_MAP = {
     "thecollectionS" : "The /co/llection",
     "thefap"         : "TheFap",
     "thefappeningforum": "The Fappening Forum",
+    "thehentai"      : "The Hentai",
     "thehentaiworld" : "The Hentai World",
     "thirsthub"      : "ThirstHub",
     "tiktok"         : "TikTok",
