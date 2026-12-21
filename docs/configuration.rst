@@ -3395,13 +3395,14 @@ Type
 Default
     ``false``
 Example
-    * ``"notes,pools,verified"``
+    * ``"notes,comments,pools,verified"``
     * ``["notes", "pools"]``
 Description
-    Extract additional metadata (notes, pool metadata, `verified` status)
+    Extract additional metadata
+    (notes, comments, pool metadata, `verified` status)
     if available.
 Note
-    This requires 0-2 additional HTTP requests per post.
+    This requires 1 additional HTTP request per post per selected category.
 
 
 extractor.[E621].threshold
