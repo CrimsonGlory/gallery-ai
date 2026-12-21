@@ -22,10 +22,10 @@ import zlib
 from ... import aes, util
 
 HMAC_KEY = bytes.fromhex(
-    "c5d8326194861d57d9ac8c84685f71541bd11aaa554a9ce905c8a624df0f8af6")
+    "76fee65af04911d79730a93585b31cc4efd99da4c9b733eedb877e9af6b1cd40")
 AES_KEY = bytes.fromhex(
-    "6f79c12352ae8a045b0d675c56f84e7e76a087d56fea1e4f8ac1179fc8e1c635")
-PREFIX = "2z2"
+    "80cad9780763df4f94142f95a3e38fc54da265319c7c07e0bef593a553625e75")
+PREFIX = "3kz"
 
 
 def generate(path):
