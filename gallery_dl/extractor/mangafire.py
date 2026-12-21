@@ -127,6 +127,10 @@ class MangafireChapterExtractor(MangafireBase, ChapterExtractor):
             if isinstance(pages, dict):
                 pages = pages.get("items") or ()
             self.pages = pages
+        except self.exc.HttpError as exc:
+            if exc.status != 404:
+                raise
+            raise self.exc.NotFoundError("chapter")
         except Exception:
             raise self.exc.NotFoundError("chapter")
 
