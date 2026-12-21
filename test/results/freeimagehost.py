@@ -13,7 +13,7 @@ __tests__ = (
     "#comment" : "filename is '{title} [{id}].{extension}'",
     "#category": ("chevereto", "freeimagehost", "file"),
     "#class"   : chevereto.CheveretoFileExtractor,
-    "#results"     : "https://iili.io/n8zcqQV.png",
+    "#results"     : "https://iili.io/ktPQfMzJ.png",
     "#sha1_content": "780afaa282b1d10a45a8db748bb1de5c49d284a9",
 
     "album"     : "",
@@ -21,11 +21,11 @@ __tests__ = (
     "album_slug": "",
     "date"      : "dt:2026-10-28 22:40:26",
     "extension" : "png",
-    "filename"  : "loca5",
+    "filename"  : "ktPQfMzJ",
     "id"        : "n8zcqQV",
     "title"     : "loca5",
     "type"      : "article",
-    "url"       : "https://iili.io/n8zcqQV.png",
+    "url"       : "https://iili.io/ktPQfMzJ.png",
     "user"      : "",
 },
 
@@ -34,13 +34,13 @@ __tests__ = (
     "#comment" : "image ID without name",
     "#category": ("chevereto", "freeimagehost", "file"),
     "#class"   : chevereto.CheveretoFileExtractor,
-    "#results" : "https://iili.io/n8zcqQV.png",
+    "#results" : "https://iili.io/ktPQfMzJ.png",
 
     "extension": "png",
-    "filename" : "loca5",
+    "filename" : "ktPQfMzJ",
     "id"       : "n8zcqQV",
     "title"    : "loca5",
-    "url"      : "https://iili.io/n8zcqQV.png",
+    "url"      : "https://iili.io/ktPQfMzJ.png",
 },
 
 {
