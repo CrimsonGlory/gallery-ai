@@ -3,15 +3,20 @@
 ## Unreleased
 ### Extractors
 - **Additions**
+  - [thehentai] add support ([`cb#660`](https://codeberg.org/mikf/gallery-dl/issues/660))
   - [filesfm] add support for files.fm shared folders
   - [box] add support for app.box.com shared links
   - [photopick] add support for Photo-Pick albums
   - [telegram] add support for t.me profile pictures
+- **e621**
+  - implement extracting `comments` metadata ([`cb#743`](https://codeberg.org/mikf/gallery-dl/issues/743))
 - **instagram**
   - warn on private profiles, suggest cookies, and download the profile picture
 ### Downloaders
 - **http**
   - retry/fail when not receiving any data
+### Miscellaneous
+- [requirements] update package versions
 
 ## 1.32.22 - 2026-12-04
 ### Extractors

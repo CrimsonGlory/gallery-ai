@@ -250,6 +250,7 @@ modules = [
     "telegraph",
     "tenor",
     "thefap",
+    "thehentai",
     "thehentaiworld",
     "tiktok",
     "tistory",

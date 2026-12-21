@@ -1,5 +1,5 @@
 pyinstaller==6.22.3
-pyinstaller-hooks-contrib==2026.10
+pyinstaller-hooks-contrib==2026.11
 
 importlib-metadata==10.2.0
 packaging==26.4

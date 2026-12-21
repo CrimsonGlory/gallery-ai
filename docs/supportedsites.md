@@ -1887,6 +1887,13 @@ Consider all listed sites to potentially be NSFW.
         <span title="https://tenor.com/users/USER">User Profiles</span></td>
     <td></td>
 </tr>
+<tr id="thehentai" title="thehentai">
+    <td>The Hentai</td>
+    <td>https://thehentai.net/</td>
+    <td><span title="https://thehentai.net/TITLE">Galleries</span> |
+        <span title="https://thehentai.net/tag/TAG">Tag Searches</span></td>
+    <td></td>
+</tr>
 <tr id="thehentaiworld" title="thehentaiworld">
     <td>The Hentai World</td>
     <td>https://thehentaiworld.com/</td>

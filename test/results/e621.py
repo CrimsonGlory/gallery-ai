@@ -136,10 +136,54 @@ __tests__ = (
     "#url"     : "https://e621.net/posts/3181052",
     "#category": ("E621", "e621", "post"),
     "#class"   : e621.E621PostExtractor,
-    "#options" : {"metadata": "notes,pools,verified"},
+    "#options" : {"metadata": "notes,pools,comments,verified"},
     "#pattern" : r"https://static\d\.e621\.net/data/c6/8c/c68cca0643890b615f75fb2719589bff\.png",
 
     "verified": False,
+    "comments": [
+        {
+            "created_at"      : "2022-05-17T05:26:41.996-04:00",
+            "creator_id"      : 517450,
+            "creator_name"    : "EeveeCuddler69",
+            "do_not_bump_post": False,
+            "id"              : 6502030,
+            "is_hidden"       : False,
+            "is_sticky"       : False,
+            "post_id"         : 3181052,
+            "score"           : 0,
+            "updated_at"      : "2022-05-17T05:26:41.996-04:00",
+            "updater_id"      : 517450,
+            "updater_name"    : "EeveeCuddler69",
+            "vote"            : 0,
+            "warning_type"    : None,
+            "warning_user_id" : None,
+            "body"            : """\
+[quote]"buying":/user/show/835647 said:
+Would love to read if someone is willing to translate
+[/quote]
+
+It has now been translated, by the way.\
+""",
+        },
+        {
+            "body"            : "Would love to read if someone is willing to translate",
+            "created_at"      : "2022-02-24T16:33:33.690-05:00",
+            "creator_id"      : 835647,
+            "creator_name"    : "Buying5",
+            "do_not_bump_post": False,
+            "id"              : 6312156,
+            "is_hidden"       : False,
+            "is_sticky"       : False,
+            "post_id"         : 3181052,
+            "score"           : 6,
+            "updated_at"      : "2022-02-24T16:33:33.690-05:00",
+            "updater_id"      : 835647,
+            "updater_name"    : "Buying5",
+            "vote"            : 0,
+            "warning_type"    : None,
+            "warning_user_id" : None,
+        },
+    ],
     "notes": [
         {
             "body"        : "Little Legends 2",
