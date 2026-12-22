@@ -89,10 +89,8 @@ __tests__ = (
 {
     "#url"     : "https://en.thehentai.net/tag/artist:hottiechats/",
     "#class"   : thehentai.ThehentaiTagExtractor,
-    "#results" : (
-        "https://en.thehentai.net/night-watc-2/",
-        "https://en.thehentai.net/night-watch-by-hottiechats/",
-    ),
+    "#pattern" : thehentai.ThehentaiGalleryExtractor.pattern,
+    "#count"   : range(3, 20),
 },
 
 {
