@@ -312,7 +312,7 @@ class InstagramExtractor(Extractor):
             else:
                 items = (post,)
 
-        data["owner_id"] = owner.get("pk")
+        data["owner_id"] = owner.get("id") or owner.get("pk")
         data["username"] = owner.get("username")
         data["fullname"] = owner.get("full_name")
         data["post_date"] = data["date"] = self.parse_timestamp(
