@@ -45,6 +45,16 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://www.imdb.com/de/title/tt0133093/mediaviewer/rm3470144001/?ref_=tt_ov_m_sm",
+    "#class"   : imdb.ImdbTitleImagesExtractor,
+},
+
+{
+    "#url"     : "https://www.imdb.com/fr-ca/title/tt0133093/mediaviewer/rm3470144001/?ref_=tt_ov_m_sm",
+    "#class"   : imdb.ImdbTitleImagesExtractor,
+},
+
+{
     "#url"     : "https://www.imdb.com/name/nm0323822/mediaviewer/rm38177793/?ref_=nm_ov_m_sm",
     "#class"   : imdb.ImdbNameImagesExtractor,
     "#results" : (
