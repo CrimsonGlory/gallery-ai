@@ -11,7 +11,7 @@
 from .common import Extractor, Message
 from .. import exception, text, util
 
-BASE_PATTERN = r"(?:https?://)?(?:www\.)?imdb\.com"
+BASE_PATTERN = r"(?:https?://)?(?:www\.)?imdb\.com(?:/[a-z]{2}(?:-[a-z]{2})?)?"
 
 GQL_HASHES = {
     "NameImages":

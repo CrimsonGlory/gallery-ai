@@ -266,7 +266,7 @@ USER_PATTERN = BASE_PATTERN + r"/(i(?:/user/|d:)(\d+)|[^/?#]+)"
 
 class NitterTweetsExtractor(NitterExtractor):
     subcategory = "tweets"
-    pattern = USER_PATTERN + r"(?:/tweets)?(?:$|\?|#)"
+    pattern = USER_PATTERN + r"(?:/tweets)?/?(?:$|\?|#)"
     example = "https://nitter.net/USER"
 
     def tweets(self):

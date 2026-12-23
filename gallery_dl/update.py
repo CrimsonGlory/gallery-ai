@@ -123,8 +123,10 @@ class UpdateJob(DownloadJob):
         tag = kwdict["tag_name"]
 
         if tag[0] == "v":
+            # 'stable' target
             kwdict["tag_name"] = tag = tag[1:]
             ver, _, dev = version.__version__.partition("-")
+            ver = ver.partition(":")[0]
 
             version_local = [int(v) for v in ver.split(".")]
             version_remote = [int(v) for v in tag.split(".")]
@@ -135,6 +137,7 @@ class UpdateJob(DownloadJob):
                 return False
 
         elif version.__version__.endswith(":" + tag):
+            # 'dev' target
             return False
 
         return True
