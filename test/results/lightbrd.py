@@ -20,4 +20,11 @@ __tests__ = (
     "#class"   : nitter.NitterTweetsExtractor,
 },
 
+{
+    "#url"     : "https://lightbrd.com/supernaturepics/",
+    "#comment" : "trailing slash (#748)",
+    "#category": ("nitter", "lightbrd", "tweets"),
+    "#class"   : nitter.NitterTweetsExtractor,
+},
+
 )
