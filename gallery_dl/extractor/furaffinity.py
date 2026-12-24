@@ -337,11 +337,11 @@ class FuraffinityExtractor(Extractor):
 
             if not post_id:
                 return
+            # last page disables the name="page" Next button
+            if "disabled>Next</button>" in page:
+                return
 
-            if "next_page" in data:
-                data["page"] += 1
-            else:
-                data["next_page"] = "Next"
+            data["page"] = text.parse_int(data["page"], 1) + 1
 
 
 class FuraffinityGalleryExtractor(FuraffinityExtractor):

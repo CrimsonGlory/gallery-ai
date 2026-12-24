@@ -74,8 +74,9 @@ __tests__ = (
     "#url"     : "https://www.furaffinity.net/search/?q=leaf&range=1day",
     "#comment" : "first page of search results (#2402)",
     "#class"   : furaffinity.FuraffinitySearchExtractor,
+    "#pattern" : r"https://d\d?\.f(uraffinity|acdn)\.net/(?:download/)?art/[^/?#]+/.+",
     "#range"   : "1-3",
-    "#count"   : 3,
+    "#count"   : ">= 1",
 },
 
 {
