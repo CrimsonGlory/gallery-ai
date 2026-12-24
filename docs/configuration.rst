@@ -5760,13 +5760,21 @@ Description
 extractor.pawchive.original
 ---------------------------
 Type
-    ``bool``
+    * ``bool``
+    * ``string``
+    * ``list`` of ``strings``
 Default
-    ``true``
+    ``"!kemono"``
 Description
     Download original files.
 
     Download thumbnails/previews if available when this option is disabled.
+
+    If this option is a ``string`` or ``list``,
+    only download original files of a post
+    when its ``origin`` is equal to or one of the items in said option value.
+    Prefix it with an exclamation mark (``!``) to negate this check.
+    (``"!origin1"``, ``["!", "origin2", "origin3"]``)
 
 
 extractor.pawchive.previews
