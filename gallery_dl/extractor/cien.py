@@ -153,7 +153,7 @@ class CienArticleExtractor(CienExtractor):
     def _extract_files_gallery(self, page, files):
         for gallery in text.extract_iter(
                 page, "<vue-image-gallery", "</vue-image-gallery>"):
-            files.extend(gallery, self)
+            files.extend(extract_gallery(gallery, self))
 
 
 def extract_cover(html):

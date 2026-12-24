@@ -84,6 +84,12 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://ci-en.dlsite.com/creator/22374/article/1119644",
+    "#comment" : "'gallery' images",
+    "#class"   : cien.CienArticleExtractor,
+},
+
+{
     "#url"     : "https://ci-en.net/creator/11962",
     "#class"   : cien.CienCreatorExtractor,
     "#pattern" : cien.CienArticleExtractor.pattern,
