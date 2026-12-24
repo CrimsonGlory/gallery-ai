@@ -413,6 +413,22 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://pawchive.pw/patreon/user/3295915/post/88188724",
+    "#comment" : "'kemono' origin",
+    "#category": ("", "pawchive", "patreon"),
+    "#class"   : pawchive.PawchivePostExtractor,
+    "#results" : "https://img.pawchive.pw/thumbnail/data/105/f9/05f906ed61f7e4354226e105dd4ff2961767d74a8ddd874a5857d0357277b462.jpg",
+
+    "date"     : "dt:2023-08-24 15:55:09",
+    "extension": "webp",
+    "filename" : "thumbnail",
+    "has_full" : False,
+    "id"       : "88188724",
+    "origin"   : "kemono",
+    "original" : False,
+},
+
+{
     "#url"     : "https://pawchive.st/patreon/user/3295915",
     "#category": ("", "pawchive", "patreon"),
     "#class"   : pawchive.PawchiveUserExtractor,

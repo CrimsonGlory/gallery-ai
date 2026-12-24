@@ -64,11 +64,15 @@ class PawchiveExtractor(Extractor):
             "dict", "object"} else list
         comments = True if self.config("comments") else False
         previews = True if self.config("previews") else False
-        original = True if self.config("original", True) else False
         creator_info = {} if self.config("metadata", True) else None
         exts_archive = util.EXTS_ARCHIVE
         root_thmb = self.root.replace("://", "://img.") + "/thumbnail/data"
         exts_thmb = util.EXTS_IMAGE
+
+        if original := self.config("original", "!kemono"):
+            original = _parse_filter("origin", original)
+        else:
+            original = util.false
 
         if duplicates := self.config("duplicates"):
             if duplicates.__class__ is str:
@@ -212,7 +216,8 @@ class PawchiveExtractor(Extractor):
 
             post["count"] = len(files)
             yield Message.Directory, "", post
-            if original:
+
+            if original(post):
                 if self.deferred_only:
                     num = 0
                     for file in files:
@@ -250,7 +255,7 @@ class PawchiveExtractor(Extractor):
                         post["original"] = False
                         yield Message.Url, root_thmb + file["path"], post
                     else:
-                        self.log.warning("%s: Skipping %s",
+                        self.log.warning("%s: Skipping %s (no preview)",
                                          post["id"], file["path"][7:])
 
     def skip_posts(self, num):
@@ -640,3 +645,20 @@ class PawchiveAPI():
             if len(data) < batch:
                 return
             params["o"] += batch
+
+
+def _parse_filter(key, value):
+    if value.__class__ is str:
+        if value[0] == "!":
+            value = value[1:]
+            return lambda p: p.get(key) != value
+        else:
+            return lambda p: p.get(key) == value
+    elif value.__class__ is list:
+        if value[0] == "!":
+            del value[0]
+            return lambda p: p.get(key) not in value
+        else:
+            return lambda p: p.get(key) in value
+    else:
+        return util.true
