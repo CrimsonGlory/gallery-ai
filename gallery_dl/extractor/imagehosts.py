@@ -122,21 +122,25 @@ class ImxtoImageExtractor(ImagehostImageExtractor):
 
     def metadata(self, page):
         extr = text.extract_from(page, page.index('class="img-meta'))
+        _ = extr("<b>", "<")  # format
         size = extr("<b>", "<")
         width, _, height = extr("<b>", " px<").partition("&times;")
 
         try:
-            _, y, m, d, _ = self.file_url.rsplit("/", 4)
+            _, y, m, d, _, _ = self.file_url.rsplit("/", 5)
             date = dt.datetime(int(y), int(m), int(d))
         except Exception as exc:
             self.log.traceback(exc)
             date = dt.NONE
 
+        if " " not in size:
+            size += "B"
+
         return {
             "size"  : text.parse_bytes(size.replace(" ", "")[:-1]),
             "width" : text.parse_int(width),
             "height": text.parse_int(height),
-            "hash"  : extr("<b>", "<"),
+            "hash"  : extr('class="vh">', "<"),
             "date"  : date,
         }
 
