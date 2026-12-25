@@ -9,10 +9,11 @@ from gallery_dl.extractor import agnph
 
 __tests__ = (
 {
-    "#url"     : "https://agn.ph/gallery/post/?search=azuu",
+    "#url"     : "https://agn.ph/gallery/post/?search=female",
     "#category": ("booru", "agnph", "tag"),
     "#class"   : agnph.AgnphTagExtractor,
     "#pattern" : r"https://agn\.ph/gallery/data/[0-9a-f]{2}/[0-9a-f]{2}/\w{32}\.\w+",
+    "#range"   : "1-50",
     "#count"   : ">= 50",
 },
 
