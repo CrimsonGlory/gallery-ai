@@ -22,6 +22,7 @@ class ImagehostImageExtractor(Extractor):
     _cookies = None
     _encoding = None
     _validate = None
+    _notfound = None
 
     def __init__(self, match):
         Extractor.__init__(self, match)
@@ -52,6 +53,7 @@ class ImagehostImageExtractor(Extractor):
             data=self._params,
             cookies=_cookies,
             encoding=self._encoding,
+            notfound=self._notfound,
         ).text
 
         url, filename = self.get_info(page)
@@ -245,16 +247,16 @@ class ImagetwistImageExtractor(ImagehostImageExtractor):
     pattern = (r"(?:https?://)?((?:www\.|phun\.)?image(?:twist|haha)\.com"
                r"/([a-z0-9]{12}))")
     example = "https://imagetwist.com/123456abcdef/NAME.EXT"
+    _notfound = True
 
     def _cookies(self):
-        return self.request(self.page_url).cookies
+        return self.request(self.page_url, notfound=True).cookies
 
     def get_info(self, page):
-        pos = page.find("</header>") + 1
-        url     , pos = text.extract(page, '<img src="', '"', pos)
-        if url is None or url.startswith("/imgs/") or \
-                'class="it-missing' in page:
+        pos = page.find('class="pic')
+        if pos < 0 or 'class="it-missing' in page:
             self.not_found()
+        url, pos = text.rextract(page, '<img src="', '"', pos)
         filename, pos = text.extract(page, ' alt="', '"', pos)
         return url, filename
 
