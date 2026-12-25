@@ -15,25 +15,25 @@ __tests__ = (
     "#pattern" : r"https://imx\.to/i/\w+",
     "#count"   : 122,
 
-    "id"        : "32332",
+    "id"        : 32332,
     "title"     : "Monadiko",
     "model"     : ["Mia Sollis"],
     "site"      : "sexart.com",
-    "date"      : "dt:2014-07-27 07:57:19",
+    "!date"     : "dt:2014-07-27 07:57:19",
 },
 
 {
     "#url"     : "https://girlsreleased.com/set/124943",
     "#category": ("", "girlsreleased", "set"),
     "#class"   : girlsreleased.GirlsreleasedSetExtractor,
-    "#pattern" : r"https://imx\.to/i/\w+",
+    "#pattern" : r"https://pixhost\.cc/show/6465/.+",
     "#count"   : 79,
 
-    "id"        : "124943",
+    "id"        : 124943,
     "title"     : "124943",
     "model"     : ["Iveta"],
     "site"      : "errotica-archives.com",
-    "date"      : "dt:2022-02-21 14:08:32",
+    "!date"     : "dt:2022-02-21 14:08:32",
 },
 
 {
@@ -41,6 +41,12 @@ __tests__ = (
     "#category": ("", "girlsreleased", "model"),
     "#class"   : girlsreleased.GirlsreleasedModelExtractor,
     "#results" : (
+        "https://girlsreleased.com/set/142701",
+        "https://girlsreleased.com/set/142700",
+        "https://girlsreleased.com/set/142699",
+        "https://girlsreleased.com/set/142698",
+        "https://girlsreleased.com/set/142697",
+        "https://girlsreleased.com/set/142696",
         "https://girlsreleased.com/set/142691",
         "https://girlsreleased.com/set/142690",
     ),
