@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Copyright 2019-2025 Mike Fährmann
+# Copyright 2019-2026 Mike Fährmann
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License version 2 as
@@ -23,10 +23,10 @@ class KeenspotComicExtractor(Extractor):
     example = "http://COMIC.keenspot.com/"
 
     def __init__(self, match):
-        Extractor.__init__(self, match)
         self.comic = match[1].lower()
         self.path = match[2]
-        self.root = "http://" + self.comic + ".keenspot.com"
+        self.root = f"http://{self.comic}.keenspot.com"
+        Extractor.__init__(self, match)
 
         self._needle = ""
         self._image = 'class="ksc"'

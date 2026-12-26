@@ -180,19 +180,19 @@ class SmugmugAPI(oauth.OAuth1API):
         return self._expansion("user/" + username, expands)
 
     def album_images(self, album_id, expands=None):
-        return self._pagination("album/" + album_id + "!images", expands)
+        return self._pagination(f"album/{album_id}!images", expands)
 
     def node_children(self, node_id, expands=None):
-        return self._pagination("node/" + node_id + "!children", expands)
+        return self._pagination(f"node/{node_id}!children", expands)
 
     def user_albums(self, username, expands=None):
-        return self._pagination("user/" + username + "!albums", expands)
+        return self._pagination(f"user/{username}!albums", expands)
 
     def site_user(self, domain):
         return self._call("!siteuser", domain=domain)["Response"]["User"]
 
     def user_urlpathlookup(self, username, path):
-        endpoint = "user/" + username + "!urlpathlookup"
+        endpoint = f"user/{username}!urlpathlookup"
         params = {"urlpath": path}
         return self._expansion(endpoint, "Node", params)
 

@@ -90,7 +90,7 @@ class PorngifpicExtractor(Extractor):
 class PorngifpicPinExtractor(PorngifpicExtractor):
     """Extractor for individual pins on porngifpic.com"""
     subcategory = "pin"
-    pattern = BASE_PATTERN + r"/pin/" + ID_PATTERN
+    pattern = rf"{BASE_PATTERN}/pin/{ID_PATTERN}"
     example = "https://www.porngifpic.com/pin/TITLE-0123456789abcdef01234567"
 
     def pins(self):
@@ -142,7 +142,7 @@ class PorngifpicBoardExtractor(PorngifpicExtractor):
     """Extractor for boards on porngifpic.com"""
     subcategory = "board"
     directory_fmt = ("{category}", "{board}")
-    pattern = BASE_PATTERN + r"/board/" + ID_PATTERN
+    pattern = rf"{BASE_PATTERN}/board/{ID_PATTERN}"
     example = "https://www.porngifpic.com/board/TITLE-0123456789abcdef01234567"
 
     def pins(self):

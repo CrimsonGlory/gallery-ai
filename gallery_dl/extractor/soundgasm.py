@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Copyright 2022-2025 Mike Fährmann
+# Copyright 2022-2026 Mike Fährmann
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License version 2 as
@@ -53,12 +53,9 @@ class SoundgasmAudioExtractor(SoundgasmExtractor):
     pattern = BASE_PATTERN + r"/([^/?#]+)/([^/?#]+)"
     example = "https://soundgasm.net/u/USER/TITLE"
 
-    def __init__(self, match):
-        SoundgasmExtractor.__init__(self, match)
-        self.user, self.slug = match.groups()
-
     def sounds(self):
-        return (f"{self.root}/u/{self.user}/{self.slug}",)
+        user, slug = self.groups
+        return (f"{self.root}/u/{user}/{slug}",)
 
 
 class SoundgasmUserExtractor(SoundgasmExtractor):
@@ -67,12 +64,8 @@ class SoundgasmUserExtractor(SoundgasmExtractor):
     pattern = BASE_PATTERN + r"/([^/?#]+)/?$"
     example = "https://soundgasm.net/u/USER"
 
-    def __init__(self, match):
-        SoundgasmExtractor.__init__(self, match)
-        self.user = match[1]
-
     def sounds(self):
-        page = self.request(self.root + "/user/" + self.user).text
+        page = self.request(f"{self.root}/user/{self.groups[0]}").text
         return [
             text.extr(sound, '<a href="', '"')
             for sound in text.extract_iter(

@@ -336,7 +336,7 @@ class TwitterExtractor(Extractor):
                 return
             if "vanity_url" in bvals:
                 domain = bvals["vanity_url"]["string_value"]
-                if domain in cbl or name + ":" + domain in cbl:
+                if domain in cbl or f"{name}:{domain}" in cbl:
                     return
 
         if name in {"summary", "summary_large_image"}:

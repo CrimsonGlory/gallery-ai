@@ -36,7 +36,7 @@ class HentainexusGalleryExtractor(GalleryExtractor):
 
         for key in ("Artist", "Book", "Circle", "Event", "Language",
                     "Magazine", "Parody", "Publisher", "Description"):
-            value = rmve(extr('viewcolumn">' + key + '</td>', '</td>'))
+            value = rmve(extr(f'viewcolumn">{key}</td>', '</td>'))
             value, sep, rest = value.rpartition(" (")
             data[key.lower()] = value if sep else rest
 
@@ -162,6 +162,7 @@ class HentainexusSearchExtractor(Extractor):
     def items(self):
         params = text.parse_query(self.groups[0])
         data = {"_extractor": HentainexusGalleryExtractor}
+        base = self.root + "/view/"
         path = "/"
 
         while path:
@@ -172,6 +173,6 @@ class HentainexusSearchExtractor(Extractor):
                 gallery_id = extr('<a href="/view/', '"')
                 if not gallery_id:
                     break
-                yield Message.Queue, self.root + "/view/" + gallery_id, data
+                yield Message.Queue, base + gallery_id, data
 
             path = extr('class="pagination-next" href="', '"')

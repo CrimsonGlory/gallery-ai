@@ -74,9 +74,9 @@ def process_content(html, content):
             "ol" if c == "r" else
             "blockquote"
         )
-        html.append("<" + tag + ">")
+        html.append(f"<{tag}>")
         process_children(html, content)
-        html.append("</" + tag + ">")
+        html.append(f"</{tag}>")
 
     elif type == "anchor":
         attrs = content["attrs"]
@@ -226,8 +226,8 @@ def process_children(html, content):
 def process_indentation(html, attrs):
     itype = ("text-indent" if attrs.get("indentType") == "line" else
              "margin-inline-start")
-    isize = str((attrs.get("indentation") or 0) * 24)
-    html.append(itype + ":" + isize + "px")
+    isize = (attrs.get("indentation") or 0) * 24
+    html.append(f"{itype}:{isize}px")
 
 
 def process_deviation(html, content):

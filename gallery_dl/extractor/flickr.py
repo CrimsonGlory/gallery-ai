@@ -483,7 +483,7 @@ class FlickrAPI(oauth.OAuth1API):
             elif includes.__class__ is not str:
                 includes = ("license,date_taken,original_format,last_update,"
                             "geo,machine_tags,o_dims")
-            extras = extras + includes + ","
+            extras = f"{extras}{includes},"
         extras += ",".join("url_" + fmt[0] for fmt in self.formats)
 
         params["extras"] = extras

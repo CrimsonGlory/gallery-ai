@@ -499,7 +499,7 @@ class RedditAPI():
 
     def submission(self, submission_id):
         """Fetch the (submission, comments)=-tuple for a submission id"""
-        endpoint = "/comments/" + submission_id + "/.json"
+        endpoint = f"/comments/{submission_id}/.json"
         link_id = "t3_" + submission_id if self.morecomments else None
         submission, comments = self._call(endpoint, {"limit": self.comments})
         return (submission["data"]["children"][0]["data"],
