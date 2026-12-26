@@ -14,6 +14,7 @@ import json
 import math
 import time
 import random
+import urllib
 import getpass
 import hashlib
 import binascii
@@ -21,7 +22,6 @@ import functools
 import itertools
 import subprocess
 import collections
-import urllib.parse
 from http.cookiejar import Cookie
 from email.utils import mktime_tz, parsedate_tz
 from . import text, dt, version, exception

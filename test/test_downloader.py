@@ -14,7 +14,6 @@ from unittest.mock import Mock, MagicMock, patch
 
 import re
 import logging
-import os.path
 import binascii
 import tempfile
 import threading

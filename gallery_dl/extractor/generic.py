@@ -8,7 +8,7 @@
 
 from .common import Extractor, Message
 from .. import config, text
-import os.path
+import os
 
 
 class GenericExtractor(Extractor):

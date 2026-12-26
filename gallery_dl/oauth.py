@@ -12,12 +12,10 @@ import hmac
 import time
 import random
 import string
+import urllib
 import hashlib
 import binascii
-import urllib.parse
-
 import requests
-import requests.auth
 
 from . import text
 
