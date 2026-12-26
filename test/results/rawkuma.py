@@ -110,4 +110,18 @@ __tests__ = (
     "manga_id"     : 58377,
 },
 
+{
+    "#url"     : "https://rawkuma.net/series/yani-neko/chapter/270",
+    "#class"   : rawkuma.RawkumaChapterExtractor,
+    "#pattern" : r"https://(?:rcdn\.kyut\.dev|cdn\.rawkuma\.com)/images/y/yani-neko/270/\d+\.jpg",
+    "#count"   : 4,
+},
+
+{
+    "#url"     : "https://rawkuma.net/series/yani-neko",
+    "#class"   : rawkuma.RawkumaMangaExtractor,
+    "#pattern" : rawkuma.RawkumaChapterExtractor.pattern,
+    "#count"   : range(400, 600),
+},
+
 )
