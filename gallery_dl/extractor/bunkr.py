@@ -92,7 +92,7 @@ class BunkrAlbumExtractor(LolisafeAlbumExtractor):
         self.offset = num
         return num
 
-    def request(self, url, **kwargs):
+    def request_html(self, url, **kwargs):
         kwargs["encoding"] = "utf-8"
         kwargs["allow_redirects"] = False
 
@@ -100,7 +100,7 @@ class BunkrAlbumExtractor(LolisafeAlbumExtractor):
             try:
                 response = Extractor.request(self, url, **kwargs)
                 if response.status_code < 300:
-                    return response
+                    return response.text
 
                 # redirect
                 url = response.headers["Location"]
@@ -138,7 +138,7 @@ class BunkrAlbumExtractor(LolisafeAlbumExtractor):
 
     def fetch_album(self, album_id):
         # album metadata
-        page = self.request(f"{self.root}/a/{album_id}?advanced=1").text
+        page = self.request_html(f"{self.root}/a/{album_id}?advanced=1")
         title = text.unescape(text.unescape(text.extr(
             page, 'property="og:title" content="', '"')))
 
@@ -233,7 +233,7 @@ class BunkrMediaExtractor(BunkrAlbumExtractor):
 
     def fetch_album(self, album_id):
         try:
-            page = self.request(self.root + album_id).text
+            page = self.request_html(self.root + album_id)
             data_id = text.extr(page, 'data-file-id="', '"')
             file = self._extract_file(data_id)
             file["name"] = text.unquote(text.unescape(text.extr(
@@ -258,7 +258,7 @@ class BunkrMediaExtractor(BunkrAlbumExtractor):
     def _album_info(self, album_id):
         if album_id:
             try:
-                page = self.request(f"{self.root}/a/{album_id}").text
+                page = self.request_html(f"{self.root}/a/{album_id}")
                 return (
                     album_id,
                     text.unescape(text.unescape(text.extr(
