@@ -379,10 +379,10 @@ class CivitaiModelExtractor(CivitaiExtractor):
                 "prioritizedUserIds": (user["id"],),
                 "period" : self.api._param_period(),
                 "sort"   : self.api._param_sort(),
-                "limit"  : 20,
+                "limit"  : 200,  # must be <=200
                 "pending": True,
             }
-            images = self.api.images(params, defaults=False)
+            images = self.api.images(params, defaults=False, cursor=False)
 
         return self._image_results(images)
 
@@ -732,7 +732,7 @@ class CivitaiTrpcAPI():
         self.headers = {
             "x-client"        : "web",
             "x-client-date"   : "",
-            "x-client-version": "5.1.633",
+            "x-client-version": "5.1.699",
         }
         if api_key := extractor.config("api-key"):
             extractor.log.debug("Using api_key authentication")
@@ -755,7 +755,7 @@ class CivitaiTrpcAPI():
         params = {"id": int(image_id)}
         return self._call(endpoint, params)
 
-    def images(self, params, defaults=True):
+    def images(self, params, defaults=True, cursor=True):
         endpoint = "image.getInfinite"
 
         if defaults:
@@ -770,7 +770,9 @@ class CivitaiTrpcAPI():
             })
 
         params = self._type_params(params)
-        return self._pagination(endpoint, params)
+        if cursor:
+            return self._pagination(endpoint, params)
+        return self._call(endpoint, params)["items"]
 
     def images_gallery(self, model, version, user):
         endpoint = "image.getImagesAsPostsInfinite"
