@@ -18,11 +18,12 @@ class ImgboxExtractor(Extractor):
     root = "https://imgbox.com"
 
     def items(self):
+        base = self.root + "/"
         data = self.get_job_metadata()
         yield Message.Directory, "", data
 
         for image_key in self.get_image_keys():
-            imgpage = self.request(self.root + "/" + image_key).text
+            imgpage = self.request(base + image_key).text
             imgdata = self.get_image_metadata(imgpage)
             if imgdata["filename"]:
                 imgdata.update(data)
@@ -69,13 +70,9 @@ class ImgboxGalleryExtractor(ImgboxExtractor):
     pattern = r"(?:https?://)?(?:www\.)?imgbox\.com/g/([A-Za-z0-9]{10})"
     example = "https://imgbox.com/g/12345abcde"
 
-    def __init__(self, match):
-        ImgboxExtractor.__init__(self, match)
-        self.gallery_key = match[1]
-        self.image_keys = []
-
     def get_job_metadata(self):
-        page = self.request(self.root + "/g/" + self.gallery_key).text
+        gallery_key = self.groups[0]
+        page = self.request(f"{self.root}/g/{gallery_key}").text
         if "The specified gallery could not be found." in page:
             raise self.exc.NotFoundError("gallery")
         self.image_keys = text.re(
@@ -84,7 +81,7 @@ class ImgboxGalleryExtractor(ImgboxExtractor):
         title = text.extr(page, "<h1>", "</h1>")
         title, _, count = title.rpartition(" - ")
         return {
-            "gallery_key": self.gallery_key,
+            "gallery_key": gallery_key,
             "title": text.unescape(title),
             "count": count[:-7],
         }

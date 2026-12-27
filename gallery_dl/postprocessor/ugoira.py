@@ -180,7 +180,7 @@ class UgoiraPP(PostProcessor):
                 if tempdir:
                     # move frame into tempdir
                     try:
-                        self._copy_file(frame["path"], tempdir + "/" + name)
+                        self._copy_file(frame["path"], f"{tempdir}/{name}")
                     except OSError as exc:
                         self.log.debug("Unable to copy frame %s (%s: %s)",
                                        name, exc.__class__.__name__, exc)

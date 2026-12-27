@@ -12,9 +12,9 @@ import hmac
 import time
 import random
 import string
+import urllib
 import hashlib
 import binascii
-import urllib.parse
 
 from . import text
 from .http import Session

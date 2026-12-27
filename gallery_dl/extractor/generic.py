@@ -8,7 +8,7 @@
 
 from .common import Extractor, Message
 from .. import config, text
-import os.path
+import os
 
 
 class GenericExtractor(Extractor):
@@ -206,7 +206,7 @@ class GenericExtractor(Extractor):
                 absimageurls.append(self.root + u)
             # other relative urls are prefixed with baseurl
             else:
-                absimageurls.append(self.baseurl + '/' + u)
+                absimageurls.append(f"{self.baseurl}/{u}")
 
         # Remove duplicates
         absimageurls = dict.fromkeys(absimageurls)

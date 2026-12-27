@@ -10,7 +10,7 @@
 
 from .common import BaseExtractor, Message
 from .. import text, util
-import urllib.parse
+import urllib
 
 
 class ReactorExtractor(BaseExtractor):

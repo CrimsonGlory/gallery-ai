@@ -9,7 +9,7 @@
 """Collection of functions that work on strings/text"""
 
 import html
-import urllib.parse
+import urllib
 import re as re_module
 
 try:

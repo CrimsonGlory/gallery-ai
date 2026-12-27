@@ -89,7 +89,7 @@ class ArcalivePostExtractor(ArcaliveExtractor):
                 path, _, ext = url.rpartition(".")
                 if ext != orig:
                     fallback = (url + query,)
-                    url = path + "." + orig
+                    url = f"{path}.{orig}"
             elif video and self.gifs:
                 url_gif = url.rpartition(".")[0] + ".gif"
                 if self.gifs_fallback:

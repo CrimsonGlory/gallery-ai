@@ -74,6 +74,13 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://civitai.com/models/105945",
+    "#comment" : ">20 images per model version (gh#9969)",
+    "#class"   : civitai.CivitaiModelExtractor,
+    "#count"   : range(240, 500),
+},
+
+{
     "#url"  : "https://civitai.com/images/26962948",
     "#class": civitai.CivitaiImageExtractor,
     "#options"     : {"quality": "w", "metadata": True},

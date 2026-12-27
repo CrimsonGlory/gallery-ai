@@ -8,8 +8,8 @@
 
 """Global configuration module"""
 
+import os
 import sys
-import os.path
 import logging
 from . import util
 

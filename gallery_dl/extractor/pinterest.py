@@ -182,8 +182,7 @@ class PinterestExtractor(Extractor):
         for slot in carousel_data["carousel_slots"]:
             size, image = next(iter(slot["images"].items()))
             slot["media_id"] = slot.pop("id")
-            slot["url"] = image["url"].replace(
-                "/" + size + "/", "/originals/", 1)
+            slot["url"] = image["url"].replace(f"/{size}/", "/originals/", 1)
             files.append(slot)
         return files
 

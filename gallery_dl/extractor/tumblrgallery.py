@@ -108,7 +108,7 @@ class TumblrgallerySearchExtractor(TumblrgalleryExtractor):
     def images(self, _):
         page_url = "s.php?q=" + self.search_term
         while True:
-            page = self.request(self.root + "/" + page_url).text
+            page = self.request(f"{self.root}/{page_url}").text
 
             for gallery_id in text.extract_iter(
                     page, '<div class="title"><a href="post/', '.html'):

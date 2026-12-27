@@ -160,17 +160,13 @@ class SteamgriddbAssetExtractor(SteamgriddbExtractor):
     pattern = BASE_PATTERN + r"/(grid|hero|logo|icon)/(\d+)"
     example = "https://www.steamgriddb.com/grid/1234"
 
-    def __init__(self, match):
-        SteamgriddbExtractor.__init__(self, match)
-        self.asset_type = match[1]
-        self.asset_id = match[2]
-
     def assets(self):
-        endpoint = "/api/public/asset/" + self.asset_type + "/" + self.asset_id
+        asset_type, asset_id = self.groups
+        endpoint = f"/api/public/asset/{asset_type}/{asset_id}"
         asset = self._call(endpoint)["asset"]
         if asset is None:
             raise self.exc.NotFoundError(
-                f"asset ({self.asset_type}:{self.asset_id})")
+                f"asset ({asset_type}:{asset_id})")
         return (asset,)
 
 

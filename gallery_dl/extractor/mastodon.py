@@ -311,7 +311,7 @@ class MastodonAPI():
         if endpoint.startswith("http"):
             url = endpoint
         else:
-            url = self.root + "/api" + endpoint
+            url = f"{self.root}/api{endpoint}"
 
         while True:
             response = self.extractor.request(

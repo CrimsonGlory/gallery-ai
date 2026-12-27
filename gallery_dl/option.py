@@ -10,8 +10,8 @@
 
 import argparse
 import logging
-import os.path
 import sys
+import os
 from . import job, util, version
 
 

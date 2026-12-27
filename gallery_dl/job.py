@@ -993,7 +993,7 @@ class KeywordJob(Job):
         for key, value in sorted(kwdict.items()):
             if key[0] == "_" and not self.private:
                 continue
-            key = prefix + key + suffix
+            key = f"{prefix}{key}{suffix}"
 
             if value.__class__ is dict:
                 self.print_kwdict(value, key + "['", markers)

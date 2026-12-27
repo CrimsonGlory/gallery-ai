@@ -325,13 +325,13 @@ class FanboxExtractor(Extractor):
         is_video = False
 
         if provider == "soundcloud":
-            url = prefix+"https://soundcloud.com/"+content_id
+            url = f"{prefix}https://soundcloud.com/{content_id}"
             is_video = True
         elif provider == "youtube":
-            url = prefix+"https://youtube.com/watch?v="+content_id
+            url = f"{prefix}https://youtube.com/watch?v={content_id}"
             is_video = True
         elif provider == "vimeo":
-            url = prefix+"https://vimeo.com/"+content_id
+            url = f"{prefix}https://vimeo.com/{content_id}"
             is_video = True
         elif provider == "fanbox":
             # this is an old URL format that redirects

@@ -77,7 +77,7 @@ class HatenablogEntriesExtractor(HatenablogExtractor):
             r' class="pager-next">\s*<a href="([^"]+)').search
 
     def items(self):
-        url = "https://" + self.domain + self.path
+        url = f"https://{self.domain}{self.path}"
         query = self.query
 
         while url:
@@ -123,7 +123,7 @@ class HatenablogEntriesExtractor(HatenablogExtractor):
 class HatenablogEntryExtractor(HatenablogExtractor):
     """Extractor for a single entry URL"""
     subcategory = "entry"
-    pattern = BASE_PATTERN + r"/entry/([^?#]+)" + QUERY_RE
+    pattern = rf"{BASE_PATTERN}/entry/([^?#]+){QUERY_RE}"
     example = "https://BLOG.hatenablog.com/entry/PATH"
 
     def __init__(self, match):
@@ -131,7 +131,7 @@ class HatenablogEntryExtractor(HatenablogExtractor):
         self.path = match[3]
 
     def items(self):
-        url = "https://" + self.domain + "/entry/" + self.path
+        url = f"https://{self.domain}/entry/{self.path}"
         page = self.request(url).text
 
         extr = text.extract_from(page)
@@ -146,21 +146,21 @@ class HatenablogEntryExtractor(HatenablogExtractor):
 class HatenablogHomeExtractor(HatenablogEntriesExtractor):
     """Extractor for a blog's home page"""
     subcategory = "home"
-    pattern = BASE_PATTERN + r"(/?)" + QUERY_RE
+    pattern = rf"{BASE_PATTERN}(/?){QUERY_RE}"
     example = "https://BLOG.hatenablog.com"
 
 
 class HatenablogArchiveExtractor(HatenablogEntriesExtractor):
     """Extractor for a blog's archive page"""
     subcategory = "archive"
-    pattern = (BASE_PATTERN + r"(/archive(?:/\d+(?:/\d+(?:/\d+)?)?"
-               r"|/category/[^?#]+)?)" + QUERY_RE)
+    pattern = (rf"{BASE_PATTERN}(/archive(?:/\d+(?:/\d+(?:/\d+)?)?"
+               rf"|/category/[^?#]+)?){QUERY_RE}")
     example = "https://BLOG.hatenablog.com/archive/2024"
 
 
 class HatenablogSearchExtractor(HatenablogEntriesExtractor):
     """Extractor for a blog's search results"""
     subcategory = "search"
-    pattern = BASE_PATTERN + r"(/search)" + QUERY_RE
+    pattern = rf"{BASE_PATTERN}(/search){QUERY_RE}"
     example = "https://BLOG.hatenablog.com/search?q=QUERY"
     allowed_parameters = ("q",)
