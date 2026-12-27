@@ -506,6 +506,8 @@ class CivitaiImagesExtractor(CivitaiExtractor):
     def images(self):
         params = self._parse_query(self.groups[0])
         params["types"] = ("image",)
+        if params.get("query"):
+            return self.api.images_search(params)
         return self.api.images(params)
 
 
@@ -795,6 +797,18 @@ class CivitaiTrpcAPI():
             "pending": True,
         }
         return self.images(params)
+
+    def images_search(self, params, defaults=True):
+        endpoint = "semanticImageSearch.search"
+        params = self._merge_params(params, {
+            "query"        : "",
+            "browsingLevel": self.nsfw,
+            "types"        : ("image",),
+            "limit"        : 50,
+            "direction"    : "forward",
+        })
+        params = self._type_params(params)
+        return self._pagination(endpoint, params)
 
     def model(self, model_id):
         endpoint = "model.getById"
