@@ -25,6 +25,7 @@ __tests__ = (
     "lang"       : "en",
     "slug"       : "kisaki-aria-hentai-136254621",
     "title"      : "Kisaki Aria Hentai by Amane - Uncensored",
+    "type"       : "gallery",
 },
 
 {
@@ -44,6 +45,27 @@ __tests__ = (
     "lang"       : "en",
     "slug"       : "anneli-wiles-sex-hentai-kiyoubinbou",
     "title"      : "Anneli Wiles Sex  Hentai | kiyoubinbou",
+    "type"       : "gallery",
+},
+
+{
+    "#url"     : "https://hentaidad.com/oshi-no-ko-the-dark-side-of-showbiz-part-1-full-animation",
+    "#comment" : "video (#757)",
+    "#class"   : hentaidad.HentaidadGalleryExtractor,
+    "#results" : "https://video.hentaidad.com/videos/e0f77f47c965301b41535116c18a0b8d21b4e2d09f470ca60de852e1d112dd7d.mp4",
+
+    "count"      : 1,
+    "cover"      : "https://hentaidad.com/uploads/thumbnails/studio_f829845afa00fdd142e5620b0a504abc_auto.webp",
+    "date"       : "dt:2026-12-25 03:54:08",
+    "description": "Behind the dazzling lights of the entertainment industry lies a world that isn't always as beautiful as it seems. As Kana struggles with setbacks in her a…",
+    "extension"  : "mp4",
+    "filename"   : "e0f77f47c965301b41535116c18a0b8d21b4e2d09f470ca60de852e1d112dd7d",
+    "gallery_id" : 0,
+    "lang"       : "en",
+    "num"        : 1,
+    "slug"       : "oshi-no-ko-the-dark-side-of-showbiz-part-1-full-animation",
+    "title"      : "Oshi no Ko: The Dark Side of Showbiz — Part 1 | Full Animation",
+    "type"       : "video",
 },
 
 {

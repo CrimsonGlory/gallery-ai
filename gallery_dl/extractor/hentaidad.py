@@ -51,7 +51,15 @@ class HentaidadGalleryExtractor(GalleryExtractor):
         graph = self._extract_jsonld(page)["@graph"]
         web = graph[0]
         gal = graph[-1]
-        img = self.image = gal["image"]
+
+        if "image" in gal:
+            self.files = gal["image"]
+            cover = self.files.pop(0)
+            type = "gallery"
+        else:
+            self.files = (gal["contentUrl"],)
+            cover = gal["thumbnailUrl"][0]
+            type = "video"
 
         name = web["name"]
         if name.endswith(" | Hentaidad"):
@@ -70,12 +78,14 @@ class HentaidadGalleryExtractor(GalleryExtractor):
             "title": name,
             "description": web["description"],
             "lang" : web["inLanguage"],
-            "date" : self.parse_datetime_iso(gal["datePublished"]),
-            "cover": img.pop(0),
+            "date" : self.parse_datetime_iso(
+                gal.get("datePublished") or gal.get("uploadDate")),
+            "cover": cover,
+            "type" : type,
         }
 
     def images(self, page):
-        return [(url, None) for url in self.image]
+        return [(url, None) for url in self.files]
 
 
 class HentaidadSearchExtractor(HentaidadExtractor):
