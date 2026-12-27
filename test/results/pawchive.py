@@ -389,16 +389,17 @@ __tests__ = (
 },
 
 {
-    "#url"     : "https://pawchive.pw/patreon/user/119791218/post/172584571",
+    "#url"     : "https://pawchive.pw/patreon/user/119791218/post/178903553",
     "#comment" : "'temp_url' without 'deferred: true'",
     "#category": ("", "pawchive", "patreon"),
     "#class"   : pawchive.PawchivePostExtractor,
     "#pattern" : r"https://t\d+\.pawchive.pw/f/.+",
+    "#count"   : 1,
 
-    "count"   : 5,
-    "date"    : "dt:2026-10-22 09:00:05",
+    "count"   : 1,
+    "date"    : "dt:2026-12-21 09:02:00",
     "deferred": True,
-    "id"      : "172584571",
+    "id"      : "178903553",
 },
 
 {
