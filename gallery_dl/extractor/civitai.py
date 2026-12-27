@@ -1008,25 +1008,24 @@ class CivitaiSearchAPI():
 
     def __init__(self, extractor):
         self.extractor = extractor
-        self.root = "https://search-new.civitai.com"
+        self.root = extractor.root
 
         if auth := extractor.config("token"):
             if " " not in auth:
                 auth = "Bearer " + auth
         else:
-            auth = ("Bearer 8c46eb2508e21db1e9828a97968d"
-                    "91ab1ca1caa5f70a00e88a2ba1e286603b61")
+            auth = None
 
         self.headers = {
             "Authorization": auth,
             "Content-Type": "application/json",
-            "X-Meilisearch-Client": "Meilisearch instant-meilisearch (v0.13.5)"
+            "x-meilisearch-client": "Meilisearch instant-meilisearch (v0.13.5)"
                                     " ; Meilisearch JavaScript (v0.34.0)",
             "Priority": "u=4",
         }
 
     def search(self, query, type, facets, nsfw=31):
-        endpoint = "/multi-search"
+        endpoint = "/api/search/multi-search"
 
         query = {
             "q"       : query,
