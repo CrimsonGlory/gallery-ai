@@ -49,24 +49,20 @@ class NsfwalbumExtractor(GalleryExtractor):
     def _thumbs(self, page):
         if not page:
             return []
-        pairs = text.re(
-            r'(?:data-src|src)="(https?://[^"]+)"[^>]*?data-img-id="(\d+)"'
-        ).findall(page)
-        if not pairs:
-            pairs = [
-                (url, image_id)
-                for image_id, url in text.re(
-                    r'data-img-id="(\d+)"[^>]*?(?:data-src|src)="(https?://[^"]+)"'
-                ).findall(page)
-            ]
 
-        seen = set()
+        url_re = text.re(
+            r'(?:data-src|data-lz|src)="(https?://[^"]+)"')
         thumbs = []
-        for url, image_id in pairs:
-            if image_id in seen:
+        seen = set()
+        for img in text.re(r"<img\b[^>]*>").findall(page):
+            image_id = text.extr(img, 'data-img-id="', '"')
+            if not image_id or image_id in seen:
+                continue
+            match = url_re.search(img)
+            if not match:
                 continue
             seen.add(image_id)
-            thumbs.append((image_id, self._full_from_thumb(url)))
+            thumbs.append((image_id, self._full_from_thumb(match.group(1))))
         return thumbs
 
     def _full_from_thumb(self, url):
