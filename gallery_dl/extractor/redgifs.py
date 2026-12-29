@@ -280,6 +280,9 @@ class RedgifsAPI():
         except self.extractor.exc.HttpError as exc:
             self.extractor.log.debug(err := exc.response.text)
 
+            if exc.status == 410:
+                raise self.extractor.exc.NotFoundError("gif")
+
             msg = "API request failed"
             if err := (text.extr(err, '"message":"', '"') or
                        text.extr(err, '"description":"', '"')):

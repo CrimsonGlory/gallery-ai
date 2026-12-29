@@ -5,6 +5,7 @@
 # published by the Free Software Foundation.
 
 from gallery_dl.extractor import redgifs
+from gallery_dl import exception
 
 
 __tests__ = (
@@ -133,8 +134,13 @@ __tests__ = (
 {
     "#url"     : "https://redgifs.com/watch/foolishforkedabyssiniancat",
     "#class"   : redgifs.RedgifsImageExtractor,
-    "#pattern"     : r"https://\w+\.redgifs\.com/FoolishForkedAbyssiniancat\.mp4",
-    "#sha1_content": "f6e03f1df9a2ff2a74092f53ee7580d2fb943533",
+    "#exception": exception.NotFoundError,
+},
+
+{
+    "#url"     : "https://redgifs.com/watch/shoddyoilyharlequinbug",
+    "#class"   : redgifs.RedgifsImageExtractor,
+    "#pattern"     : r"https://\w+\.redgifs\.com/ShoddyOilyHarlequinbug\.mp4",
 },
 
 {
