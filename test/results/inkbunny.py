@@ -68,7 +68,9 @@ __tests__ = (
     "#class"   : inkbunny.InkbunnyPoolExtractor,
     "#count"   : 89,
 
-    "pool_id": "28985",
+    "pool"     : dict,
+    "pool_id"  : "28985",
+    "pool_name": "Elliptic Chaos",
 },
 
 {
