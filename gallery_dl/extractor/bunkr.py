@@ -65,7 +65,7 @@ class BunkrAlbumExtractor(LolisafeAlbumExtractor):
     category = "bunkr"
     root = "https://bunkr.cr"
     root_api = "https://dl.bunkr.cr"
-    root_sign = "https://glb-apisign.cdn.cr"
+    root_sign = "https://sign-1sze5u7f.cdn.cr"
     archive_fmt = "{album_id}_{id|id_url|slug}"
     pattern = BASE_PATTERN + r"/a/([^/?#]+)"
     example = "https://bunkr.cr/a/ID"
@@ -237,6 +237,10 @@ class BunkrMediaExtractor(BunkrAlbumExtractor):
     def fetch_album(self, album_id):
         try:
             page = self.request_html(self.root + album_id)
+            if sign := text.extr(page, "signUrl", ";"):
+                if url := text.extr(sign, '"', '"'):
+                    if url.endswith("/sign"):
+                        self.root_sign = url[:-5]
             data_id = text.extr(page, 'data-file-id="', '"')
             file = self._extract_file(data_id)
             file["name"] = text.unquote(text.unescape(text.extr(
