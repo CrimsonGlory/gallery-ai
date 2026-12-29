@@ -115,15 +115,21 @@ class InkbunnyPoolExtractor(InkbunnyExtractor):
             self.pool_id = params.get("pool_id")
             self.orderby = params.get("orderby", "pool_order")
 
-    def metadata(self):
-        return {"pool_id": self.pool_id}
-
     def posts(self):
         params = {
             "pool_id": self.pool_id,
             "orderby": self.orderby,
         }
-        return self.api.search(params)
+        return self.api.search(params, callback=self._callback_pool)
+
+    def _callback_pool(self, post):
+        for pool in post.get("pools") or ():
+            if pool.get("pool_id") == self.pool_id:
+                kw = self.kwdict
+                kw["pool"] = pool
+                kw["pool_id"] = pool["pool_id"]
+                kw["pool_name"] = pool["name"]
+                break
 
 
 class InkbunnyFavoriteExtractor(InkbunnyExtractor):
@@ -307,9 +313,9 @@ class InkbunnyAPI():
             submissions[ids[sub["submission_id"]]] = sub
         return submissions
 
-    def search(self, params):
+    def search(self, params, callback=None):
         """Perform a search"""
-        return self._pagination_search(params)
+        return self._pagination_search(params, callback)
 
     def set_allowed_ratings(self, nudity=True, sexual=True,
                             violence=True, strong_violence=True):
@@ -373,7 +379,7 @@ class InkbunnyAPI():
             else:
                 raise extr.exc.AbortExtraction(data.get("error_message"))
 
-    def _pagination_search(self, params):
+    def _pagination_search(self, params, callback=None):
         params["page"] = 1
         params["get_rid"] = "yes"
         params["submission_ids_only"] = "yes"
@@ -381,12 +387,16 @@ class InkbunnyAPI():
         while True:
             data = self._call("search", params)
             if not data["submissions"]:
-                return
+                break
 
-            yield from self.detail(data["submissions"])
+            submissions = self.detail(data["submissions"])
+            if callback is not None:
+                callback(submissions[0])
+                callback = None
+            yield from submissions
 
             if data["page"] >= data["pages_count"]:
-                return
+                break
             if "get_rid" in params:
                 del params["get_rid"]
                 params["rid"] = data["rid"]
