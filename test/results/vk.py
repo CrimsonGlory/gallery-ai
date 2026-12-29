@@ -84,19 +84,17 @@ __tests__ = (
     "#category": ("", "vk", "album"),
     "#class"   : vk.VkAlbumExtractor,
     "#count"   : 12,
-    "#log"     : "-165740836_281339889: Failed to extract metadata ('Access denied')",
 
     "album": {
-        "id"    : "281339889",
-        "!name" : str,
-        "!count": int,
+        "id"   : "281339889",
+        "name" : "tinakinz",
+        "count": 12,
     },
     "user": {
-        "id": "-165740836",
-        "!name" : str,
-        "!nick" : str,
-        "!group": bool,
-
+        "id"   : "-165740836",
+        "name" : "cosplayinrussia",
+        "nick" : "Косплей | Cosplay 18+",
+        "group": True,
     },
 },
 

@@ -238,6 +238,8 @@ class VkAlbumExtractor(VkExtractor):
         try:
             album_name, user_name, photos = desc.rsplit(" - ", 2)
         except ValueError:
+            if data := self._metadata_from_photos(user_id, album_id):
+                return data
             if msg := text.extr(
                     page, '<div class="message_page_title">Error</div>',
                     "</div>"):
@@ -258,6 +260,50 @@ class VkAlbumExtractor(VkExtractor):
                 "id"   : album_id,
                 "name" : text.unescape(album_name),
                 "count": text.parse_int(photos[:-7])
+            },
+        }
+
+    def _metadata_from_photos(self, user_id, album_id):
+        url = self.root + "/al_photos.php"
+        headers = {
+            "X-Requested-With": "XMLHttpRequest",
+            "Origin"          : self.root,
+            "Referer"         : f"{self.root}/album{user_id}_{album_id}",
+        }
+        post = {
+            "act"      : "show",
+            "al"       : "1",
+            "direction": "1",
+            "list"     : f"album{user_id}_{album_id}",
+            "offset"   : "0",
+        }
+        try:
+            response = self.request(
+                url, method="POST", headers=headers, data=post)
+            if response.history and "/challenge.html" in response.url:
+                return None
+            payload = response.json()["payload"][1]
+        except Exception:
+            return None
+        if len(payload) < 4 or not payload[3]:
+            return None
+        photo = payload[3][0]
+        album_name = text.remove_html(photo.get("album") or "")
+        user_nick = text.remove_html(photo.get("author") or "")
+        user_name = (photo.get("author_href") or "").lstrip("/")
+        if not album_name and not user_name:
+            return None
+        return {
+            "user": {
+                "id"   : user_id,
+                "nick" : text.unescape(user_nick),
+                "name" : user_name,
+                "group": user_id[0] == "-",
+            },
+            "album": {
+                "id"   : album_id,
+                "name" : text.unescape(album_name),
+                "count": text.parse_int(payload[1]),
             },
         }
 
