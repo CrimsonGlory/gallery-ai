@@ -2759,7 +2759,7 @@ Type
     * ``string``
     * ``list`` of ``strings``
 Default
-    ``"original"``
+    ``"original=true"``
 Example
     * ``"+transcode=true,quality=100"``
     * ``["+", "transcode=true", "quality=100"]``
@@ -2771,28 +2771,6 @@ Description
 
     Use ``+`` as first character to `add` the given options to the
     `quality <extractor.civitai.quality_>`__ ones.
-
-
-extractor.civitai.quality-fallback
-----------------------------------
-Type
-    ``string``
-Default
-    ``"transcode=true,original=true,quality=100"``
-Description
-    Video quality options to pass with video fallback URLs.
-
-
-extractor.civitai.search-models.token
--------------------------------------
-extractor.civitai.search-images.token
--------------------------------------
-Type
-    ``string``
-Default
-    ``"8c46eb2508e21db1e9828a97968d91ab1ca1caa5f70a00e88a2ba1e286603b61"``
-Description
-    ``Authorization`` header value used for `/multi-search` queries.
 
 
 extractor.coomer.files
