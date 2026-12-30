@@ -17,14 +17,6 @@ class WebmshareExtractor(Extractor):
     category = "webmshare"
     root = "https://webmshare.com"
 
-    def _init(self):
-        if not self.cookies.get("is_adult", domain="webmshare.com"):
-            self.cookies.set(
-                "is_adult", "eyJpdiI6Iis4UmlSK1wvM3ZRTVwvQ0lEVmtaU3hFdz09Iiwid"
-                "mFsdWUiOiJKR0tRUytMeHh1ekhZRTN2STg3VEV3PT0iLCJtYWMiOiI5OTE0N2"
-                "VhMGNmOTM3ZDc5OTZkNzNiOWI2NzI2YWExOTRhYjBkNDlkZTJhMjk5YzVlZDc"
-                "xOTRmNGM2NThmNzM2In0%3D", domain="webmshare.com")
-
 
 class WebmshareSearchExtractor(WebmshareExtractor):
     """Extractor for webmshare search results"""
@@ -47,7 +39,8 @@ class WebmshareSearchExtractor(WebmshareExtractor):
 
         base = self.root + "/"
         for video_id in text.extract_iter(page, '<a href="/', '"'):
-            yield Message.Queue, base + video_id, data
+            if video_id.isalnum():
+                yield Message.Queue, base + video_id, data
 
 
 class WebmshareVideoExtractor(WebmshareExtractor):
@@ -62,39 +55,47 @@ class WebmshareVideoExtractor(WebmshareExtractor):
     def items(self):
         video_id = self.groups[0]
         url = f"{self.root}/{video_id}"
-        extr = text.extract_from(self.request(url).text)
+        page = self.request(url).text
 
-        title = extr('property="og:title" content="', '"')
-        if not title:
-            url_r18 = self.root + "/is_adult"
-            data = {
-                "url_to_go": text.unescape(extr(
-                    'name="url_to_go" value="', '"')),
-                "_token"   : text.unescape(extr(
-                    'name="_token" value="', '"')),
-            }
-            response = self.request(url_r18, method="POST", data=data)
-            extr = text.extract_from(response.text)
-            title = extr('property="og:title" content="', '"')
+        if 'name="verify_age"' in page:
+            page = self._confirm_age(url, page)
+
+        ld = self._extract_jsonld(page)
+        title = text.unescape(ld.get("name") or "")
+        if title in (video_id, "webmshare"):
+            title = ""
+
+        stats = ld.get("interactionStatistic") or {}
+        if stats.__class__ is dict:
+            views = stats.get("userInteractionCount")
+        else:
+            views = None
 
         data = {
-            "title": text.unescape(title.rpartition(" — ")[0]),
-            "thumb": "https:" + extr('property="og:image" content="', '"'),
-            "url"  : "https:" + extr('property="og:video" content="', '"'),
-            "width": text.parse_int(extr(
-                'property="og:video:width" content="', '"')),
-            "height": text.parse_int(extr(
-                'property="og:video:height" content="', '"')),
-            "date" : self.parse_datetime(extr(
-                "<small>Added ", "<"), "%B %d, %Y"),
-            "views": text.parse_int(extr('glyphicon-eye-open"></span>', '<')),
+            "title"    : title,
+            "thumb"    : ld.get("thumbnailUrl") or "",
+            "url"      : ld.get("contentUrl") or "",
+            "width"    : text.parse_int(ld.get("width")),
+            "height"   : text.parse_int(ld.get("height")),
+            "date"     : self.parse_datetime_iso(ld.get("uploadDate")),
+            "views"    : text.parse_int(views),
             "id"       : video_id,
             "filename" : video_id,
             "extension": "webm",
         }
 
-        if data["title"] == "webmshare":
-            data["title"] = ""
-
         yield Message.Directory, "", data
         yield Message.Url, data["url"], data
+
+    def _confirm_age(self, url, page):
+        token = text.extr(page, 'name="csrfmiddlewaretoken" value="', '"')
+        data = {
+            "csrfmiddlewaretoken": token,
+            "verify_age"         : "true",
+        }
+        headers = {
+            "Origin" : self.root,
+            "Referer": url,
+        }
+        return self.request(
+            url, method="POST", headers=headers, data=data).text
