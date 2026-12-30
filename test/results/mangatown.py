@@ -33,7 +33,7 @@ __tests__ = (
 {
     "#url"     : "https://www.mangatown.com/manga/amai_seikatsu/c001/",
     "#class"   : mangatown.MangatownChapterExtractor,
-    "#pattern" : r"https://zjcdn\.mangahere\.org/.*",
+    "#pattern" : r"https://zjcdn\.manga(?:here\.org|town\.com)/.*",
     "#count"   : ">= 20",
 
     "chapter"      : 1,
@@ -54,7 +54,7 @@ __tests__ = (
 {
     "#url"     : "https://www.mangatown.com/manga/amai_seikatsu/c001/1.html",
     "#class"   : mangatown.MangatownChapterExtractor,
-    "#pattern" : r"https://zjcdn\.mangahere\.org/.*",
+    "#pattern" : r"https://zjcdn\.manga(?:here\.org|town\.com)/.*",
 },
 
 {
