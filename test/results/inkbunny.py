@@ -175,6 +175,12 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://inkbunny.net/submissionview.php?id=1829715",
+    "#class"   : inkbunny.InkbunnyPostExtractor,
+    "#pattern" : r"https://[\w.]+\.metapix\.net/files/full/2626/2626843_soina_dscn2296\.jpg",
+},
+
+{
     "#url"     : "https://inkbunny.net/s/2044094",
     "#category": ("", "inkbunny", "post"),
     "#class"   : inkbunny.InkbunnyPostExtractor,

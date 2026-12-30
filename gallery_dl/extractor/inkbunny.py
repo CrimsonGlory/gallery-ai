@@ -273,7 +273,7 @@ class InkbunnyFollowingExtractor(InkbunnyExtractor):
 class InkbunnyPostExtractor(InkbunnyExtractor):
     """Extractor for individual Inkbunny posts"""
     subcategory = "post"
-    pattern = BASE_PATTERN + r"/s/(\d+)"
+    pattern = BASE_PATTERN + r"/s(?:/|ubmissionview\.php\?id=)(\d+)"
     example = "https://inkbunny.net/s/12345"
 
     def __init__(self, match):
