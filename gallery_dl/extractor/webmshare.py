@@ -21,16 +21,19 @@ class WebmshareExtractor(Extractor):
 class WebmshareSearchExtractor(WebmshareExtractor):
     """Extractor for webmshare search results"""
     subcategory = "search"
-    pattern = r"(?:https?://)?webmshare\.com/results\?q=([^&#]+)"
-    example = "https://webmshare.com/results?q=QUERY"
+    pattern = r"(?:https?://)?webmshare\.com/(?:explore|results)/?\?q=([^&#]+)"
+    example = "https://webmshare.com/explore/?q=QUERY"
 
     def items(self):
-        query = self.groups[0]
-        tags = text.unquote(query)
-        page = self.request(f"{self.root}/results?q={query}").text
-
+        tags = text.unquote(self.groups[0])
         if not tags.strip():
             self.log.warning("Empty search query")
+
+        url = self.root + "/api/search/results/"
+        params = {"q": tags, "page": 1}
+
+        if self.config("nsfw"):
+            params["nsfw"] = "true"
 
         data = {
             "_extractor" : WebmshareVideoExtractor,
@@ -38,9 +41,18 @@ class WebmshareSearchExtractor(WebmshareExtractor):
         }
 
         base = self.root + "/"
-        for video_id in text.extract_iter(page, '<a href="/', '"'):
-            if video_id.isalnum():
-                yield Message.Queue, base + video_id, data
+        while True:
+            page = self.request(url, params=params).text
+
+            cnt = 0
+            for video_id in text.extract_iter(page, '<a href="/', '"'):
+                cnt += 1
+                if video_id.isalnum():
+                    yield Message.Queue, base + video_id, data
+
+            if cnt < 20:  # max 24 results per page
+                break
+            params["page"] += 1
 
 
 class WebmshareVideoExtractor(WebmshareExtractor):
@@ -60,7 +72,12 @@ class WebmshareVideoExtractor(WebmshareExtractor):
         if 'name="verify_age"' in page:
             page = self._confirm_age(url, page)
 
-        ld = self._extract_jsonld(page)
+        try:
+            ld = self._extract_jsonld(page)
+        except (TypeError, ValueError):
+            page = self._confirm_age(url, page)
+            ld = self._extract_jsonld(page)
+
         title = text.unescape(ld.get("name") or "")
         if title in (video_id, "webmshare"):
             title = ""
@@ -88,7 +105,8 @@ class WebmshareVideoExtractor(WebmshareExtractor):
         yield Message.Url, data["url"], data
 
     def _confirm_age(self, url, page):
-        token = text.extr(page, 'name="csrfmiddlewaretoken" value="', '"')
+        token = text.unescape(text.extr(
+            page, 'name="csrfmiddlewaretoken" value="', '"'))
         data = {
             "csrfmiddlewaretoken": token,
             "verify_age"         : "true",

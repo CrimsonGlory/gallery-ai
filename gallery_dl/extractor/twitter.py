@@ -46,7 +46,7 @@ class TwitterExtractor(Extractor):
         self.quoted = self.config("quoted", False)
         self.quoted_expand = self.quoted and self.config("quoted-expand", True)
         self.ads = self.config("ads", False)
-        self.cards = self.config("cards", False)
+        self.cards = self.config("cards", True)
         self.cards_blacklist = self.config("cards-blacklist")
         self.videos_files = self.config("videos", True)
         self.videos_previews = self.config("previews", False)

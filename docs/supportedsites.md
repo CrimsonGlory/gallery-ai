@@ -1593,8 +1593,8 @@ Consider all listed sites to potentially be NSFW.
 <tr id="rawkuma" title="rawkuma">
     <td>Rawkuma</td>
     <td>https://rawkuma.net/</td>
-    <td><span title="https://rawkuma.net/manga/7TITLE/chapter-123.321">Chapters</span> |
-        <span title="https://rawkuma.net/manga/TITLE/">Manga</span></td>
+    <td><span title="https://rawkuma.net/series/TITLE/chapter/123">Chapters</span> |
+        <span title="https://rawkuma.net/series/TITLE">Manga</span></td>
     <td></td>
 </tr>
 <tr id="realbooru" title="realbooru">
@@ -2115,7 +2115,7 @@ Consider all listed sites to potentially be NSFW.
 <tr id="webmshare" title="webmshare">
     <td>webmshare</td>
     <td>https://webmshare.com/</td>
-    <td><span title="https://webmshare.com/results?q=QUERY">Search Results</span> |
+    <td><span title="https://webmshare.com/explore/?q=QUERY">Search Results</span> |
         <span title="https://webmshare.com/_ID_">Videos</span></td>
     <td></td>
 </tr>

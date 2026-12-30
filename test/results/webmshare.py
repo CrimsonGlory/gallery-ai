@@ -12,6 +12,7 @@ __tests__ = (
     "#url"     : "https://webmshare.com/O9mWY",
     "#category": ("", "webmshare", "video"),
     "#class"   : webmshare.WebmshareVideoExtractor,
+    "#results" : "https://webmshare.com/media/stream/O9mWY/",
 
     "date"     : "dt:2022-12-05 02:25:51",
     "extension": "webm",
@@ -29,6 +30,7 @@ __tests__ = (
     "#url"     : "https://s1.webmshare.com/zBGAg.webm",
     "#category": ("", "webmshare", "video"),
     "#class"   : webmshare.WebmshareVideoExtractor,
+    "#results" : "https://webmshare.com/media/stream/zBGAg/",
 
     "date"  : "dt:2018-12-07 20:29:46",
     "height": 1080,
@@ -71,12 +73,17 @@ __tests__ = (
 },
 
 {
-    "#url"     : "https://webmshare.com/results?q=nature",
+    "#url"     : "https://webmshare.com/explore/?q=nature",
     "#class"   : webmshare.WebmshareSearchExtractor,
     "#pattern" : r"https://webmshare\.com/\w+",
     "#count"   : range(5, 30),
 
     "search_tags": "nature",
+},
+
+{
+    "#url"     : "https://webmshare.com/results?q=nature",
+    "#class"   : webmshare.WebmshareSearchExtractor,
 },
 
 )

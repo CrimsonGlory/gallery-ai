@@ -198,8 +198,12 @@ def small(obj):
 
 
 def insert_test_result(args, result, lines):
+    idx_url = None
+    idx_class = None
     idx_block = None
-    flag = False
+    idx_insert = -1
+    target_url = f' "{args.url}",'
+    target_class = f'.{args.cls.__name__},'
 
     for idx, line in enumerate(lines):
         line = line.lstrip()
@@ -207,17 +211,28 @@ def insert_test_result(args, result, lines):
             continue
         elif line[0] == "{":
             idx_block = idx
+        elif line.startswith('"#url"'):
+            if target_url in line:
+                idx_url = idx_block
+            elif idx_url is not None:
+                idx_insert = idx_block
+                break
         elif line.startswith('"#class"'):
-            if args.cls.__name__ in line:
-                flag = True
-            elif flag:
-                flag = None
+            if target_class in line:
+                idx_class = idx_block
+            elif idx_class is not None:
+                idx_insert = idx_block
                 break
 
-    if idx_block is None or flag is not None:
-        lines.insert(-1, result)
-    else:
-        lines.insert(idx_block, result)
+    if args.rewrite and idx_url is not None:
+        # find end of block
+        for idx in range(idx_url, len(lines)):
+            if lines[idx].startswith("},"):
+                del lines[idx_url:idx+2]
+                idx_insert = idx_url
+                break
+
+    lines.insert(idx_insert, result)
 
 
 def parse_args(args=None):
@@ -233,6 +248,7 @@ def parse_args(args=None):
     parser.add_argument("-o", "--option", dest="options", action="append")
     parser.add_argument("-O", "--only-matching", action="store_true")
     parser.add_argument("-r", "--range")
+    parser.add_argument("-R", "--rewrite", action="store_true")
     parser.add_argument("-s", "--status", action="store_true")
     parser.add_argument("URL")
 
