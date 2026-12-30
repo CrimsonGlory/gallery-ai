@@ -120,16 +120,17 @@ class InkbunnyPoolExtractor(InkbunnyExtractor):
             "pool_id": self.pool_id,
             "orderby": self.orderby,
         }
-        return self.api.search(params, callback=self._callback_pool)
+        return self.api.search(params, callback=self._extract_pool)
 
-    def _callback_pool(self, post):
-        for pool in post.get("pools") or ():
-            if pool.get("pool_id") == self.pool_id:
-                kw = self.kwdict
-                kw["pool"] = pool
-                kw["pool_id"] = pool["pool_id"]
-                kw["pool_name"] = pool["name"]
-                break
+    def _extract_pool(self, submissions):
+        for submission in submissions:
+            for pool in submission.get("pools") or ():
+                if pool.get("pool_id") == self.pool_id:
+                    kw = self.kwdict
+                    kw["pool"] = pool
+                    kw["pool_id"] = pool["pool_id"]
+                    kw["pool_name"] = pool["name"]
+                    return True
 
 
 class InkbunnyFavoriteExtractor(InkbunnyExtractor):
@@ -391,7 +392,7 @@ class InkbunnyAPI():
 
             submissions = self.detail(data["submissions"])
             if callback is not None:
-                callback(submissions[0])
+                callback(submissions)
                 callback = None
             yield from submissions
 
