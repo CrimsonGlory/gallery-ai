@@ -52,12 +52,8 @@ class CivitaiExtractor(Extractor):
                 quality_video = (self._image_quality + "," +
                                  quality_video.lstrip("+,"))
             self._video_quality = quality_video
-        elif quality_video is not None and quality:
-            self._video_quality = self._image_quality
         else:
-            self._video_quality = "original"
-        self._video_quality_fb = self.config(
-            "quality-fallback", "transcode=true,original=true,quality=100")
+            self._video_quality = "original=true"
         self._video_ext = "webm"
 
         if metadata := self.config("metadata"):
@@ -83,8 +79,8 @@ class CivitaiExtractor(Extractor):
 
         if posts := self.posts():
             for post in posts:
-
-                if "images" in post:
+                if "images" in post and \
+                        len(post["images"]) > post.get("imageCount", 8):
                     images = post["images"]
                 else:
                     images = self.api.images_post(post["id"])
@@ -168,7 +164,7 @@ class CivitaiExtractor(Extractor):
                     "Skipping image %s (missing url)", image.get("id"))
                 return None
             image["url"] = url
-        video = image.get("type") == "video"
+        video = (image.get("type") == "video")
         quality = self._video_quality if video else self._image_quality
 
         if "/" in url:
@@ -186,12 +182,8 @@ class CivitaiExtractor(Extractor):
                 ext = self._video_ext if video else self._image_ext
                 name = f"{image.get('id')}.{ext}"
 
-        base = f"https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/{url}/"
-        if not video:
-            return f"{base}{quality}/{name}"
-        image["_fallback"] = (f"{base}{self._video_quality_fb}/{name}",)
-        return (f"https://image-b2.civitai.com/file/civitai-media-cache"
-                f"/{url}/{quality}")
+        return (f"https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA"
+                f"/{url}/{quality}/{name}")
 
     def _resolve_uuid(self, image):
         """Restore media UUID when tRPC omits 'url'."""
