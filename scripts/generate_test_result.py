@@ -224,6 +224,14 @@ def insert_test_result(args, result, lines):
                 idx_insert = idx_block
                 break
 
+    if args.rewrite and idx_url is not None:
+        # find end of block
+        for idx in range(idx_url, len(lines)):
+            if lines[idx].startswith("},"):
+                del lines[idx_url:idx+2]
+                idx_insert = idx_url
+                break
+
     lines.insert(idx_insert, result)
 
 
@@ -240,6 +248,7 @@ def parse_args(args=None):
     parser.add_argument("-o", "--option", dest="options", action="append")
     parser.add_argument("-O", "--only-matching", action="store_true")
     parser.add_argument("-r", "--range")
+    parser.add_argument("-R", "--rewrite", action="store_true")
     parser.add_argument("-s", "--status", action="store_true")
     parser.add_argument("URL")
 
