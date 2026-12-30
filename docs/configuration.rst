@@ -7696,16 +7696,16 @@ Type
     * ``bool``
     * ``string``
 Default
-    ``false``
+    ``true``
 Description
     Controls how to handle `X Cards <https://docs.x.com/x-ads-api/fundamentals/hierarchy-and-terminology#cards>`__.
 
+    ``true``
+        Download media from supported cards
     ``false``
         Ignore cards
-    ``true``
-        Download image content from supported cards
     ``"ytdl"``
-        Additionally download video content from unsupported cards using |ytdl|
+        Additionally, download content from unsupported cards using |ytdl|
 
 
 extractor.twitter.cards-blacklist
