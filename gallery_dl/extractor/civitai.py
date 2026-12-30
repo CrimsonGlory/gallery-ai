@@ -83,8 +83,8 @@ class CivitaiExtractor(Extractor):
 
         if posts := self.posts():
             for post in posts:
-
-                if "images" in post:
+                if "images" in post and \
+                        len(post["images"]) > post.get("imageCount", 8):
                     images = post["images"]
                 else:
                     images = self.api.images_post(post["id"])
