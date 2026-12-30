@@ -65,7 +65,7 @@ class BunkrAlbumExtractor(LolisafeAlbumExtractor):
     category = "bunkr"
     root = "https://bunkr.cr"
     root_api = "https://dl.bunkr.cr"
-    root_sign = "https://glb-apisign.cdn.cr"
+    root_sign = "https://sign-1sze5u7f.cdn.cr"
     archive_fmt = "{album_id}_{id|id_url|slug}"
     pattern = BASE_PATTERN + r"/a/([^/?#]+)"
     example = "https://bunkr.cr/a/ID"
@@ -188,18 +188,17 @@ class BunkrAlbumExtractor(LolisafeAlbumExtractor):
                     raise self.exc.AbortExtraction("Album deleted")
 
     def _extract_file(self, data_id):
+        url_api = self.endpoint
+        url_sign = self.cache(self._extract_sign_url, data_id, _key=None)
         headers = {
             "Referer": self.root_api + "/",
             "Origin" : self.root_api,
         }
 
-        url = self.endpoint
         file = self.request_json(
-            url, method="POST", headers=headers, json={"id": data_id})
-
-        url = self.root_sign + "/sign"
+            url_api, method="POST", headers=headers, json={"id": data_id})
         sign = self.request_json(
-            url, params={"path": file["path"]}, headers=headers)
+            url_sign, params={"path": file["path"]}, headers=headers)
         if "original" in file:
             sign["n"] = file["original"]
 
@@ -211,6 +210,19 @@ class BunkrAlbumExtractor(LolisafeAlbumExtractor):
             "_http_headers" : headers,
             "_http_validate": self._validate,
         }
+
+    def _extract_sign_url(self, data_id):
+        self.log.debug("Extracting 'SIGN_SERVICE_URL'")
+        url = f"{self.root_api}/file/{data_id}"
+        try:
+            page = self.request(url).text
+            if sign := text.extr(page, "SIGN_SERVICE_URL =", ";"):
+                return sign.strip("\"' ")
+        except self.exc.ControlException:
+            raise
+        except Exception as exc:
+            self.log.traceback(exc)
+        return self.root_sign + "/sign"
 
     def _validate(self, response):
         if response.history and response.url.endswith(
