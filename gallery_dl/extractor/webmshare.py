@@ -18,27 +18,28 @@ class WebmshareExtractor(Extractor):
     root = "https://webmshare.com"
 
     def _init(self):
-        if not self.cookies.get("is_adult", domain="webmshare.com"):
-            self.cookies.set(
-                "is_adult", "eyJpdiI6Iis4UmlSK1wvM3ZRTVwvQ0lEVmtaU3hFdz09Iiwid"
-                "mFsdWUiOiJKR0tRUytMeHh1ekhZRTN2STg3VEV3PT0iLCJtYWMiOiI5OTE0N2"
-                "VhMGNmOTM3ZDc5OTZkNzNiOWI2NzI2YWExOTRhYjBkNDlkZTJhMjk5YzVlZDc"
-                "xOTRmNGM2NThmNzM2In0%3D", domain="webmshare.com")
+        self.cookies.set("nsfw", "on", domain="webmshare.com")
+        self.cookies.set(
+            "age_ok", "1:1xiri9:06SFd5EFSmPO5cCwnFE29mZhwsiF5C96o8Zc2NfjBVE",
+            domain="webmshare.com")
 
 
 class WebmshareSearchExtractor(WebmshareExtractor):
     """Extractor for webmshare search results"""
     subcategory = "search"
-    pattern = r"(?:https?://)?webmshare\.com/results\?q=([^&#]+)"
-    example = "https://webmshare.com/results?q=QUERY"
+    pattern = r"(?:https?://)?webmshare\.com/(?:explore|results)/?\?q=([^&#]+)"
+    example = "https://webmshare.com/explore/?q=QUERY"
 
     def items(self):
-        query = self.groups[0]
-        tags = text.unquote(query)
-        page = self.request(f"{self.root}/results?q={query}").text
-
+        tags = text.unquote(self.groups[0])
         if not tags.strip():
             self.log.warning("Empty search query")
+
+        url = self.root + "/api/search/results/"
+        params = {"q": tags, "page": 1}
+
+        if self.config("nsfw"):
+            params["nsfw"] = "true"
 
         data = {
             "_extractor" : WebmshareVideoExtractor,
@@ -46,8 +47,17 @@ class WebmshareSearchExtractor(WebmshareExtractor):
         }
 
         base = self.root + "/"
-        for video_id in text.extract_iter(page, '<a href="/', '"'):
-            yield Message.Queue, base + video_id, data
+        while True:
+            page = self.request(url, params=params).text
+
+            cnt = 0
+            for video_id in text.extract_iter(page, '<a href="/', '"'):
+                cnt += 1
+                yield Message.Queue, base + video_id, data
+
+            if cnt < 20:  # max 24 results per page
+                break
+            params["page"] += 1
 
 
 class WebmshareVideoExtractor(WebmshareExtractor):
@@ -62,39 +72,36 @@ class WebmshareVideoExtractor(WebmshareExtractor):
     def items(self):
         video_id = self.groups[0]
         url = f"{self.root}/{video_id}"
-        extr = text.extract_from(self.request(url).text)
+        page = self.request(url).text
 
-        title = extr('property="og:title" content="', '"')
-        if not title:
-            url_r18 = self.root + "/is_adult"
-            data = {
-                "url_to_go": text.unescape(extr(
-                    'name="url_to_go" value="', '"')),
-                "_token"   : text.unescape(extr(
-                    'name="_token" value="', '"')),
+        try:
+            data = self._extract_jsonld(page)
+        except ValueError:
+            body = {
+                "csrfmiddlewaretoken": text.unescape(text.extr(
+                    page, 'name="csrfmiddlewaretoken" value="', '"')),
+                "verify_age": "true",
             }
-            response = self.request(url_r18, method="POST", data=data)
-            extr = text.extract_from(response.text)
-            title = extr('property="og:title" content="', '"')
+            response = self.request(url, method="POST", data=body)
+            data = self._extract_jsonld(response.text)
 
-        data = {
-            "title": text.unescape(title.rpartition(" — ")[0]),
-            "thumb": "https:" + extr('property="og:image" content="', '"'),
-            "url"  : "https:" + extr('property="og:video" content="', '"'),
-            "width": text.parse_int(extr(
-                'property="og:video:width" content="', '"')),
-            "height": text.parse_int(extr(
-                'property="og:video:height" content="', '"')),
-            "date" : self.parse_datetime(extr(
-                "<small>Added ", "<"), "%B %d, %Y"),
-            "views": text.parse_int(extr('glyphicon-eye-open"></span>', '<')),
+        post = {
+            "title" : data.get("name"),
+            "thumb" : data.get("thumbnailUrl"),
+            "url"   : data.get("contentUrl"),
+            "width" : data.get("width"),
+            "height": data.get("height"),
+            "date"  : self.parse_datetime_iso(data.get("uploadDate")),
             "id"       : video_id,
             "filename" : video_id,
             "extension": "webm",
         }
 
-        if data["title"] == "webmshare":
-            data["title"] = ""
+        if stats := data.get("interactionStatistic"):
+            post["views"] = stats["userInteractionCount"]
 
-        yield Message.Directory, "", data
-        yield Message.Url, data["url"], data
+        if post["title"] == video_id:
+            post["title"] = ""
+
+        yield Message.Directory, "", post
+        yield Message.Url, post["url"], post

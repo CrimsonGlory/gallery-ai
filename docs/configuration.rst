@@ -8476,6 +8476,16 @@ Note
     This requires 1 additional HTTP request per submission.
 
 
+extractor.webmshare.nsfw
+------------------------
+Type
+    ``bool``
+Default
+    ``false``
+Description
+    Enable NSFW mode when collecting search results.
+
+
 extractor.webtoons.bgm
 ----------------------
 Type
