@@ -34,7 +34,7 @@ __tests__ = (
     "tags_contributor": [],
     "tags_invalid"    : [],
     "tags_lore"       : [],
-    "updated_at"      : "2026-10-15T10:59:28.003-04:00",
+    "updated_at"      : "iso:dt",
     "uploader_id"     : 1,
     "uploader_name"   : "blep",
     "vote"            : 0,
