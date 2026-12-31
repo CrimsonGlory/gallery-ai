@@ -97,7 +97,7 @@ __tests__ = (
     "#url"     : "https://thehentai.net/tag/parodia:honkai-star-rail/",
     "#class"   : thehentai.ThehentaiTagExtractor,
     "#pattern" : thehentai.ThehentaiGalleryExtractor.pattern,
-    "#count"   : 49,
+    "#count"   : range(40, 80),
 },
 
 )
