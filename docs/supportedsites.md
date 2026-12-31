@@ -13,6 +13,14 @@ Consider all listed sites to potentially be NSFW.
 </tr>
 </thead>
 <tbody valign="top">
+<tr id="girlsreleased" title="girlsreleased">
+    <td>-GR-</td>
+    <td>https://girlsreleased.com/</td>
+    <td><span title="https://girlsreleased.com/model/12345/MODEL">Models</span> |
+        <span title="https://girlsreleased.com/set/12345">Sets</span> |
+        <span title="https://girlsreleased.com/site/SITE">Sites</span></td>
+    <td></td>
+</tr>
 <tr id="2ch" title="2ch">
     <td>2ch</td>
     <td>https://2ch.su/<br>https://2ch.org/<br>https://2ch.life/<br>https://2ch.hk/</td>
@@ -705,14 +713,6 @@ Consider all listed sites to potentially be NSFW.
     <td><span title="https://www.girlswithmuscle.com/12345/">Posts</span> |
         <span title="https://www.girlswithmuscle.com/images/?name=MODEL">Search Results</span></td>
     <td>Supported</td>
-</tr>
-<tr id="girlsreleased" title="girlsreleased">
-    <td>Girlsreleased</td>
-    <td>https://girlsreleased.com/</td>
-    <td><span title="https://girlsreleased.com/model/12345/MODEL">Models</span> |
-        <span title="https://girlsreleased.com/set/12345">Sets</span> |
-        <span title="https://girlsreleased.com/site/SITE">Sites</span></td>
-    <td></td>
 </tr>
 <tr id="gofile" title="gofile">
     <td>Gofile</td>
@@ -2091,7 +2091,7 @@ Consider all listed sites to potentially be NSFW.
 <tr id="webmshare" title="webmshare">
     <td>webmshare</td>
     <td>https://webmshare.com/</td>
-    <td><span title="https://webmshare.com/results?q=QUERY">Search Results</span> |
+    <td><span title="https://webmshare.com/explore/?q=QUERY">Search Results</span> |
         <span title="https://webmshare.com/_ID_">Videos</span></td>
     <td></td>
 </tr>
