@@ -204,6 +204,14 @@ class FacebookExtractor(Extractor):
             "type": "video",
         }
 
+        if dash := (
+            # guest
+            text.extr(video_page, '"dash_manifest_xml_string":"', '\\n",') or
+            # logged in
+            text.extr(video_page, 'ash_manifests":[{"manifest_xml":"', '\\n",')
+        ):
+            video["_ytdl_manifest_data"] = util.json_loads(f'"{dash}"')
+
         first_video_raw = text.extr(
             video_page, '"permalink_url"', '\\/Period>\\u003C\\/MPD>'
         )
@@ -523,9 +531,13 @@ class FacebookVideoExtractor(FacebookExtractor):
         if self.videos == "ytdl":
             yield Message.Url, "ytdl:" + video_url, video
         elif self.videos:
-            yield Message.Url, video["url"], video
-            if audio["url"]:
-                yield Message.Url, audio["url"], audio
+            if "_ytdl_manifest_data" in video:
+                video["_ytdl_manifest"] = "dash"
+                yield Message.Url, "ytdl:" + video_url, video
+            else:
+                yield Message.Url, video["url"], video
+                if audio["url"]:
+                    yield Message.Url, audio["url"], audio
 
 
 class FacebookInfoExtractor(FacebookExtractor):

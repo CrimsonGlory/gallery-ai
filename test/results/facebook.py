@@ -393,7 +393,7 @@ Hẹn gặp bạn tối nay!
 {
     "#url"     : "https://www.facebook.com/watch/?v=1165557851291824",
     "#class"   : facebook.FacebookVideoExtractor,
-    "#count"   : 1,
+    "#results" : "ytdl:https://www.facebook.com/reel/1165557851291824",
 
     "date"     : "dt:2024-04-19 17:25:48",
     "filename" : str,
@@ -401,12 +401,14 @@ Hẹn gặp bạn tối nay!
     "url"      : str,
     "user_id"  : "100064860875397",
     "username" : "Facebook",
+    "_ytdl_manifest"     : "dash",
+    "_ytdl_manifest_data": r're:^<\?xml version="1.0" encoding="UTF-8"\?>\n<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" ',
 },
 
 {
     "#url"     : "https://www.facebook.com/100064860875397/videos/644342003942740",
     "#class"   : facebook.FacebookVideoExtractor,
-    "#count"   : 2,
+    "#results" : "ytdl:https://www.facebook.com/reel/644342003942740",
 
     "filename" : str,
     "extension": {"mp4", "m4a"},
@@ -414,18 +416,22 @@ Hẹn gặp bạn tối nay!
     "url"      : str,
     "user_id"  : "100064860875397",
     "username" : "Facebook",
+    "_ytdl_manifest"     : "dash",
+    "_ytdl_manifest_data": r're:^<\?xml version="1.0"( encoding="UTF-8")?\?>\n<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" ',
 },
 
 {
     "#url"     : "https://www.facebook.com/reel/1961685918570549",
     "#comment" : "'/reel/' video URL",
     "#class"   : facebook.FacebookVideoExtractor,
-    "#count"   : 2,
+    "#results" : "ytdl:https://www.facebook.com/reel/1961685918570549",
 
     "date"     : "dt:2026-11-02 14:55:32",
     "id"       : "1961685918570549",
     "user_id"  : "1383608933",
     "username" : "Tanatsorn Ingpaiboon",
+    "_ytdl_manifest"     : "dash",
+    "_ytdl_manifest_data": r're:^<\?xml version="1.0" encoding="UTF-8"\?>\n<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" ',
 },
 
 {
