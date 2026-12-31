@@ -94,7 +94,7 @@ CATEGORY_MAP = {
     "furry34"        : "Furry 34",
     "ganknow"        : "Gank",
     "girlswithmuscle": "Girls with Muscle",
-    "Girlsreleased"  : "-GR-",
+    "girlsreleased"  : "-GR-",
     "goonbox"        : "GoonBox",
     "gurochan"       : "GUROchan",
     "harvardlawnuremberg": "Harvard Law School Nuremberg Trials Project",

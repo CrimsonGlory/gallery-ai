@@ -696,11 +696,12 @@ class InstagramReelsExtractor(InstagramExtractor):
 
     def posts(self):
         for reel in self.api.user_reels(self.item):
-            yield from self.api.media(reel["media"]["code"])
+            for media in self.api.media(reel["media"]["code"]):
+                yield {**reel, **media}
 
     def _extract_pinned(self, post):
         try:
-            return post["clips_tab_pinned_user_ids"]
+            return post["media"]["clips_tab_pinned_user_ids"]
         except KeyError:
             return ()
 
