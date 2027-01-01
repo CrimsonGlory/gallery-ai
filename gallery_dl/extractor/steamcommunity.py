@@ -127,8 +127,12 @@ class SteamcommunitySharedfileExtractor(SteamcommunityExtractor):
         if "," in (date := data["date"]):
             data["date"] = dt.parse(date, "%d %b, %Y @ %I:%M%p")
         else:
-            data["date"] = (dt.parse(date, "%d %b @ %I:%M%p")
-                            .replace(year=dt.datetime.now().year))
+            # Steam omits the year for dates within the last year
+            now = dt.now()
+            parsed = dt.parse(date, "%d %b @ %I:%M%p").replace(year=now.year)
+            if parsed > now:
+                parsed = parsed.replace(year=now.year - 1)
+            data["date"] = parsed
 
         img = text.extr(page, '<img id="ActualMedia"', '>')
         src = text.unescape(text.extr(img, 'src="', '"'))
