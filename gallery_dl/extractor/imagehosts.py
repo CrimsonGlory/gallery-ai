@@ -512,9 +512,17 @@ class FappicImageExtractor(ImagehostImageExtractor):
 class FastpicImageExtractor(ImagehostImageExtractor):
     """Extractor for single images from fastpic.org"""
     category = "fastpic"
-    pattern = (r"(?:https?://)?((?:www\.)?fastpic\.org"
-               r"/view/\d+/\d+/\d+/(\w{10,})\.[\w\.]+)")
+    pattern = (r"(?:https?://)?(?:"
+               r"(?:www\.)?fastpic\.org/(?:full)?view/(\d+)|"
+               r"i(\d+)\.fastpic\.org/big"
+               r")(/\d+/\d+/)(?:\d+/)?((\w{10,})\.[\w\.]+)")
     example = "https://fastpic.org/view/1/2000/1000/abcde12345.EXT.html"
+
+    def __init__(self, match):
+        Extractor.__init__(self, match)
+        cdn1, cdn2, path1, path2, self.token = self.groups
+        self.page_url = (f"https://fastpic.org/view/"
+                         f"{cdn1 or cdn2}{path1}{path2}")
 
     def _cookies(self):
         return self.request(self.page_url).cookies
