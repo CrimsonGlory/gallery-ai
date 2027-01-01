@@ -9,8 +9,8 @@
 from .common import Extractor, Message
 from .. import text
 
-BASE_PATTERN = (r"(?:https?://)?(?:www\.)?m[1i]?xdrop"
-                r"\.(?:ag|com|net|top|bz|click)")
+BASE_PATTERN = (r"(?:https?://)?(?:www\.)?m[1i]?xdroo?p"
+                r"\.(?:ag|com|net|top|bz|click|st)")
 
 
 class MixdropFileExtractor(Extractor):

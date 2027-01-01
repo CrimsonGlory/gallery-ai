@@ -42,6 +42,16 @@ __tests__ = (
 },
 
 {
+    "#url"     : "https://m1xdroop.net/f/k0mmklw8axe09e",
+    "#class"   : mixdrop.MixdropFileExtractor,
+},
+
+{
+    "#url"     : "https://mxdrop.st/f/k0mmklw8axe09e",
+    "#class"   : mixdrop.MixdropFileExtractor,
+},
+
+{
     "#url"     : "https://mixdrop.top/e/k0mmklw8axe09e",
     "#class"   : mixdrop.MixdropFileExtractor,
 },
